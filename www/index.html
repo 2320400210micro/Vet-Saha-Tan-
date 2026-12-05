@@ -818,6 +818,10 @@ var D=[
   test:"Sol kaburgalarda steteskop-perküsyon (ping sesi), ketozis testi",not:"Doğumdan birkaç hafta sonra yüksek verimli ineklerde sık görülür."},
  {id:"abom_ulser",ad:"Abomasum (şirden) ülseri",sp:["sigir"],w:{melena:6,soluk:4,tasikardi:3,disgicirdat:3,istahsiz:4,kolik:2,agri:2,rumen:2,sutdus:3,ates:2,aniolum:2,dehidrasyon:2,kollaps:2,yatalak:2,letarji:2,ishal:1},ctx:["dogum","genc"],
   test:"Dışkıda gizli kan testi (melena), PCV ve hemogram, kanamada klinik anemi bulguları; delinmeden şüphede karın sıvısı ve ultrason",not:"Yüksek verimli ineklerde buzağılamadan sonraki ilk 6 haftada, süt alan buzağılarda 4-12. haftada görülür. Kanayan formda melena ve solukluk, delinen formda ateş ve peritonit; görünüşte sağlıklı hayvan aniden ölebilir. NSAİİ vermeyin."},
+ {id:"bagirsak_tikanma",ad:"Akut bağırsak tıkanması (invajinasyon, volvulus, çekokolon volvulusu, bezoar, atrezi)",sp:["sigir"],w:{kolik:4,kabizlik:4,sisme:3,istahsiz:4,sutdus:3,rumen:2,dehidrasyon:3,tasikardi:2,disgicirdat:2,kanliishal:2,ping_sag:2,karinagri:2,yatalak:1,kollaps:1},ctx:["rasyon","yem"],
+  test:"Rektal muayene (genişlemiş bağırsak ağızları), perküsyon-oskültasyon, ultrason, karın sıvısı; gerekirse keşif laparotomisi",not:"Dışkı azalması veya yokluğu, karın ağrısı ve iştahsızlık. Boğulan tıkanmada hızlı dolaşım bozukluğu. Mekanik tıkanma neredeyse her zaman cerrahidir; mekanik tıkanmada prokinetik vermeyin."},
+ {id:"rumen_parakeratoz",ad:"Rumen parakeratozu (rumen papillası sertleşmesi)",sp:["sigir","koyun"],w:{zayif_buyume:2,kilokaybi:1},ctx:["yem","rasyon"],
+  test:"Canlıda tanı yöntemi Merck'te yok; kesimde papilla muayenesi, rasyon (konsantre:kaba oranı) denetimi, koyunda papilla palpasyonu",not:"Çoğu kez kesimde fark edilir, yüksek konsantre rasyonla ilişkilidir; canlıda belirgin hastalık yapmaz. Çinko eksikliğindeki deri parakeratozuyla karıştırmayın."},
  {id:"rda_av",ad:"Sağ şirden yer değiştirmesi ve şirden volvulusu",sp:["sigir"],w:{istahsiz:5,rumen:3,sutdus:5,ping_sag:8,dehidrasyon:3,tasikardi:2,letarji:3,kolik:2,sisme:2,yatalak:1,kabizlik:1,ishal:1,kollaps:1},ctx:["dogum","rasyon"],
   test:"Sağ 9-13. kaburga arası perküsyon-oskültasyon (ping ve sıçrama), karaciğer yer değişimi, kan K, Cl, laktat, ultrason",not:"Doğumdan sonra sıktır. RDA ve volvulus birbirinden güvenle ayrılamaz, ikisi de acil ameliyattır. Volvulusta hızlı dehidrasyon ve şok, tedavisiz 48-72 saatte ölüm."},
  {id:"yanikara",ad:"Yanıkara (kas klostridiyozu, blackleg)",sp:RUM,w:{aniolum:4,topallik:4,kas_krep:8,ates:3,letarji:3,kollaps:3,yatalak:3,titreme:1,istahsiz:2},ctx:["asisiz","mera"],
@@ -1268,6 +1272,14 @@ T("abom_ulser","oncelikli",[
  ["Spesifik tedavi","Klinik anemi veya PCV %12 altında kan nakli (10-15 mL/kg) ve IV sıvı | Buzağıda H2 bloker veya PPI | Delinmede geniş spektrumlu antibiyotik en az 5 gün | NSAİİ'den kaçının"],
  ["Destek ve beslenme","Ahırda kısıtlama, lezzetli kaba yem"],
  ["Önleme","Nakil, gruplama ve kalabalık stresini azaltın | Uzun iştahsızlığı çabuk çözün"]]);
+T("bagirsak_tikanma","acil",[
+ ["İlk müdahale","Nabız, mukoza, dehidrasyon ve dışkıyı değerlendirin | Prokinetik vermeyin (mekanik tıkanma şüphesinde)"],
+ ["Spesifik tedavi","Fonksiyonel tıkanma: nedeni giderin, sıvı-elektrolit, kalsiyum, oral potasyum klorür 120 g (12 saatte bir 2 kez) | Mekanik tıkanma: ameliyat öncesi antibiyotik ve sıvı, sonra cerrahi"],
+ ["Destek ve beslenme","İkincil ketozis için propilen glikol ve beslenme desteği"],
+ ["Önleme","Ani yüksek konsantre rasyondan kaçının | Hipokalsemi ve hipokalemiyi önleyin"]]);
+T("rumen_parakeratoz","planli",[
+ ["Spesifik tedavi","Merck tedavi vermez; rasyonu düzeltin, eşlik eden asidozu tedavi edin"],
+ ["Önleme","Öğütülmemiş içerik, kaba:konsantre 1:3 | Buzağıya sütten kesmeden önce kaba yem"]]);
 T("rda_av","acil",[
  ["İlk müdahale","Hidrasyon ve dolaşımı değerlendirin | Belirgin dehidrasyonda %7,2 hipertonik salin 4-5 mL/kg IV 5 dakikada"],
  ["Spesifik tedavi","Acil cerrahi: sağ paralumbar omentopeksi (yatalaksa sağ paramedian abomasopeksi) | Yuvarlama yöntemi kullanmayın"],
@@ -13255,6 +13267,7 @@ DR.p9_atropin_op={ad:"Atropin (organofosfat ve karbamat)",s:{pet:dz(0.2,2,"mg/kg
 DR.p9_vitk1_zehir={ad:"K1 vitamini (antikoagülan rodentisit)",s:{pet:fx("Merck: 2,5 mg/kg ağızdan 12 saatte bir veya 5 mg/kg ağızdan 24 saatte bir","Ağızdan (yağlı yemle); alamıyorsa SC","12 veya 24 saatte bir","28 gün","IV vermeyin (anafilaktoid risk). PT'yi bitişten 2-3 gün sonra ölçün, uzunsa 1-2 hafta daha sürdürün (Merck).")}};
 DR.p9_etanol_eg={ad:"Etanol (etilen glikol, fomepizol yoksa)",s:{kopek:fx("Merck: %20 etanol 5,5 mL/kg IV 4 saatte bir 5 kez, sonra 6 saatte bir 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir."),kedi:fx("Merck: %20 etanol 5 mL/kg IV sıvıda seyreltilmiş, 6 saatte 5 kez, sonra 8 saatte 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir.")}};
 DR.p9_dekstroz_ip_kuzu={ad:"Dekstroz %20 karın içi (kuzu ve oğlak hipoglisemisi)",s:{rum:fx("%20 dekstroz 10 mL/kg (2 g/kg), 38-40 °C'ye ısıtılmış; 20 mL %50 dekstroz + 30 mL kaynatılmış su = 50 mL %20","Karın içi: göbeğin 2,5 cm altı ve yanı, 20 G 1 inç iğne, 45 derece","tek doz","","Kuzu bilgi sayfası (yazarı belirtilmemiş) ve Alabama uzantısı 2025. 5 saatten büyük emme refleksi olmayan kuzuda ısıtmadan ÖNCE verin. Oğlak için ayrı veri yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_kcl_oral_bagirsak={ad:"Potasyum klorür, oral (fonksiyonel bağırsak tıkanması, süt ineği)",s:{sigir:fx("120 g, 12 saat arayla 2 kez","Ağızdan","12 saatte bir, 2 doz","","Merck: laktasyondaki inekte fonksiyonel tıkanmada kalsiyumla birlikte. Hipokalemi ve alkalozu kan K ve Cl ile doğrulayın. Büyük hayvan dozu, buzağıya uygulanamaz. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_hts_rda={ad:"Hipertonik salin %7,2 (şirden volvulusu, dehidrasyon)",s:{sigir:dz(4,5,"mL/kg","IV, 5 dakikada","tek doz","bkz. metin",null,"Merck: belirgin dehidrasyon veya metabolik bozuklukta 4-5 mL/kg IV 5 dakikada. Ardından su ve oral veya dengeli sıvı gerekir (genel bilgi). Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_penisilin_klostri={ad:"Penisilin G (klostridiyal miyozit, yüksek doz)",s:{rum:dz(44000,44000,"IU/kg","IM veya SC 12 saatte bir; IV 4-6 saatte bir","12 saatte bir (IM/SC)","hekim kararı",null,"Merck (yanıkara): 44.000 IU/kg IM veya SC 12 saatte bir, ya da IV 4-6 saatte bir. IV için suda çözünen penisilin gerekir, prokain IV verilmez. Tedavi süresi Merck'te yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_furosemid_perikard={ad:"Furosemid (kalp yetmezliği, sığır, gözlemsel)",s:{sigir:dz(0.5,2,"mg/kg","IV veya SC","hekim kararı","hekim kararı",null,"Buczinski ve ark. 2010 (59 sığır): 9 olguda 0,5-2 mg/kg IV veya SC kullanıldı. Gözlemsel aralıktır, öneri değildir. Dehidrasyon ve elektrolit riski. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
@@ -20347,6 +20360,249 @@ prot("endokardit",{
   "Mastit, metrit ve pnömoniyi erken tedavi edin",
   "Travmatik retikuloperitonit korunması (mıknatıs, yem temizliği)",
   "Ateşli hayvanı kalp muayenesi yapmadan atmayın"
+ ]
+});
+prot("bagirsak_tikanma",{
+ "ozet": "Sığırda akut bağırsak tıkanması (tek başlıkta): invajinasyon (genelde jejunum ve ileum), volvulus (duodenum sigmoid fleksurası, jejunoileal flanş, mezenter kökü, çekokolon) ve spiral kolon torsiyonu, fitobezoar veya kan pıhtısıyla (jejunal hemorajik sendrom) lümen tıkanması, mezenter yağ nekrozu gibi dışardan baskı ve yavruda atrezi (atresia coli) bu tabloya girer. Ortak bulgu: dışkı azalması veya yokluğu, değişken karın şişkinliği, karın ağrısı (arka bacakları tepme, gerilme, huzursuzluk, diş gıcırdatma; yuvarlanma ve böğürme nadir), iştahsızlık, laktasyondaki inekte ani süt düşüşü, rektalde genişlemiş bağırsak ağızları. Boğulan (strangulasyon) tıkanmada taşikardi, mukoza renk bozukluğu, dehidrasyon ve metabolik asidoz hızla gelişir; mezenter kökü ve jejunoileal flanş volvulusu en ağır seyirlisidir. Fonksiyonel tıkanma çoğunlukla tıbbi (destek) tedavi edilir; mekanik tıkanma neredeyse her zaman cerrahidir; mekanik tıkanmada prokinetik verilmez. Kaynak: Merck 'Acute Intestinal Obstructions in Large Animals'. Sayfa tüm iri hayvanları kapsar, sığır içeriği ayrıntılıdır; analjezik, sıvı hacmi, antibiyotik adı ve dozu, invajinasyona özgü tedavi, sayısal laboratuvar eşiği ve ayrı 'bağırsak kazası' bölümü yoktur.",
+ "kb": [
+  "Dışkı yok veya az, karın şişkin, ağrı, nabız artmış, mukoza bozuk, dehidre: boğulan tıkanma, acil cerrahi (Merck)",
+  "Dışkıda koyu, ahududu rengi kan ve az dışkı: ince bağırsak kanaması, invajinasyon veya jejunal hemorajik sendrom (Merck)",
+  "Sağ üst arka çeyrekte ping ve şişkinlik: çekokolon volvulusu; sağ kaburgada ping ve şirden volvulusuyla karışır (ayrı protokol)",
+  "Kabızlık, ping yok, iştah düşük: işlevsel tıkanma, hipokalsemi ve hipokalemiyi arayın (Merck)",
+  "Yenidoğan buzağıda doğumda sağlıklı, birkaç gün içinde şişkinlik ve iştahsızlık: atresia coli (Merck)",
+  "Mekanik tıkanıklıkta prokinetik (bağırsak hareketini artıran) ilaç vermeyin: tıkanıklık üstünde yırtılma riski (Merck)"
+ ],
+ "tani": [
+  "Öykü: yüksek konsantre ve ani rasyon değişimi (çekokolon volvulusu), ileri gebelik, yem bezoar, bağırsak parazitizmi, enterit veya yem bozukluğu (invajinasyon), travma veya fıtık. Neden: Merck bu nedenleri verir; fitobezoar spiral kolonu veya ince bağırsağı tıkayabilir",
+  "Muayene: dışkı azalmış veya yok, karın ağrısı belirtileri (arka bacak tepme, gerilme, huzursuzluk, diş gıcırdatma), iştahsızlık, süt düşüşü; bazı invajinasyon ve çekokolon volvulusu olgularında ağrı geçici olabilir; dışkı mukuslu veya kan lekeli olabilir. Neden: Merck bu bulguları verir; sığırda belirtiler attan daha hafiftir",
+  "Rektal muayene: genişlemiş kalın veya ince bağırsak ağızları, ele gelen invajinasyon, bazen fibröz bantlar. Neden: Merck yöntemi ana tanı aracı sayar; sağ alt çeyrekte genişlemiş ince bağırsak ağızları ele gelebilir",
+  "Perküsyon ve oskültasyonun birlikte yapılması: çekokolon volvulusunda sağ üst arka çeyrekte timpanik ping ve bir veya birkaç geniş kalın bağırsak ağızı; çekum genişlemesinde yalnızca ping vardır. Neden: Merck bu ayrımı verir; rumen hipomotilitesi sık, metabolik bozukluk uzamadıkça hafif",
+  "Ultrason (karın veya rektal): ince bağırsak genişlemesi, ileus, hareketsizlik, peritoneal sıvı artışı, bazen invajinasyon; sayısal ölçüt yoktur. Neden: Merck bunu verir, sayısal eşik vermez",
+  "Karın sıvısı: boğulan tıkanmada protein, laktat ve hücre artışı, glukoz düşüşü; basit mekanik veya fonksiyonel tıkanmada genelde normal; sıvıda bitki materyali bağırsak yırtığını veya yanlışlıkla bağırsağa girmeyi gösterir. Neden: Merck bunu verir",
+  "Kan ve metabolik tablo: uzun süren ince bağırsak veya şirden tıkanmasında hipokalemik, hipokloremik metabolik alkaloz; boğulan tıkanmada ağır metabolik asidoz; hipokalsemi işlevsel tıkanmaya katkı yapabilir veya sonradan görülür. Neden: Merck bunu verir; sayısal eşik yoktur",
+  "Ayırıcı: şirden yer değiştirmesi ve volvulusu (sağ/sol), şirden ülseri, vagus indigesyonu, TRP, peritonit, çekum genişlemesi, jejunal hemorajik sendrom, enterit ve parazitizm. Neden: Merck resmi ayırıcı listesi vermez; ayrımı ping yeri, kan, nabız ve karın sıvısı üzerinden yapar",
+  "Keşif laparotomisi kesin tanıdır; iç fıtık için gereklidir. Neden: Merck bunu tanı yöntemi olarak sayar"
+ ],
+ "faz": [
+  {
+   "b": "1. Acil değerlendirme: dolaşım ve boğulma riski",
+   "m": [
+    "Nabız, mukoza rengi, kapiller dolum, dehidrasyon, solunum, karın şekli ve dışkıyı değerlendirin. Neden: Merck taşikardi, mukoza bozukluğu, uzayan kapiller dolum ve dehidrasyonu boğulan tıkanmanın göstergesi sayar; sayısal eşik vermez",
+    "Ağrı, hızlı çöküş, ani başlangıç ve dolaşım bozukluğu varsa jejunoileal flanş veya mezenter kökü volvulusunu düşünün. Neden: Merck bunları akut başlangıçlı ve hızla kötüleşen volvulus olarak verir",
+    "Yenidoğan buzağıda şişkinlik ve iştahsızlık: atresia coli; Holstein-Friesian'da cerrahi önerilmez (muhtemelen kalıtsal), buzağıların yüzde 30'undan azının erişkinliğe ulaştığı belirtilir. Neden: Merck bunu verir",
+    "Prokinetik vermeyin. Neden: Merck mekanik tıkanmada tıkanıklık üstünde yırtılma riski nedeniyle yasaklar; ruminantta etkinliği de belgelenmemiştir"
+   ]
+  },
+  {
+   "b": "2. Tanı doğrulama, ayırıcı tanı",
+   "m": [
+    "Rektal muayene ve perküsyon-oskültasyon ile tıkanıklığın yerini ve türünü sınıflayın. Neden: Merck bu ayrımı verir",
+    "Ultrason ve gerekirse karın sıvısı analizi yapın; enterosentezden kaçınmak için dikkatli olun. Neden: Merck bitki materyalini bağırsak yırtığı veya yanlışlıkla bağırsağa girme işareti sayar",
+    "Şirden volvulusu, TRP, vagus indigesyonu ve jejunal hemorajik sendromu ayırın; kanlı dışkı varsa sorgulayın. Neden: Merck bu ayrımı ping yeri ve kanlı dışkıyla yapar",
+    "Kesinleşmezse keşif laparotomisi. Neden: Merck bunu tanı yöntemi sayar"
+   ]
+  },
+  {
+   "b": "3. Fonksiyonel tıkanma: tıbbi tedavi",
+   "m": [
+    "Nedeni bulup kaldırın (hipokalsemi, hipokalemi, fazla tane), hareketin dönmesini bekleyin; dehidrasyon ve elektrolit bozukluğunu oral veya IV sıvıyla düzeltin. Neden: Merck bunu verir",
+    "Laktasyondaki inekte oral kalsiyum klorür jeli veya SC kalsiyum borogluconat veya glukonat; ek olarak oral potasyum klorür 120 g, 12 saat arayla 2 kez. Neden: Merck bu dozu yalnızca potasyum klorür için verir, kalsiyum dozu vermez",
+    "İkincil ketozisi propilen glikol ve beslenme desteğiyle tedavi edin. Neden: Merck bunu verir; propilen glikol dozu Merck'te yoktur",
+    "Prokinetik ilaç vermeyin (özellikle mekanik tıkanma şüphesinde). Neden: Merck ruminantta etkinliğini belgelenmemiş sayar"
+   ]
+  },
+  {
+   "b": "4. Mekanik tıkanma: cerrahi",
+   "m": [
+    "Neredeyse her zaman cerrahi gerekir; ameliyat öncesi antibiyotik başlatın, sıvı, elektrolit ve kalsiyum gerekirse verin. Neden: Merck bunu verir; antibiyotik adı ve doz yoktur",
+    "Jejunoileal flanş volvulusunda rezeksiyon ve anastomoz örnek olarak verilir; teknik ayrıntı yoktur. Neden: Merck bunu şekil açıklamasında verir",
+    "Ağrı kesici seçimi Merck'te yoktur, NSAİİ ülser ve böbrek riski nedeniyle hekim kararıdır. Neden: Merck analjezik anmaz",
+    "Fitobezoar ve kan pıhtısı tıkanıklığında cerrahi veya konservatif yaklaşımı laparotomi bulgusuna göre seçin. Neden: Merck basit mekanik tıkanmanın tedavisi için ayrıntı vermez (genel klinik bilgi)"
+   ]
+  },
+  {
+   "b": "5. İzlem, prognoz ve önleme",
+   "m": [
+    "Ameliyat sonrası nabız, hidrasyon, dışkı, iştah, süt verimi, karın şişkinliği ve ateşi izleyin. Neden: Merck rezeksiyon sonrası prognozu ihtiyatlı verir; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: işlevsel tıkanmada destekle iyi; çekokolon volvulusunda erken müdahalede iyi (az sayıda nüks); jejunoileal flanş veya mezenter kökü volvulusunda birkaç saat içinde ameliyatla yüzde 23-86 sağkalım; duodenum sigmoid fleksura volvulusunda süt ineklerinde yüzde 75 taburcu; spiral kolon torsiyonunda yüzde 45. Neden: Merck bu oranları verir",
+    "Çekokolon volvulusu için yüksek konsantre ve ani rasyon artışından kaçının; hipokalsemi ve hipokalemiyi önleyin. Neden: Merck bu risk faktörlerini verir; ayrı bir önleme bölümü yoktur, bunlar çıkarımdır"
+   ]
+  }
+ ],
+ "sivi": {
+  "pct": 6,
+  "tur": "Oral veya IV dengeli elektrolit; boğulan tıkanmada IV, ağır asidozda bikarbonat hekim kararıyla.",
+  "not": "Merck sıvı hacmi ve hızını vermez. Uzun süren tıkanmada alkaloz ve hipokalemi, boğulan tıkanmada ağır metabolik asidoz beklenir; kan gazı ve K'ye göre seçin."
+ },
+ "ilac": [
+  [
+   "p9_kcl_oral_bagirsak",
+   "Laktasyondaki inekte fonksiyonel tıkanmada; Merck 120 g, 12 saat arayla 2 kez"
+  ],
+  [
+   "r2_camg",
+   "Kalsiyum: Merck ilaç adını verir, doz vermez; kütüphane dozu hekim kararıyla"
+  ],
+  [
+   "propilen",
+   "İkincil ketozis; Merck doz vermez, kütüphane dozu hekim kararıyla"
+  ]
+ ],
+ "izlem": [
+  [
+   "Nabız, mukoza, hidrasyon",
+   "Günde 3-4 kez",
+   "Taşikardi ve dehidrasyon düzelmeli"
+  ],
+  [
+   "Dışkı miktarı ve rengi",
+   "Günlük",
+   "Dışkı dönmeli, kan azalmalı"
+  ],
+  [
+   "Karın şişkinliği ve ağrı",
+   "Günde 2-3 kez",
+   "Azalmalı"
+  ],
+  [
+   "İştah ve rumen hareketi",
+   "Günde 2 kez",
+   "Dönmeli"
+  ],
+  [
+   "Kan K, Cl, bikarbonat, Ca",
+   "Başlangıçta ve gerekirse 12-24 saat sonra",
+   "Alkaloz ve hipokalemi düzelmeli"
+  ],
+  [
+   "Ateş ve karın sıvısı",
+   "Cerrahi sonrası günlük",
+   "Peritonit belirtisi izlenmeli"
+  ]
+ ],
+ "komp": [
+  "Bağırsak yırtılması, peritonit, şok",
+  "Boğulan tıkanmada ağır metabolik asidoz",
+  "Ameliyat sonrası ileus, rezeksiyon yeri sızıntısı",
+  "Nüks (çekokolon volvulusu)",
+  "Atresia coli: yavruda yaşam kaybı"
+ ],
+ "prog": "İşlevsel tıkanma iyi; çekokolon volvulusu erken müdahalede iyi; jejunoileal flanş veya mezenter kökü volvulusu birkaç saat içinde ameliyatla yüzde 23-86; duodenum sigmoid fleksura volvulusu yüzde 75; spiral kolon torsiyonu yüzde 45; atresia coli <%30 erişkinliğe ulaşır (Merck).",
+ "sahip": [
+  "Dışkı yoksa, karın şişkinse veya hayvan ağrılıysa aynı gün haber verin, bekleme boğulan tıkanmada hayat kaybettirir",
+  "Hayvana tek başına ağrı kesici veya müshil vermeyin",
+  "Ameliyat gerekebilir; ameliyat için hazır olun",
+  "Yem miktarını ve değişimlerini hekimin söylediği gibi ayarlayın",
+  "Süt ve et bekleme sürelerine uyun (Türkiye ruhsatı doğrulanmadı)"
+ ],
+ "onl": [
+  "Yüksek konsantre ve ani rasyon değişikliğinden kaçının",
+  "Hipokalsemi ve hipokalemiyi önleyin",
+  "Bağırsak parazitlerini ve enteritleri tedavi edin",
+  "Yenidoğan buzağıyı ilk günlerde dışkı açısından izleyin",
+  "Yem kalitesini kontrol edin (bezoar riski)"
+ ]
+});
+prot("rumen_parakeratoz",{
+ "ozet": "Rumen parakeratozu (rumen papillası sertleşmesi ve büyümesi): sığır ve koyunda rumen papillalarında aşırı keratinli epitel, yem parçaları ve bakteri birikmesidir. En çok sonlandırma (finishing) döneminde yüksek konsantre rasyon alan hayvanda, ısıyla işlenmiş yonca peletinde, yedirilen sütün retikulorumene kaçtığı ('ruminal drinking') uzamış asidozlu buzağıda ve kabayla katkısız ince öğütülmüş tahıl yemi yiyen sütten kesilmemiş buzağıda görülür. Merck canlıda tanı yöntemi, klinik belirti ve tedavi vermez; bulgu esas olarak kesimde ve otopside görülür, koyunda sağlam rumen duvarından papillalar elle ele gelebilir. Önleme: öğütülmemiş içerikli rasyon ve 1 kısım kaba yem:3 kısım konsantre. Verim kaybı kanıtı zayıftır. Kaynak: Merck 'Ruminal Parakeratosis in Cattle and Sheep'. Bu hastalıkla çinko eksikliğindeki deri parakeratozu (ayrı kayıt) karıştırılmamalıdır. Rumenit ayrı hastalık olarak açılmadı, tane yüklenmesinin sonucudur (asidoz kaydında ele alınır).",
+ "kb": [
+  "Gelişme geriliği veya kilo kaybı tek başına parakeratoz anlamına gelmez; asidoz, parazit ve eksiklikleri arayın",
+  "Tane yedikten sonra ağır depresyon, ishal, rumen durması: tane yüklenmesi, ayrı protokol",
+  "Deride kalın, kuru, çatlak kabuklanma: çinko eksikliği parakeratozu, ayrı kayıt (rumen hastalığı değil)",
+  "Tek hayvanda değil, aynı rasyondaki grupta kesimde papilla anormalliği: rasyon sorunu, kaba yem oranı",
+  "Merck canlıda tanı vermez; ağırlıkla kesim ve otopsi bulgusudur"
+ ],
+ "tani": [
+  "Öykü: sonlandırma döneminde yüksek konsantre rasyon, ısı işlemli yonca peleti, sütten kesilmemiş buzağıda kabasız ince öğütülmüş tahıl yemi, retikulorumene süt kaçışı ('ruminal drinking') ve uzamış asidoz. Neden: Merck bu risk gruplarını verir; antimikrobiyal veya protein konsantresiyle ilgisi yoktur",
+  "Bulgu: papillalar büyümüş ve sertleşmiş, çoğu kez demetler halinde yapışık; ön ventral kesede sık, sığırda dorsal kese tavanında 2-3 cm² odaklar; kesimde işkembe temizlenmesi zordur. Neden: Merck lezyonu verir",
+  "Canlıda: koyunda anormal papillalar sağlam rumen duvarından görülebilir ve ele gelebilir; sığırda canlı tanı yöntemi Merck'te yoktur. Neden: Merck bunu betimleyici olarak verir",
+  "Rasyon denetimi: konsantre:kaba oranı, öğütme derecesi, yem tipi. Neden: Merck tahılın öğütülmemiş verildiğinde lezyonun gelişmediğini bildirir; rasyon denetimi genel klinik yaklaşımdır",
+  "Grup sıklığı: bir grupta yüzde 40'a kadar. Neden: Merck bu sıklığı verir",
+  "Ayırıcı: rumen asidozu (SARA ve tane yüklenmesi), rumenit, rumen papillası anormallikleri diğer nedenlerle. Neden: Merck rumenit ve karaciğer apsesini bu sayfada anmaz, asidozu yalnız süt kaçışlı buzağıda neden olarak sayar"
+ ],
+ "faz": [
+  {
+   "b": "1. Değerlendirme (rumen ve rasyon)",
+   "m": [
+    "Rasyonu ve konsantre:kaba oranını sorgulayın; yem öğütme düzeyini ve yonca pelet kullanımını öğrenin. Neden: Merck bunları lezyonun nedeni sayar",
+    "Buzağıda süt veya süt ikamesinin retikulorumene kaçıp kaçmadığına bakın (emişle değil kovadan içme, kısa sürede içme). Neden: Merck bu mekanizmayı uzamış asidozun nedeni sayar",
+    "Koyunda sağlam duvardan papilla palpasyonu yapın. Neden: Merck bunu betimleyici olarak verir"
+   ]
+  },
+  {
+   "b": "2. Tanı değerlendirmesi",
+   "m": [
+    "Canlıda tanı için rumen sıvısı pH'ına bakın ve asidozu ayırın; parakeratoz için canlıda tanı testi Merck'te yoktur. Neden: Merck tanı yöntemi vermez; rumen pH'ı asidoz tanısı içindir (bkz. asidoz)",
+    "Kesim veya otopsiyle papilla muayenesi yapın. Neden: Merck bulguları kesimde ve otopside betimler"
+   ]
+  },
+  {
+   "b": "3. Tedavi",
+   "m": [
+    "Merck tedavi vermez; rasyonu düzeltin ve asidozu önleyin. Neden: Merck sayfasında tedavi bölümü yoktur",
+    "Eşlik eden asidoz varsa ayrı protokole bakın. Neden: Merck asidozla ilişkiyi kısıtlı verir"
+   ]
+  },
+  {
+   "b": "4. Önleme (rasyon)",
+   "m": [
+    "Sonlandırma dönemi rasyonunda öğütülmemiş içerik kullanın; kaba yem:konsantre oranı 1:3. Neden: Merck bunu verir; önlemenin gerekliliği ve ekonomisinin iyi tanımlanmadığını da yazar",
+    "Buzağıya sütten kesme öncesi ince öğütülmüş konsantreyi kaba yemsiz vermeyin. Neden: Merck bu riski belirtir",
+    "Isıyla işlenmiş yonca peletini sınırlayın. Neden: Merck bunu risk grubu sayar; sınır değeri yoktur"
+   ]
+  },
+  {
+   "b": "5. İzlem",
+   "m": [
+    "Grupta yem değerlendirmesi, kilo artışı ve sindirim bozukluklarını izleyin; verim kaybı kanıtı zayıftır. Neden: Merck verimde azalmanın kanıtının az olduğunu yazar",
+    "Kesimde papilla bulgularını geri bildirim olarak kullanın. Neden: Merck lezyonu kesimde tanımlar; geri bildirim kullanımı genel bilgidir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [],
+ "izlem": [
+  [
+   "Rasyon ve kaba:konsantre oranı",
+   "Rasyon değişiminde ve ayda bir",
+   "1:3 civarı (Merck)"
+  ],
+  [
+   "Kilo artışı",
+   "Ayda bir",
+   "Beklenen artış"
+  ],
+  [
+   "Rumen pH ve asidoz bulguları",
+   "Gerekirse",
+   "Asidoz belirtisi yok"
+  ],
+  [
+   "Kesimde papilla bulgusu",
+   "Kesimde",
+   "Lezyon sıklığı düşmeli"
+  ]
+ ],
+ "komp": [
+  "Rumen asidozu ile birlikte seyredebilir",
+  "Verim kaybı (kanıtı zayıf)",
+  "Kesimde işkembe temizliğinde zorluk"
+ ],
+ "prog": "Canlıda belirgin hastalık yapmaz; Merck verim kaybı kanıtını zayıf bulur. Esas sorun rasyon yönetimidir.",
+ "sahip": [
+  "Bu çoğunlukla kesimde fark edilen bir bulgudur; hayvan genelde hasta görünmez",
+  "Yemi öğütmeden, yeterli kaba yemle verin, ani yem değişikliğinden kaçının",
+  "Buzağıya sütten kesmeden önce kaba yem verin",
+  "Tane yedikten sonra ishal, depresyon veya yemi bırakma olursa hemen haber verin"
+ ],
+ "onl": [
+  "Konsantre:kaba oranı 1:3",
+  "Öğütülmemiş içerik",
+  "Sütten kesme öncesi kaba yem",
+  "Isı işlemli yonca peletini sınırlayın",
+  "Asidozu önleyin"
  ]
 });
 prot("indiges",{
