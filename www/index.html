@@ -595,6 +595,10 @@ G("İdrar yolu",[["oliguri","Az idrar yapma (oligüri)"],["idrar_koku","İdrar k
 G("Sinir sistemi",[["felc_on","Ön bacaklarda veya dört bacakta felç, güçsüzlük"],["pupil_refleks","Işığa pupil refleksi zayıf veya yok"],["spinal_refleks","Spinal refleks değişikliği (artmış veya azalmış)"],["kas_gevsek","Kas tonusu düşük, gevşek felç"]]);
 G("Kas ve iskelet",[["eklem_kisit","Eklem hareket kısıtlılığı, sertlik"],["tendon","Tendon veya bağda hassasiyet, şişlik"]]);
 G("Ayak ve tırnak",[["tirnak_uzama","Tırnak aşırı uzaması, şekil bozukluğu",RUM]]);
+G("Ayak ve tırnak (sığır)",[["dd_lezyon","Ökçe veya parmak arası yarıkta kırmızı, çilek benzeri veya gri-siyah, kıllı, net sınırlı lezyon",["sigir"]],
+ ["taban_lezyon","Tırnak tabanında ülser (kornium çıkıntısı), kanama veya beyaz çizgide ayrılma, apse",["sigir"]],
+ ["okce_oluk","Ökçede V biçimli oluk ve boynuz aşınması",["sigir"]],
+ ["interdij_kitle","Parmak arasında fibröz kitle büyümesi (Limax)",["sigir"]]]);
 G("Deri ve tüy",[["renk","Deride renk değişikliği (hiper veya depigmentasyon)"],["deri_alti_odem","Deri altı ödemi, yaygın şişlik"],["deri_irin","Deriden irinli akıntı, fistül"]]);
 G("Göz",[["enoftalmus","Göz küresi çökük (enoftalmus)"]]);
 G("Kulak",[["kulak_eritem","Kulak kepçesinde kızarıklık, ödem"]]);
@@ -831,6 +835,12 @@ var D=[
   test:"Aspirasyon öyküsü, ultrason, transtrakeal yıkama ve kültür, hemogram",not:"Drenç, sonda, yatalaklık veya buzağı hastalığı sonrası. Merck aspirasyon sayfası sığırı kapsar. Kronik interstisyel pnömoni için Merck'te ayrı sayfa yok (yalnızca ABPEE), bu kayıtta ayırıcı not olarak ele alınır."},
  {id:"meme_odem",ad:"Meme ödemi (sığır)",sp:["sigir"],w:{meme_cukur:8,meme:3,deri_alti_odem:1},ctx:["dogum","gebe"],
   test:"Klinik (çukur, simetri, ağrısızlık), CMT ile mastiti dışlama, kalıcı ödemde serum Mg",not:"Doğuma yakın düve ve yüksek verimli ineklerde. Antepartum fazla tuz ağırlaştırır. Çoğunlukla doğumdan sonra bir hafta içinde geçer. Diüretik ve kortikosteroid Merck'te ad ve doz olmadan sayılır."},
+ {id:"dijital_dermatitis",ad:"Dijital dermatitis (Mortellaro hastalığı)",sp:["sigir"],w:{dd_lezyon:8,topallik:3,ayak:3,parmak_arasi:2},ctx:["suru"],
+  test:"Ayağı yıkayıp lezyonu görme, aktif ve kronik ayrımı",not:"Treponema içeren bakteri grubu. Aktif lezyon ağrılı, ülserli; kronik gri-siyah, ağrısız. Topikal tetrasiklin, ayak banyosu (bakır sülfat veya formalin). Merck'te derişim ve doz yok."},
+ {id:"taban_ulseri",ad:"Taban ülseri ve beyaz çizgi hastalığı",sp:["sigir"],w:{taban_lezyon:8,topallik:3,ayak:3,tirnak_tac:1,harekete_isteksiz:1,sutdus:1},ctx:["dogum"],
+  test:"Ayak kaldırıp temizleme, tırnak pensesi ile ağrı, derin sepsis için şişlik muayenesi",not:"Arka dış tırnakta fleksör tüberozite altında ülser; beyaz çizgide kanama, ayrılma, apse. Gevşek boynuz çıkarma, sağlam tırnağa blok, 3-6 haftada kontrol, erken NSAİİ. Asimetrik şişlik derin dijital sepsistir."},
+ {id:"okce_limax",ad:"Ökçe erozyonu ve interdijital hiperplazi (Limax)",sp:["sigir"],w:{okce_oluk:8,interdij_kitle:8,topallik:2,ayak:2,parmak_arasi:2},ctx:[],
+  test:"Ayak kaldırıp temizleme, kitlede dijital dermatitis taraması",not:"Ökçe erozyonu çoğunlukla topalladırmaz, kesmeyle düzelir. Limax küçükse izlenir, büyük ve topalladıysa cerrahi. Dijital dermatitis eşlik edebilir."},
  {id:"vagal_indiges",ad:"Vagus indigesyonu (kronik indigesyon, Hoflund sendromu)",sp:["sigir"],w:{karin_papple:8,sisme:3,sol_sisme:3,rumen:3,kabizlik:3,kilokaybi:3,istahsiz:3,sutdus:2},ctx:[],
   test:"Atropin testi (nabız 60 altındaysa), rumen sıvısı klorürü, kan K ve Cl, ultrason, radyografi, laparotomi veya rumenotomi",not:"Travmatik retikuloperitonit en sık nedendir. Proksimal ve distal stenoz biçimleri vardır. Neden bulunamazsa veya RDA/volvulus ameliyatından günler sonra gelişirse prognoz kötüdür."},
  {id:"karaciger_apse",ad:"Karaciğer apseleri (rumenit ve karaciğer apsesi)",sp:["sigir"],w:{agri:3,ates:3,istahsiz:3,sutdus:3,kilokaybi:2,karinagri:2,asit:1,ishal:1,aniolum:1,nefes:1},ctx:["rasyon","yem"],
@@ -1309,6 +1319,18 @@ T("meme_odem","planli",[
  ["İlk müdahale","CMT ile mastiti dışlayın | Ağrısız, simetrik, çukur bırakan ödemi doğrulayın"],
  ["Spesifik tedavi","Sık masaj ve sıcak kompres | Ağırsa diüretik ve kortikosteroid (Merck'te ad ve doz yok, hekim kararı) | Sağımı engelliyorsa nazik, sık sağım"],
  ["Önleme","Doğum öncesi tuz kısıtı | Egzersiz, uygun kondisyon, Mg kontrolü"]]);
+T("dijital_dermatitis","planli",[
+ ["İlk müdahale","Ayağı yıkayıp lezyonu görün | Aktif (ağrılı, ülserli) ve kronik (gri-siyah, ağrısız) ayrımı"],
+ ["Spesifik tedavi","Aktif lezyona topikal tetrasiklin esaslı ilaç (sargı veya macun, sargı gerekmez, uygulanırsa 24 saatte çıkar) | Bakır içeren topikaller | Derişim ve süre Merck'te yok"],
+ ["Önleme","Ayak banyosu (bakır sülfat veya formalin, en az 3 m havuz) | Kuru ve temiz zemin | Enfekte hayvanı ayırma"]]);
+T("taban_ulseri","oncelikli",[
+ ["İlk müdahale","Ayağı kaldırın, gevşek boynuzu özenle çıkarın | Asimetrik şişlik varsa derin sepsis"],
+ ["Spesifik tedavi","Taban ülseri: sağlam tırnağa blok | Beyaz çizgi: kenarları inceltin, ökçeyi alçaltın, blok | 3-6 haftada kontrol"],
+ ["Ağrı","Erken olguda NSAİİ (Merck'te ad ve doz yok)"],
+ ["Önleme","Yatma 12-14 saat/gün | Geçiş dönemi yönetimi | Zemin ve kesme | Bakır, çinko, biyotin"]]);
+T("okce_limax","planli",[
+ ["Spesifik tedavi","Ökçe erozyonu: kesmede gevşek boynuz ve anaerop ceplerini çıkarın | Limax küçükse izleyin, eşlik eden dijital dermatitisi tedavi edin | Büyük ve topalladıran: cerrahi çıkarma"],
+ ["Önleme","Islak ve kirli zeminden kaçının | Ayak banyosu, hijyen, uygun kesme"]]);
 T("vagal_indiges","oncelikli",[
  ["İlk müdahale","Nabız 60 altındaysa atropin testi (40 mg SC, 15 dk sonra nabız) | Ameliyat öyküsünü sorun"],
  ["Spesifik tedavi","Nedene göre: TRP için mıknatıs/cerrahi, apse drenajı, tıkaç için rumenotomi, timpani için rumen fistülü | Neden bulunamazsa prognoz vahim"],
@@ -21511,6 +21533,313 @@ prot("meme_odem",{
   "Doğum sonrası meme hijyeni ve mastit izlemi"
  ]
 });
+prot("dijital_dermatitis",{
+ "ozet": "Dijital dermatitis (Mortellaro hastalığı, papiller dijital dermatit): ayak derisinin bulaşıcı hastalığı, çoğunlukla arka ayakta interdijital yarık bölgesinde. Birbirini destekleyen bir bakteri grubu hasarlı deriye girer; Treponema türleri gerekli bileşendir (Merck). Lezyon ağrılı, parlak kırmızı, ülsere olandan daha az ağrılı, gri-siyah, dairesel granülomatöze kadar değişir; çoğu kez beyaz kenar veya kıl benzeri çıkıntılar bulunur. Merck sınıflaması aktif (ağrılı, ülserli, 2 cm üstü) ve kronik (gri-siyah, hiperkeratotik, ağrısız, 2 cm üstü) biçimdir; M0-M4 evrelemesi Merck'te yoktur. Tedavide topikal tetrasiklin esaslı ilaç verilir; derişim, süre, bekleme süresi ve ayak banyosu derişimleri Merck'te yoktur.",
+ "kb": [
+  "Arka ayakta ökçe veya parmak arası yarıkta kırmızı, çilek benzeri, ağrılı, kıllı ülser: aktif dijital dermatitis (Merck)",
+  "Gri-siyah, kalın, kabuklu, ağrısız lezyon: kronik dijital dermatitis (Merck)",
+  "Ani topallık, ayak üstünde simetrik şişlik, kötü kokulu akıntı: ayak çürüğü (foot rot), ayrı kayıt",
+  "Parmak arası soluk deri, ökçede V şeklinde oluk: ökçe erozyonu ve interdijital dermatit",
+  "Aynı sürüde çok sayıda hayvan, ıslak ve kirli zemin: dijital dermatitis salgını riski"
+ ],
+ "tani": [
+  "Öykü: sürüde topallık, ıslak ve aşındırıcı zemin, yeni hayvan girişi, ayak banyosu uygulaması. Neden: Merck risk faktörü olarak mekanik tahriş, su ve kimyasalla maserasyon, ıslak ve aşındırıcı yürüme yüzeyini verir; bazı çiftliklerde daha virülan suşlar olabileceğini belirtir",
+  "Ayağı kaldırıp temizleyerek bakın: ökçe-parmak arası yarık, net sınırlı lezyon, beyaz kenar, kıl benzeri çıkıntı, ağrı. Neden: Merck tanıyı klinik görünüme dayandırır",
+  "Aktif ve kronik ayrımı: aktif, ağrılı ve ülserli, 2 cm üstü; kronik, gri-siyah hiperkeratotik, ağrısız, 2 cm üstü. Neden: Merck bu sınıflamayı verir; tedavi kararı buna göre verilir",
+  "Eşlik edenleri arayın: ayak çürüğü, interdijital hiperplazi, taban ülseri. Neden: Merck interdijital hiperplazide dijital dermatitis bulunmasını ve sığırda ayak çürüğüyle ilişkisini belirtir",
+  "Ayırıcı: ayak çürüğü (simetrik şişlik, çatlak ve kötü koku), interdijital dermatit, interdijital hiperplazi, yabancı cisim. Neden: Merck ayrı ayrı tarif eder; yapılandırılmış ayırıcı listesi Merck'te yoktur"
+ ],
+ "faz": [
+  {
+   "b": "1. Muayene ve ağrı değerlendirmesi (kas-iskelet, deri)",
+   "m": [
+    "Hayvanı uygun biçimde kısıtlayın, ayağı kaldırıp yıkayın ve lezyonu görün; topallık derecesini ve ağrıyı not edin. Neden: Merck tanıyı klinik görünüme dayandırır; ağrı derecesi tedavi kararını etkiler",
+    "Her arka ayağa ve ön ayağa bakın, ayak başına lezyon sayısını yazın. Neden: sürü düzeyinde yaygınlık önlem kararını belirler; genel klinik bilgi, Merck kaynağında yok",
+    "Aktif lezyonla kroniği ayırın (ağrı, ülser, 2 cm). Neden: Merck tedaviyi aktif lezyona, ayak banyosunu kronik biçimde nüks önlemeye bağlar"
+   ]
+  },
+  {
+   "b": "2. Lezyon tedavisi (bağışıklık, deri)",
+   "m": [
+    "Aktif lezyona topikal tetrasiklin esaslı antimikrobiyal, sargı veya macun ile. Neden: Merck bunu verir; derişim, süre ve bekleme süresi Merck'te yoktur, ürün etiketine ve hekim kararına göre; Türkiye ruhsatı doğrulanmadı",
+    "Sargı gereksizdir, uygulanırsa 24 saat içinde çıkarın. Neden: Merck bakterilerin mikroaerofilik olması nedeniyle sargıyı gereksiz sayar ve 24 saat içinde çıkarmayı belirtir",
+    "Bakır içeren topikaller sahada kullanılır. Neden: Merck bunu belirtir; ürün ve derişim yok",
+    "Amaç lezyonun kronikleşmesini hızlandırmak ve ağrıyı azaltmaktır. Neden: Merck topikal tedavinin amacını böyle verir"
+   ]
+  },
+  {
+   "b": "3. Sürü yönetimi ve ayak banyosu (önleme)",
+   "m": [
+    "Kronik lezyonlarda nüksü önlemek için ayak banyosu: bakır sülfat veya formalin; havuz en az 3 m (10 feet) uzunlukta, arka ayak başına en az iki daldırma. Neden: Merck bunu verir; derişim ve sıklık Merck'te yoktur, ürün etiketi ve yerel mevzuat. Formalin kullanımı için güvenlik ve mevzuat ayrıca değerlendirilmelidir; genel klinik bilgi, Merck kaynağında yok",
+    "Hijyen, kuru ve aşındırıcı olmayan zemin, enfekte hayvanı sürüden ayırma, yeni hayvanı yönetme. Neden: Merck önlemi bu şekilde verir",
+    "Ayak banyosu sıklığını aktif lezyon oranını en aza indirecek şekilde ayarlayın. Neden: Merck sıklığı lezyonları en aza indirecek düzeyde belirtir; sıklık değeri vermez"
+   ]
+  },
+  {
+   "b": "4. İzlem, prognoz ve önleme",
+   "m": [
+    "Aktif lezyon oranını, topallığı ve süt verimini izleyin; ayakları düzenli kontrol edin. Neden: Merck önlemi bu oranı en aza indirmeye bağlar; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: topikal tedaviyle ağrı ve topallık azalır, kronikleşme sağlanır; kaynakta sayısal prognoz yok. Neden: Merck formal prognoz vermez; topikal tedavinin amacını belirtir",
+    "Önleme: hijyen, kuru zemin, düzenli ayak banyosu, enfekte hayvan girişini önleme. Neden: Merck bunları verir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [],
+ "izlem": [
+  [
+   "Topallık derecesi",
+   "Haftalık",
+   "Azalmalı"
+  ],
+  [
+   "Aktif lezyon sayısı ve oranı (sürü)",
+   "Aylık, ayak muayenesiyle",
+   "En aza inmeli"
+  ],
+  [
+   "Ayak banyosu çözeltisi ve havuz",
+   "Her kullanımda",
+   "Etiketteki derişim ve temizlik"
+  ],
+  [
+   "Süt verimi ve iştah",
+   "Haftalık",
+   "Korunmalı"
+  ]
+ ],
+ "komp": [
+  "Kronik topallık ve verim kaybı",
+  "İnterdijital hiperplazi (ikincil)",
+  "Taban ülseri ve beyaz çizgi hastalığı için risk artışı (genel klinik bilgi)",
+  "Sürüde yaygın salgın"
+ ],
+ "prog": "Topikal tedaviyle ağrı ve topallık azalır, lezyon kronikleşir; ayak banyosuyla nüks önlenir. Merck sayısal prognoz vermez.",
+ "sahip": [
+  "Ayak lezyonları bulaşıcıdır; hasta hayvanı ayırın, yeni hayvanları gözlemleyin",
+  "Ayak banyosunu hekimin önerdiği ürün ve derişimle, düzenli yapın",
+  "Zemin ve yataklık kuru ve temiz olmalı",
+  "Formalin ve bakır sülfat güvenlik ve çevre yönünden dikkat gerektirir"
+ ],
+ "onl": [
+  "Kuru, aşındırıcı olmayan zemin",
+  "Düzenli ayak banyosu ve ayak kontrolü",
+  "Yeni hayvanları ayak muayenesiyle alın",
+  "Enfekte hayvanı sürüden ayırın"
+ ]
+});
+prot("taban_ulseri",{
+ "ozet": "Taban ülseri ve beyaz çizgi hastalığı (sığır): tırnak boynuzunun hasarı. Taban ülseri: P3'ün (distal falanks) kornium üzerindeki sürekli baskısıyla önce kanama, sonra keratinosit yıkımı ve korniumun dışarı çıkması; tipik yer P3'ün fleksör tüberozitesinin altı, çoğunlukla arka ayağın dış tırnağı. Beyaz çizgi hastalığı: beyaz çizgi bölgesinde kanama, çatlak, ayrılma ve apse; tipik yer arka dış tırnağın abaksiyal beyaz çizgisi (Merck). İkisi de laminit ve boynuz bozukluğu kökenli olabilir, ortak patogenez. Tedavi iki hastalıkta aynıdır: gevşek boynuzu çıkar, sağlam tırnağa blok koy, 3-6 haftada yeniden bak; erken olguda NSAİİ düşünülür. NSAİİ adı ve dozu, blok boyutu, mineral ve biyotin dozu Merck'te yoktur.",
+ "kb": [
+  "Arka dış tırnakta tabanda kırmızı-kahverengi korniuma ulaşan ülser, ağrı ve ağırlık aktarma: taban ülseri",
+  "Beyaz çizgide kanama, ayrılma veya apse, tırnak duvarı boyunca iltihap yolu: beyaz çizgi hastalığı",
+  "Tabanda kırmızı, sarı, mavi veya mor renk değişimi, topallık yok veya hafif: taban kanaması (öncül)",
+  "Ani topallık, ayak üstünde simetrik şişlik, kötü koku: ayak çürüğü, ayrı kayıt",
+  "Asimetrik ayak şişliği, ayağa basmama: derin dijital sepsis olasılığı, acil"
+ ],
+ "tani": [
+  "Öykü: yeni doğum (geçiş dönemi), uzun ayakta durma, sert zemin, düşük yatma süresi, aşırı doluluk, ısı stresi, negatif enerji dengesi, ilk doğum yapan sığırın yetişkin barınağına alışmaması. Neden: Merck bu risk faktörlerini verir",
+  "Ayak kaldırma ve temizlik: taban ülserinde fleksör tüberozite altında kornium çıkıntısı (taze kırmızıdan kahverengi nekrotiğe); beyaz çizgide kanama, ayrılma veya apse. Neden: Merck tanıyı lezyonun görünür çıkmasına dayandırır",
+  "Tırnak muayene pensesi ile ağrı: tüm beyaz çizgi lezyonları ağrılı olmayabilir. Neden: Merck beyaz çizgi lezyonlarının hepsinin ağrılı olmadığını belirtir",
+  "Derin dijital sepsis işaretleri: asimetrik, çoğunlukla abaksiyal şişlik, ağırlık vermeme; derin fleksör tendon kılıfı tutulursa şişlik dewclaw üstüne uzanır. Neden: Merck bunu birincil lezyonun komplikasyonu olarak verir",
+  "Ayırıcı: taban kanaması, ince taban, parmak ucu ülseri ve nekrozu, ayak çürüğü, dijital dermatitis, çatlaklar, derin dijital sepsis. Neden: Merck bu lezyonları aynı bölümde tarif eder"
+ ],
+ "faz": [
+  {
+   "b": "1. Muayene ve ağrı kontrolü (kas-iskelet)",
+   "m": [
+    "Hayvanı kısıtlayıp ayağı kaldırın; topallık derecesi, hangi tırnak, hangi bölge ve ağrıyı kaydedin. Neden: Merck lezyon yerini (fleksör tüberozite altı, arka dış tırnak) ve ağrı testini verir",
+    "Gevşek boynuzu özenle çıkarın, korniuma zarar vermeyin. Neden: Merck taban ülseri ve beyaz çizgi tedavisinde bunu ilk adım verir",
+    "Tırnak ucu ülseri veya nekrozu şüphesinde derinliği değerlendirin. Neden: Merck ince tabanın parmak ucu ülserine ve nekroza ilerleyebileceğini belirtir"
+   ]
+  },
+  {
+   "b": "2. Mekanik tedavi (kas-iskelet)",
+   "m": [
+    "Taban ülseri: sağlam (karşı) tırnağa uygun boyutta blok koyun; ülserli tırnağa basıncı azaltın. Neden: Merck bunu verir; blok boyutu ve malzeme Merck'te yok",
+    "Beyaz çizgi hastalığı: gevşek boynuzu (duvar dahil) çıkarın, lezyon kenarlarını inceltin, ökçeyi alçaltın, uygun blok koyun. Neden: Merck bunu verir",
+    "3-6 hafta sonra iyileşmeyi kontrol edip bloğu çıkarın veya yerini değiştirin. Neden: Merck bu zaman aralığını verir",
+    "Taban kanamasında: küçük ve ağrısızsa ökçeyi alçaltın veya ince blok; büyük, kalıcı ve ağrılıysa taban ülseri gibi blok ve NSAİİ. Neden: Merck bunu verir"
+   ]
+  },
+  {
+   "b": "3. Antiinflamatuvar tedavi (nöroendokrin, ağrı)",
+   "m": [
+    "Erken olguda NSAİİ düşünün: iltihabı ve P3'te yeni kemik oluşumunu azaltmak için. Neden: Merck erken olguda NSAİİ'yi sayar; ilaç adı, doz, süre Merck'te yoktur, kütüphane dozu hekim kararıyla; bekleme süresine dikkat",
+    "Derin dijital sepsiste NSAİİ ve ağrı kontrolü acildir; tek başına antimikrobiyal, blok ve kesme yetersizdir. Neden: Merck bunu belirtir"
+   ]
+  },
+  {
+   "b": "4. Komplikasyon ve ileri karar (kas-iskelet, bağışıklık)",
+   "m": [
+    "Beyaz çizgi apsesi ve akıntı yolunu açıp boşaltın, derin yapı tutulumunu (kornium, P3, tendon kılıfı) araştırın. Neden: Merck ayrılmanın apse ve taç bandı veya ökçe topuğuna uzanan akıntı yoluna ilerleyebildiğini belirtir; boşaltma tekniği genel klinik bilgidir",
+    "Derin dijital sepside cerrahi (artrodez veya ampütasyon) veya ötanazi; kesime göndermek uygun değildir (yatalak riski). Neden: Merck bunu belirtir; seçim yaş, değer, verim, gebelik dönemi, zemin ve bakım olanağına göre",
+    "Yabancı cisim hastalığı veya ayak çürüğü eşliğinde sistemik antimikrobiyal (ayak çürüğü kaydına bakın). Neden: Merck ayak çürüğü için sistemik antimikrobiyali etiket talimatına göre verir"
+   ]
+  },
+  {
+   "b": "5. İzlem, prognoz ve önleme",
+   "m": [
+    "3-6 hafta sonra kontrol, topallık, iştah ve süt verimini izleyin. Neden: Merck kontrolü 3-6 hafta olarak verir",
+    "Prognoz: erken tedavi kritik; geç kalan taban ülserinde P3'te kalıcı kemik değişiklikleri olabilir. Neden: Merck erken tedavinin önemini ve P3'te geri dönüşsüz yapısal hasar riskini belirtir; sayısal prognoz yok",
+    "Önleme: yatma süresi 12-14 saat/gün, dinlenme alanı dışında günde en çok 3-4 saat, rahat yatış yüzeyi, uygun yoğunluk, ısı stresini azaltma, geçiş dönemi yönetimi, ilk doğum yapanı doğumdan en az 60 gün önce yetişkin barınağına alıştırma, doğru ve zamanında kesme, iyi tutuşlu zemin (kauçuk, oluk), sakin sürme, bakır/çinko ve biyotin takviyesi (doz yok). Neden: Merck bunları verir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "flunixin",
+   "Erken olguda NSAİİ; Merck ilaç adı vermez, kütüphane dozu hekim kararıyla; bekleme süresi"
+  ],
+  [
+   "meloksikam",
+   "Alternatif NSAİİ; Merck ilaç adı vermez, bekleme süresi"
+  ]
+ ],
+ "izlem": [
+  [
+   "Topallık derecesi",
+   "Haftalık",
+   "Azalmalı"
+  ],
+  [
+   "Blok durumu ve lezyon",
+   "3-6 haftada",
+   "İyileşme, bloğu çıkar"
+  ],
+  [
+   "Ayak şişliği (asimetrik)",
+   "Her kontrolde",
+   "Yeni şişlik derin sepsis işaretidir"
+  ],
+  [
+   "Süt verimi, kondisyon, yatma süresi",
+   "Haftalık",
+   "Korunmalı"
+  ]
+ ],
+ "komp": [
+  "Kalıcı P3 kemik değişikliği",
+  "Beyaz çizgi apsesi ve akıntı yolu",
+  "Derin dijital sepsis (DIP eklemi, fleksör tendon, navikular bursa)",
+  "Parmak ucu ülseri ve nekroz (ince tabandan)",
+  "Yatalaklık, verim ve fertilite kaybı"
+ ],
+ "prog": "Erken tedavide iyileşme olur; geç kalan olguda kalıcı P3 değişiklikleri ve derin dijital sepsis olabilir. Merck sayısal prognoz vermez.",
+ "sahip": [
+  "Topallayan ineği erken ayırıp tedavi edin, geç kalmak kalıcı hasar yapar",
+  "Blok takılan tırnağın bloğunu hekim önerdiği sürede çıkarın",
+  "Yatma süresini artıracak rahat yataklık sağlayın",
+  "Ayakta ağırlık vermeme ve asimetrik şişlikte hemen haber verin"
+ ],
+ "onl": [
+  "Günde 12-14 saat yatma imkanı, rahat yataklık",
+  "Geçiş dönemi ve ilk doğum yapan düvelerin yönetimi",
+  "Düzenli ve doğru ayak bakımı",
+  "Kayganlık ve aşındırıcılığı olmayan zemin",
+  "Bakır, çinko ve biyotin dengesini kontrol edin"
+ ]
+});
+prot("okce_limax",{
+ "ozet": "Ökçe erozyonu ve interdijital hiperplazi (Limax): Ökçe erozyonu (heel horn erosion), interdijital dermatit kompleksinin parçasıdır; Dichelobacter nodosus (ortak yaşayan, fırsatçı anaerop) ıslak, kirli koşullarda hasarlı deriye ve boynuza girer. Her iki ökçede ağırlık taşımayan yüzeyde V biçimli yüzeysel oluklar ve altında boşluklar görülür; topallık yalnızca erozyon korniuma ulaşırsa olur, rutin kesmede rastlanır. İnterdijital hiperplazi (Limax, interdijital fibrom): parmak arasında fibröz doku büyümesi; kronik tahriş, kötü hijyen, zemin ve ayak çürüğü ile dijital dermatitis ilişkili; çoğu zaman tedavi gerektirmez, büyük ve topalladıysa cerrahi. İnterdijital dermatit için ayrıca 'Ayak çürüğü ve interdijital dermatit' kaydına bakın.",
+ "kb": [
+  "Rutin kesmede ökçede V biçimli oluk, topallık yok: ökçe boynuz erozyonu (Merck)",
+  "Parmak arası soluk, hasarlı deri: interdijital dermatit (ayak çürüğü kaydı)",
+  "Parmak arasında dışarı doğru büyüyen sert veya yumuşak kitle, topallık: interdijital hiperplazi",
+  "Kitle üzerinde kırmızı, ağrılı, kıllı ülser: kitle üzerinde dijital dermatitis (Merck)",
+  "Ani topallık ve simetrik şişlik: ayak çürüğü, ayrı kayıt"
+ ],
+ "tani": [
+  "Öykü: uzun süre ıslak ve kirli zemin, ayak banyosu yok, ayak bakımı geçmişi. Neden: Merck ökçe erozyonunun nedenini ıslak, kirli koşul olarak verir; interdijital hiperplazide kronik tahriş ve kötü hijyeni belirtir",
+  "Ökçe erozyonu: iki ökçede V biçimli yüzeysel oluk, boynuz altında boşluk, boynuzun ağırlık taşımayan yüzeyinin aşınması; çoğunlukla rutin kesmede bulunur. Neden: Merck klinik bulguyu böyle verir",
+  "Topallık varsa erozyonun korniuma ulaşıp ulaşmadığını inceleyin. Neden: Merck topallığın yalnızca korniuma ulaşırsa olduğunu belirtir",
+  "İnterdijital hiperplazi: parmak arasında büyüme, dorsal çıkıntı, kıvam değişken, tahriş ve ayak banyosuna göre; sürtünme yeri ve enfeksiyon. Neden: Merck bu klinik tabloyu verir",
+  "Her kitleyi dijital dermatitis yönünden değerlendirin. Neden: Merck bunu açıkça belirtir",
+  "Ayırıcı: dijital dermatitis, ayak çürüğü, interdijital dermatit, yabancı cisim, tümör. Neden: Merck ilk üçünü ayrı tarif eder; tümör genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "1. Muayene ve ayrım (kas-iskelet, deri)",
+   "m": [
+    "Ayağı yıkayıp ökçe, taban ve parmak arasını değerlendirin; topallık derecesini not edin. Neden: Merck tanıyı görünür lezyona dayandırır",
+    "Ökçe erozyonunu interdijital dermatit kompleksinden, hiperplaziyi dijital dermatitisten ayırın. Neden: Merck ikisini ayrı lezyon olarak verir"
+   ]
+  },
+  {
+   "b": "2. Ökçe erozyonu tedavisi (kas-iskelet)",
+   "m": [
+    "Kesme sırasında ağırlık taşımayan ökçe yüzeyindeki gevşek boynuzu ve oluklardaki anaerop cepleri çıkarın. Neden: Merck tedaviyi bu şekilde verir; ilaç vermez",
+    "Topallık yoksa başka tedavi gerekmez. Neden: Merck topallığın yalnızca korniuma ulaşırsa olduğunu belirtir"
+   ]
+  },
+  {
+   "b": "3. İnterdijital hiperplazi tedavisi (kas-iskelet, cerrahi)",
+   "m": [
+    "Küçük lezyon: tırnak duvarı sürtmüyorsa tedavisiz izleyin; eşlik eden dijital dermatitisi tedavi edin (bkz. dijital dermatitis). Neden: Merck bunu verir",
+    "Büyük, topalladıran ve muhafazakâr tedaviye yanıtsız lezyon: cerrahi çıkarma, interdijital yağ yastığını ayırarak ve interdijital bağlara zarar vermeden. Neden: Merck bunu verir; anestezi, analjezi ve antibiyotik ayrıntısı Merck'te yoktur",
+    "Cerrahi sonrası bölgeyi temiz ve kuru tutun, enfeksiyon izleyin. Neden: genel klinik bilgi, Merck kaynağında yok"
+   ]
+  },
+  {
+   "b": "4. İzlem, prognoz ve önleme",
+   "m": [
+    "Topallık, kitle boyutu ve ökçe lezyonlarını kesmelerde izleyin. Neden: Merck hijyen ve uygun kesmeyi önlemeye bağlar; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: erozyon çoğu zaman topalladırmaz, kesmeyle düzelir; hiperplazi tekrar edebilir. Neden: Merck formal prognoz vermez; tekrar eğilimi genel klinik bilgidir",
+    "Önleme: uzun süre ıslak ve kirli zemin kalmasını önlemek, barınmadaki sütçü ineklerde düzenli uygun ayak banyosu, hijyen, uygun kesme, sağlam zemin. Neden: Merck bunları verir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [],
+ "izlem": [
+  [
+   "Topallık",
+   "Haftalık",
+   "Olmamalı"
+  ],
+  [
+   "Ökçe lezyonları",
+   "Her kesmede",
+   "Gerilemeli"
+  ],
+  [
+   "İnterdijital kitle boyutu",
+   "Aylık ve her kesmede",
+   "Büyümemeli"
+  ],
+  [
+   "Eşlik eden dijital dermatitis",
+   "Her kesmede",
+   "Yok veya inaktif"
+  ]
+ ],
+ "komp": [
+  "Korniuma ulaşan erozyon ve topallık",
+  "İnterdijital hiperplazide ikincil dijital dermatitis",
+  "Ayak çürüğüne ilerleme",
+  "Cerrahi sonrası enfeksiyon veya tekrar"
+ ],
+ "prog": "Ökçe erozyonu çoğunlukla topalladırmaz ve kesmeyle düzelir; hiperplazi küçükse izlenir, büyükse cerrahi gerekir ve tekrar edebilir. Merck sayısal prognoz vermez.",
+ "sahip": [
+  "Ökçe erozyonu genellikle topalladırmaz ama zeminin ıslak ve kirli olduğunu gösterir",
+  "Düzenli ayak kesimi ve temizlik yapın",
+  "Parmak arasında büyüyen kitle fark ederseniz hekime gösterin",
+  "Ayak banyosu uygulamasını hekim önerisiyle yapın"
+ ],
+ "onl": [
+  "Islak ve kirli zeminden kaçının",
+  "Düzenli ayak kontrolü ve doğru kesme",
+  "Barınmadaki ineklerde uygun ayak banyosu",
+  "Stabil, kaymayan zemin"
+ ]
+});
 prot("indiges",{
  "ozet": "Rumen indigesyonu (basit sindirim bozukluğu): ani yem değişimi, aşırı silaj veya tahıl, bozuk veya donmuş yem, üre eklenmiş yem ya da düşük kaliteli kaba yem sonrası rumen ortamının (pH ve mikroplar) bozulması. Genellikle gruptaki birden çok hayvan etkilenir. İştahsızlık, rumen hareketinin azalması veya durması, süt düşüşü görülür, ateş, nabız ve solunum normaldir. Çoğu olgu yemi düzeltince 24-48 saatte kendiliğinden iyileşir. Tek hayvanlı veya ateşli olguda başka hastalık (LDA, travmatik retikuloperitonit, ketozis, vagal indigesyon) düşünülür.",
  "kb": [
@@ -23950,7 +24279,7 @@ var CKSTEPS=[
  {kind:"chips",l:"Metabolik bulgular",ids:[["aseton","Nefeste aseton kokusu"],["kas_zayif","Kas güçsüzlüğü, kolay çökme"],["terleme","Terleme değişikliği"]]}
 ]},
 {t:"Ayak, tırnak ve yürüyüş",how:"Hayvanı yürüt, topallayan bacağı belirle. Tırnak taç bandı, parmak arası ve tabanı temizleyip bak.",items:[
- {kind:"chips",l:"Ayak ve hareket bulguları",ids:[["topallik","Topallık"],["ayak","Tırnak veya ayak lezyonu"],["tirnak_tac","Taç bandında şişlik"],["tirnak_dokul","Tırnak ayrılması"],["parmak_arasi","Parmak arası şişlik veya iltihap"],["eklem","Eklem şişliği"],["tendon","Tendon hassasiyeti"],["harekete_isteksiz","Hareket etmek istemiyor"],["kirik","Kırık şüphesi"]]}
+ {kind:"chips",l:"Ayak ve hareket bulguları",ids:[["topallik","Topallık"],["ayak","Tırnak veya ayak lezyonu"],["tirnak_tac","Taç bandında şişlik"],["tirnak_dokul","Tırnak ayrılması"],["dd_lezyon","Ökçe veya parmak arasında kırmızı, kıllı, ağrılı lezyon"],["taban_lezyon","Tabanda ülser, kanama veya beyaz çizgide ayrılma"],["okce_oluk","Ökçede V biçimli oluk"],["interdij_kitle","Parmak arasında kitle büyümesi"],["parmak_arasi","Parmak arası şişlik veya iltihap"],["eklem","Eklem şişliği"],["tendon","Tendon hassasiyeti"],["harekete_isteksiz","Hareket etmek istemiyor"],["kirik","Kırık şüphesi"]]}
 ]},
 {t:"Sinir sistemi ve göz",how:"Bilinç, duruş, yürüyüş, kulak ve göz refleksleri. Işıkla pupil refleksi, tehdit refleksi.",items:[
  {kind:"chips",l:"Nörolojik bulgular",ids:[["nobet","Nöbet, kasılma"],["ataksi","Dengesiz, sendeliyor"],["titreme","Kas titremesi"],["kassert","Kas sertliği"],["felc_arka","Arka bacaklarda felç, güçsüzlük"],["felc_on","Ön bacaklarda felç, güçsüzlük"],["kas_gevsek","Kas tonusu düşük, gevşek"],["stupor","Bilinç bulanık"],["koma","Koma"],["kor","Körlük, engele çarpma"],["pupil_refleks","Pupil refleksi zayıf veya yok"],["nistagmus","Nistagmus"],["basegme","Başı bir yana eğme"],["opisto","Başı geriye atma"],["donme","Daire çizme"],["basbaski","Başı engele dayama"],["hiperestezi","Ses ve dokunmaya aşırı duyarlı"],["agresyon","Saldırganlık, davranış değişikliği"],["goz","Göz akıntısı"],["gozkirmizi","Göz kızarıklığı"],["kornea","Kornea bulanıklığı"],["gozkisma","Göz kısma, ışıktan kaçma"]]}
