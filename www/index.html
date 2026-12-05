@@ -585,7 +585,10 @@ G("Deri ve tüy",[["urtiker","Kurdeşen (ürtiker)",PET]]);
 G("Genel durum",[["durus","Anormal duruş veya yatış pozisyonu"]]);
 G("Sindirim",[["anus_kirli","Anüs çevresinde kirlenme, yapışma"]]);
 G("Ağız ve diş",[["dis_kayip","Diş eti çekilmesi, diş kaybı"]]);
-G("Solunum",[["krepitasyon","Akciğerde çıtırtı (krepitasyon)"],["gogus_asimetri","Göğüs duvarı hareketlerinde asimetri"],["burun_irin","İrinli, koyu burun akıntısı"]]);
+G("Solunum",[["krepitasyon","Akciğerde çıtırtı (krepitasyon)"],["gogus_asimetri","Göğüs duvarı hareketlerinde asimetri"],["burun_irin","İrinli, koyu burun akıntısı"],
+ ["akc_ses_azal","Akciğer sesleri ön-altta azalmış veya duyulmuyor",["sigir"]],
+ ["gogus_yara","Göğüs duvarında yara, kaburga kırığı veya travma",["sigir"]],
+ ["fetid_burun","Kötü kokulu (fetid) burun akıntısı veya soluk",["sigir"]]]);
 G("Kalp ve dolaşım",[["aritmi","Düzensiz kalp ritmi (aritmi)"]]);
 G("İdrar yolu",[["oliguri","Az idrar yapma (oligüri)"],["idrar_koku","İdrar kokusunda anormallik"],["idrar_durus","İdrar yapma pozisyonunda değişiklik"],["bobrek_agri","Böbrek bölgesinde ağrı"],["perine_islak","Perineal bölgede ıslaklık, idrar yanığı"]]);
 G("Sinir sistemi",[["felc_on","Ön bacaklarda veya dört bacakta felç, güçsüzlük"],["pupil_refleks","Işığa pupil refleksi zayıf veya yok"],["spinal_refleks","Spinal refleks değişikliği (artmış veya azalmış)"],["kas_gevsek","Kas tonusu düşük, gevşek felç"]]);
@@ -819,6 +822,12 @@ var D=[
   test:"Sol kaburgalarda steteskop-perküsyon (ping sesi), ketozis testi",not:"Doğumdan birkaç hafta sonra yüksek verimli ineklerde sık görülür."},
  {id:"abom_ulser",ad:"Abomasum (şirden) ülseri",sp:["sigir"],w:{melena:6,soluk:4,tasikardi:3,disgicirdat:3,istahsiz:4,kolik:2,agri:2,rumen:2,sutdus:3,ates:2,aniolum:2,dehidrasyon:2,kollaps:2,yatalak:2,letarji:2,ishal:1},ctx:["dogum","genc"],
   test:"Dışkıda gizli kan testi (melena), PCV ve hemogram, kanamada klinik anemi bulguları; delinmeden şüphede karın sıvısı ve ultrason",not:"Yüksek verimli ineklerde buzağılamadan sonraki ilk 6 haftada, süt alan buzağılarda 4-12. haftada görülür. Kanayan formda melena ve solukluk, delinen formda ateş ve peritonit; görünüşte sağlıklı hayvan aniden ölebilir. NSAİİ vermeyin."},
+ {id:"plevritis",ad:"Plevritis ve plevral efüzyon (sığır)",sp:["sigir"],w:{akc_ses_azal:8,nefes:3,karinsolunum:3,ates:3,agri:2,kambur:2,oksuruk:2,istahsiz:2,sutdus:2,brisket:2,juguler:1,krepitasyon:1,oks_nemli:1},ctx:[],
+  test:"Toraks ultrasonu (sıvı, konsolidasyon), plevrosentez ve kültür, hemogram, fibrinojen",not:"Genellikle pnömoni veya TRP sonucudur. Merck'te sığıra özgü sayfa yok; UMN sığırda hardware kaynaklı plevral apse ve perikarditte prognozu vahim sayar."},
+ {id:"pnomotoraks",ad:"Pnömotoraks (sığır)",sp:["sigir"],w:{gogus_yara:8,deri_alti_odem:3,nefes:5,karinsolunum:3,solunum_agzi:2,gogus_asimetri:3,akc_ses_azal:2,aniolum:1,agri:2},ctx:[],
+  test:"Muayene, oskültasyon ve perküsyon, ultrason, radyografi; yara varsa plevra ve karın bağlantısı",not:"Travma, yara, kaburga kırığı veya girişim sonrası. Sığırda tam mediasten çift taraflı pnömotoraksı genelde önler. Merck'te sığır sayfası yok; tedavi ilkeleri attan, sığır için doğrulanmamıştır."},
+ {id:"aspirasyon",ad:"Aspirasyon pnömonisi ve kronik interstisyel pnömoni",sp:["sigir"],w:{fetid_burun:7,nefes:3,ates:3,oksuruk:3,oks_nemli:2,krepitasyon:2,yatalak:3,istahsiz:2,sutdus:3,karinsolunum:2,letarji:2,akc_ses_azal:3,kilokaybi:1},ctx:["dogum"],
+  test:"Aspirasyon öyküsü, ultrason, transtrakeal yıkama ve kültür, hemogram",not:"Drenç, sonda, yatalaklık veya buzağı hastalığı sonrası. Merck aspirasyon sayfası sığırı kapsar. Kronik interstisyel pnömoni için Merck'te ayrı sayfa yok (yalnızca ABPEE), bu kayıtta ayırıcı not olarak ele alınır."},
  {id:"vagal_indiges",ad:"Vagus indigesyonu (kronik indigesyon, Hoflund sendromu)",sp:["sigir"],w:{karin_papple:8,sisme:3,sol_sisme:3,rumen:3,kabizlik:3,kilokaybi:3,istahsiz:3,sutdus:2},ctx:[],
   test:"Atropin testi (nabız 60 altındaysa), rumen sıvısı klorürü, kan K ve Cl, ultrason, radyografi, laparotomi veya rumenotomi",not:"Travmatik retikuloperitonit en sık nedendir. Proksimal ve distal stenoz biçimleri vardır. Neden bulunamazsa veya RDA/volvulus ameliyatından günler sonra gelişirse prognoz kötüdür."},
  {id:"karaciger_apse",ad:"Karaciğer apseleri (rumenit ve karaciğer apsesi)",sp:["sigir"],w:{agri:3,ates:3,istahsiz:3,sutdus:3,kilokaybi:2,karinagri:2,asit:1,ishal:1,aniolum:1,nefes:1},ctx:["rasyon","yem"],
@@ -1279,6 +1288,20 @@ T("abom_ulser","oncelikli",[
  ["Spesifik tedavi","Klinik anemi veya PCV %12 altında kan nakli (10-15 mL/kg) ve IV sıvı | Buzağıda H2 bloker veya PPI | Delinmede geniş spektrumlu antibiyotik en az 5 gün | NSAİİ'den kaçının"],
  ["Destek ve beslenme","Ahırda kısıtlama, lezzetli kaba yem"],
  ["Önleme","Nakil, gruplama ve kalabalık stresini azaltın | Uzun iştahsızlığı çabuk çözün"]]);
+T("plevritis","oncelikli",[
+ ["İlk müdahale","Hayvanı yormayın, oksijen gerekiyorsa nemlendirilmiş nazal | Toraks ultrasonu ve plevrosentez"],
+ ["Spesifik tedavi","Penisilin veya oksitetrasiklin, kültüre göre, en az 10-14 gün | Sıvı veya irin varsa drenaj (hekim kararı) | TRP kaynaklı plevral apse ve perikarditte tedavi önerilmez (UMN)"],
+ ["Ağrı","Flunixin veya meloksikam, kısa süre"],
+ ["Destek ve önleme","Sıvı, beslenme, havadar bölme | BRD ve TRP önleme"]]);
+T("pnomotoraks","acil",[
+ ["İlk müdahale","Hayvanı yormayın | Yara varsa hava geçirmez örtüyle geçici kapatın | Dispne ağırsa havayı boşaltma (hekim kararı)"],
+ ["Spesifik tedavi","Dispnesiz olguda konservatif izlem | Açık yarada temizlik, kapatma ve antimikrobiyal | Flail göğüste bandajdan kaçının (at bilgisi)"],
+ ["Destek","Ağrı kontrolü | Saatlik solunum izlemi, plevrit için ultrason"]]);
+T("aspirasyon","acil",[
+ ["İlk müdahale","Sonda veya drenci hemen durdurun | Dispnede nazal oksijen | Hayvanı yormayın"],
+ ["Spesifik tedavi","Penisilin veya oksitetrasiklin, anaerop etkili, 10-14 gün (sık 21-28) | Flunixin | Kültür ve duyarlılığa göre değiştirin"],
+ ["Destek","Oral veya IV sıvı, beslenme | Havadar bölme | Yatalaklığın nedenini düzeltin"],
+ ["Önleme","Drenç ve sonda eğitimi | Ön mide dolgunluğunda sonda yerine IV sıvı"]]);
 T("vagal_indiges","oncelikli",[
  ["İlk müdahale","Nabız 60 altındaysa atropin testi (40 mg SC, 15 dk sonra nabız) | Ameliyat öyküsünü sorun"],
  ["Spesifik tedavi","Nedene göre: TRP için mıknatıs/cerrahi, apse drenajı, tıkaç için rumenotomi, timpani için rumen fistülü | Neden bulunamazsa prognoz vahim"],
@@ -20984,6 +21007,396 @@ prot("abpee",{
   "Monensin (1 gün önce) veya lasalosid (6 gün önce) yemde"
  ]
 });
+prot("plevritis",{
+ "ozet": "Plevritis ve plevral efüzyon (sığır): plevra iltihabı ve plevral boşlukta sıvı veya irin birikimi. Sığırda çoğu zaman bronkopnömoninin (BRD, aspirasyon) veya travmatik retikuloperitonitin (TRP, diyafram ve perikard yoluyla) ikincil sonucudur. DİKKAT: Merck'te sığıra özgü plevritis sayfası yoktur. Bu protokol Merck aspirasyon pnömonisi sayfasındaki plevral bulgu ve tedavi ilkelerine, UMN Büyük Hayvan Cerrahisi kitabındaki sığır notlarına dayanır; ilaç dozu ve göğüs drenajı ayrıntısı kaynaklarda yoktur. Sığırda plevral apse ve TRP kaynaklı perikardit için UMN prognozu vahim sayar, tedavi önermez.",
+ "kb": [
+  "Ateş, hızlı yüzeyel solunum, öksürük, ön-alt akciğerde ses azalması veya sönmesi: bronkopnömoni plevraya yayılmış olabilir, ultrasonla plevral sıvıya bakın (Merck)",
+  "Kambur duruş, dirsekleri açma, hareketten kaçınma ve göğüs ağrısı: plevra ağrısı; TRP ve perikardit de ayırıcıdır",
+  "Ön göğüs ve çene altı ödemi, jugular dolgunluk, kalp sesleri kısık: perikardit (TRP) bakın, ayrı protokol",
+  "Süt düşüşü, iştahsızlık ve ateşle birlikte sağ arka kaburga ağrısı: karaciğer apsesi ve diyafram yolu, ayrı protokol",
+  "Ağız açık solunum ve ani çöküş: pnömotoraks veya ağır dispne, hareketi kısıtlayın"
+ ],
+ "tani": [
+  "Öykü: önceki pnömoni veya BRD, aspirasyon (sonda, drenç, yatalak inek), TRP şüphesi, göğüs travması. Neden: Merck aspirasyon sayfası ve UMN plevral apseyi bu nedenlerle ilişkilendirir",
+  "Oskültasyon: ventral akciğerde ses azalması veya yokluğu, dorsalde artmış bronkovezikuler ses, plevral sürtünme sesi yoksa da plevritis dışlanmaz. Neden: Merck aspirasyon sayfası konsolide alanda ses azalmasını, sürtünme sesinin yokluğunu belirtir",
+  "Toraks ultrasonu: 5 MHz lineer prob ile konsolide ventral akciğer ve hiperekoik plevral sıvı. Neden: Merck bunu verir; sıvı bölmeleri ve fibrin ağı ayrıntısı Merck'te yoktur",
+  "Plevral sıvı örneği (plevrosentez): sitoloji, kültür ve duyarlılık. Neden: Merck aspirasyon sayfası plevrosentezi ve kültürü sayar; sıvı analiz eşik değerleri (hücre sayımı, protein) Merck'te yoktur",
+  "Radyografi: büyük sığırda sınırlı, ventral alanda sıvı bandı ve bronkoalveolar desen; plevral sıvı görüntüyü bozabilir. Neden: Merck aspirasyon sayfası bu sınırlamayı belirtir",
+  "Kan: lökositoz, hiperfibrinojenemi, hiperglobülinemi ve anemi kronik apse/plevritis ile uyumludur. Neden: genel klinik bilgi, Merck ve UMN kaynağında yok",
+  "Ayırıcı: pnömoni, TRP ve perikardit, karaciğer apsesi, vena kava trombozu, tüberküloz, lenfosarkom (mediasten kitlesi), kalp yetmezliği (hidrotoraks). Neden: yapıların birbirini taklit etmesi nedeniyle ultrason ve kan bulgusuyla birlikte değerlendirilir; genel klinik bilgi, Merck ve UMN kaynağında yok"
+ ],
+ "faz": [
+  {
+   "b": "1. Solunum ve genel durum (solunum, dolaşım)",
+   "m": [
+    "Solunum sayısı, çabası, mukoza rengi ve ağız açık solunumu değerlendirin; ağır dispnede hayvanı yormayın, taşıma ve sıkıştırmayı en aza indirin. Neden: ABPEE ve aspirasyon sayfaları düşük pulmoner rezervde hareketin ölüm getirebileceğini belirtir; plevritis için doğrudan Merck cümlesi yoktur",
+    "Isı, nabız, kalp sesleri ve jugular dolgunluğa bakın; kısık kalp sesi ve ön ödem varsa perikarditi ayırın. Neden: UMN perikarditi TRP ikincil sonucu olarak sayar ve sığırda prognozu vahim görür",
+    "Oksijen gerekiyorsa nemlendirilmiş nazal oksijen (ağır olgu veya arter gazında hipoksemi). Neden: Merck aspirasyon sayfası bunu belirtir; akış hızı Merck'te yoktur"
+   ]
+  },
+  {
+   "b": "2. Tanı ve neden araştırması (solunum, sindirim)",
+   "m": [
+    "Toraks ultrasonu ile sıvı, konsolidasyon ve apse arayın; sıvı varsa plevrosentezle örnek alın. Neden: Merck aspirasyon sayfası ultrason ve plevrosentezi verir",
+    "Örneği kültüre ve duyarlılığa gönderin, aerop ve anaerop ekin. Neden: Merck aspirasyon sayfası kültür ve anaerop kültürü, duyarlılığa göre ilaç seçimini belirtir",
+    "TRP için ksifoid ağrı, ping, süt düşüşü ve mıknatıs sonuçlarına bakın; plevral apse ve perikardit TRP kaynaklı olabilir. Neden: UMN plevral apse ve perikarditi sığırda yabancı cisim hastalığına bağlar",
+    "Gerekirse hemogram, fibrinojen, globülin ve serum biyokimya. Neden: kronik iltihabın ağırlığını ve organ etkisini gösterir; genel klinik bilgi, Merck ve UMN kaynağında yok"
+   ]
+  },
+  {
+   "b": "3. Nedene yönelik tedavi (enfeksiyon)",
+   "m": [
+    "Erken ve geniş spektrumlu, anaerop etkili antimikrobiyal: gıda hayvanında Merck aspirasyon sayfası penisilin veya oksitetrasiklini sayar; kültür sonucuna göre değiştirin. Neden: Merck aspirasyon sayfası bu iki ilacı gıda hayvanı için listeler (doz vermez)",
+    "Süre en az 10-14 gün, sık olarak 21-28 gün. Neden: Merck aspirasyon sayfası bu süreyi verir; plevritise özgü süre Merck'te yoktur",
+    "Plevral sıvı ve irin varsa drenaj (göğüs dreni veya torasentez) hekim kararıdır; apse konsolidese drenaj düşünülür. Neden: Merck göğüs dreni ve invaziv önlemleri belirtir, UMN plevral apsede konsolidasyondan sonra drenajı (at) belirtir; sığır için teknik ayrıntı kaynaklarda yoktur",
+    "Yabancı cisme bağlı plevral apse veya perikarditte tedavi önerilmez, ekonomik karar ve kesim değerlendirilir. Neden: UMN sığırda hardware kaynaklı plevral apse ve perikarditi vahim sayar ve tedavi önermez"
+   ]
+  },
+  {
+   "b": "4. Ağrı ve iltihap (nöroendokrin ve ağrı)",
+   "m": [
+    "Flunixin veya meloksikam ile ağrı ve toksemi kontrolü, kısa süre; bekleme süresini unutmayın. Neden: Merck aspirasyon sayfası sığır için flunixin meglumin ve fenilbutazonu ağrı ve toksemi için sayar; ağrı kontrolü solunum çabasını azaltır",
+    "Deksametazon Merck aspirasyon sayfasında sığır için sayılır, ancak doz ve endikasyon verilmez; gebelikte düşük riski vardır, kullanım hekim kararıdır. Neden: Merck sayar fakat doz vermez; kütüphanede sığır dozu yoktur"
+   ]
+  },
+  {
+   "b": "5. Destek (sıvı, beslenme, ortam)",
+   "m": [
+    "Dehidrasyon varsa oral veya IV sıvı; ağır dispnede hayvanı yormayacak sıklıkta uygulayın. Neden: Merck aspirasyon sayfası oral veya IV sıvı ve beslenme desteğini belirtir; hacim vermez",
+    "Havadar, serin ve stressiz bir bölme; sıcakta ısı stresini azaltın. Neden: Merck bunu belirtir",
+    "Başka hayvanlarla temasta pnömoni salgını (BRD) olasılığını değerlendirin, hasta hayvanı ayırın. Neden: Merck BRD'yi birincil neden sayar, bulaşma bakımından sürü yönetimi genel bilgidir"
+   ]
+  },
+  {
+   "b": "6. İzlem, prognoz ve önleme",
+   "m": [
+    "Ateş, solunum sayısı, iştah, süt verimi ve ultrason bulgusunu 24-48 saatte yeniden değerlendirin. Neden: plevral sıvı miktarı ve konsolidasyon antimikrobiyal yanıtı gösterir; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: erken tedaviyle ihtiyatlı; yaygın yapışıklık, apse, perikardit veya yabancı cisim varsa vahim. Neden: Merck aspirasyon sayfası kronik apse ve plevral yapışıklıkların solunum kapasitesini ve ısı toleransını azalttığını belirtir; UMN hardware kaynaklı plevral apsede prognozu vahim sayar",
+    "Önleme: BRD'de erken tanı ve sürü yönetimi, TRP önleme (mıknatıs, yem temizliği), aspirasyon riskli işlemlerde doğru uygulama. Neden: Merck aspirasyon sayfası uygulama eğitimi ve altta yatan hastalığın önlenmesini belirtir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "penisilin",
+   "Merck aspirasyon sayfası gıda hayvanında penisilin veya oksitetrasiklini sayar; kütüphane dozu hekim kararıyla"
+  ],
+  [
+   "oksit_uz",
+   "Alternatif; bölgesel direnç ve antibiyogram, kütüphane dozu hekim kararıyla"
+  ],
+  [
+   "flunixin",
+   "Ağrı ve toksemi, kısa süre, damar dışına kaçırmayın; bekleme süresi"
+  ],
+  [
+   "meloksikam",
+   "Ağrı ve ateş için alternatif NSAİİ, bekleme süresi"
+  ]
+ ],
+ "izlem": [
+  [
+   "Ateş",
+   "Günde 2 kez",
+   "Normale dönmeli"
+  ],
+  [
+   "Solunum sayısı ve çabası",
+   "Günde 2 kez",
+   "Azalmalı, ağız açık solunum olmamalı"
+  ],
+  [
+   "Toraks ultrasonu (sıvı ve konsolidasyon)",
+   "48-72 saatte ve yanıta göre",
+   "Sıvı ve konsolidasyon azalmalı"
+  ],
+  [
+   "İştah, süt verimi",
+   "Günlük",
+   "Artmalı"
+  ],
+  [
+   "Fibrinojen ve lökosit",
+   "Haftalık veya yanıta göre",
+   "Düşmeli"
+  ]
+ ],
+ "komp": [
+  "Plevral apse ve yapışıklık, kronik solunum yetmezliği",
+  "Perikardit ve kalp yetmezliği (TRP kaynaklı)",
+  "Septisemi ve embolik komplikasyonlar",
+  "Isı toleransında ve verimde kalıcı düşüş"
+ ],
+ "prog": "Erken ve uygun tedaviyle ihtiyatlı; yaygın plevral yapışıklık, apse, perikardit veya yabancı cisim kaynaklıysa vahim, tedavi önerilmez (UMN, Merck aspirasyon sayfası).",
+ "sahip": [
+  "Nefes darlığı olan hayvanı yormayın ve ısıdan koruyun",
+  "Tedavi uzun sürer (haftalar), antibiyotik süresini kısaltmayın",
+  "Süt ve et için bekleme sürelerine uyun",
+  "Hastalık kalıcı iz bırakabilir, ekonomik karar için hekimle konuşun",
+  "Ağız açık solunum ve çökme olursa hemen haber verin"
+ ],
+ "onl": [
+  "Sürüde BRD'yi erken yakalayın ve tedavi edin",
+  "Yemde tel ve çivi önleme, rumen mıknatısı",
+  "Drenç ve sonda uygulamasını doğru yapın",
+  "Yeni hayvanları ayrı gözlemleyin"
+ ]
+});
+prot("pnomotoraks",{
+ "ozet": "Pnömotoraks (sığır): plevral boşlukta hava birikimi; akciğer kısmen veya tamamen çöker. Nedenleri göğüs duvarı yaraları ve kaburga kırıkları, tıbbi girişimler (trokar, plevrosentez) ve akciğer lezyonlarıdır. DİKKAT: Merck'te sığır pnömotoraks sayfası yoktur; UMN Büyük Hayvan Cerrahisi'nde ayrıntılı bölüm yalnızca at için yazılmıştır. Bu protokolün tedavi kısmı at bölümündeki ilkelerdir, sığır için doğrulanmış prosedür değildir. Tek sığıra özgü bilgi: sığırda tam mediasten çift taraflı pnömotoraksı genelde engeller (UMN).",
+ "kb": [
+  "Travma sonrası ani hızlı yüzeyel solunum ve göğüs yarası: açık pnömotoraks (emici yara) olabilir, yarayı hava geçirmez kapatın",
+  "Boyun, aksilla veya omuz çevresinde deri altı çıtırtı (amfizem): hava yara veya mediastenden yayılmış olabilir",
+  "Göğüs duvarında asimetri ve kaburga krepitasyonu: kaburga kırığı ve flail segment",
+  "Yüksek riskli girişim sonrası ani dispne: iyatrojenik pnömotoraks",
+  "Dispne ile birlikte ateş ve ön ödem varsa pnömoni ve TRP komplikasyonu ayırıcıdır"
+ ],
+ "tani": [
+  "Öykü: travma, kesici veya penetran yara, girişim, doğum sırasında kaburga kırığı (buzağı). Neden: UMN göğüs yaralarını plevral boşluk hastalığının en sık nedeni sayar; buzağı doğumunda kaburga kırığını belirtir (at yavrusunda)",
+  "Muayene: hızlı, yüzeysel, bazen karın destekli solunum; yara varsa hava emme sesi; deri altı amfizem. Neden: UMN pnömotoraksı hızlı çoğu kez yüzeyel solunum ve sıkıntıyla verir",
+  "Oskültasyon: dorsalde akciğer seslerinin yokluğu veya azalması, perküsyonda hipersonor. Neden: genel klinik bilgi, Merck ve UMN kaynağında yok",
+  "Ultrason, radyografi ve/veya sıvı değerlendirmesi: plevral ve peritoneal boşluk birlikte değerlendirilir. Neden: UMN, 6. interkostal aralıktan sonraki yaraların peritona da ulaşabileceğini belirtir",
+  "Ayırıcı: pnömoni, ABPEE (interstisyel amfizem, bül), diyafram fıtığı, TRP, kalp yetmezliği, ağır timpani ve abomasal veya ruminal sorunlar. Neden: Merck ABPEE'de akciğerin sönmediğini, ağır ödem ve amfizem bulunduğunu belirtir; diğerleri genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "1. Acil stabilizasyon (solunum)",
+   "m": [
+    "Hayvanı yormayın ve sedasyondan kaçının; yara varsa hava geçirmez örtüyle geçici kapatın (sütürle veya yapışkan, geçirmez bandaj). Neden: UMN saha yönetiminde geçici sütür veya geçirmez bandajı verir (at); hava girişini durdurur",
+    "Dispne ağırsa plevral boşluktan hava boşaltılması düşünülür (torasentez veya göğüs dreni, hekim kararı). Neden: UMN dispne ile seyreden pnömotoraksta torasentez veya dren belirtir (at), sığır tekniği kaynakta yoktur",
+    "Dispne yoksa konservatif izlem. Neden: UMN dispnesiz pnömotoraksta konservatif yönetimi belirtir (at)",
+    "Sığırda tam mediasten çift taraflı pnömotoraksı genelde önler. Neden: UMN bunu cerrahi için avantaj olarak belirtir"
+   ]
+  },
+  {
+   "b": "2. Yara ve kırık değerlendirmesi (kas-iskelet, deri)",
+   "m": [
+    "Göğüs yarasını inceleyin, plevra ve karın boşluğu ile bağlantıyı değerlendirin; yarayı temizleyin ve gerekirse kapatın. Neden: UMN yara sonrası her iki boşluğun değerlendirilmesini belirtir",
+    "Kaburga kırığında hareketi kısıtlayın, flail göğüs duvarında (3 ve üstü komşu kaburga, ikiden fazla yerde kırık) bandaj kullanmayın. Neden: UMN bunu yavrularda belirtir (at); sığırda doğrulanmamıştır",
+    "Deri altı amfizemde yarayı paketleyip tek yönlü valf olmasını önleyin. Neden: UMN deri altı amfizemde bunu belirtir (at)"
+   ]
+  },
+  {
+   "b": "3. Enfeksiyon ve ağrı (bağışıklık, nöroendokrin)",
+   "m": [
+    "Açık yara veya girişim kaynaklıysa antimikrobiyal ve tetanos korumasını değerlendirin. Neden: kontamine penetran yarada enfeksiyon ve plevrit riski; genel klinik bilgi, genel klinik bilgi, Merck ve UMN kaynağında yok",
+    "NSAİİ ile ağrı kontrolü, bekleme süresine dikkat. Neden: ağrı yüzeyel solunumu artırır; genel klinik bilgi"
+   ]
+  },
+  {
+   "b": "4. İzlem, prognoz ve önleme",
+   "m": [
+    "Solunum sayısı, çabası ve amfizem yayılımını saatlik izleyin; kötüleşirse yeniden havayı boşaltın. Neden: UMN hava çıkarma ve girişi engellemeyi hedef olarak belirtir; saat aralığı genel klinik bilgidir",
+    "Plevrite, apseye veya enfeksiyona geçiş için ateş ve ultrason izlemi (bkz. plevritis protokolü). Neden: UMN plevritte antibiyotik ve apse drenajını belirtir (at)",
+    "Prognoz: küçük kapalı pnömotoraksta iyi, geniş açık yara, flail segment veya plevral enfeksiyonda ihtiyatlı-vahim. Neden: UMN at serisinde 7 aksiller yara olgusunun tamamının taburcu olduğunu belirtir; sığır serisi kaynakta yok",
+    "Önleme: göğüs bölgesine yönelik girişimlerde uygun teknik ve hava geçirmez kapatma, kaburga travması riski taşıyan zor doğumda dikkat. Neden: iyatrojenik ve travmatik nedenlerin azaltılması; genel klinik bilgi"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "penisilin",
+   "Açık yara veya girişim kaynaklıysa; kütüphane dozu hekim kararıyla"
+  ],
+  [
+   "flunixin",
+   "Ağrı kontrolü, kısa süre, bekleme süresi"
+  ]
+ ],
+ "izlem": [
+  [
+   "Solunum sayısı ve çabası",
+   "Saatlik, sonra günde 3-4 kez",
+   "Azalmalı"
+  ],
+  [
+   "Deri altı amfizem yayılımı",
+   "Günde 2 kez",
+   "Genişlememeli"
+  ],
+  [
+   "Yara ve plevral boşluk (ultrason)",
+   "Günlük",
+   "Hava ve sıvı artmamalı"
+  ],
+  [
+   "Ateş",
+   "Günde 2 kez",
+   "Normal"
+  ]
+ ],
+ "komp": [
+  "Gerilim pnömotoraksı ve akut solunum yetmezliği",
+  "Plevral enfeksiyon, apse ve empiyem",
+  "Deri altı amfizemle ısı kaybı sorunu ve yayılım",
+  "Kaburga kırığı ve flail göğüs"
+ ],
+ "prog": "Küçük kapalı pnömotoraksta iyi; geniş açık yara, flail göğüs veya plevral enfeksiyonda ihtiyatlı-vahim. Sığır serisi kaynakta yok; at bilgisi doğrulanmış değildir (UMN).",
+ "sahip": [
+  "Göğüs yarası veya ani nefes darlığında hayvanı yormayın, hemen haber verin",
+  "Yarayı kendi başınıza açmayın; temiz ve kuru bir bezle kapatın",
+  "Deri altında kabarma ve çıtırtı varsa not edin",
+  "Ağız açık solunum ve çökme acildir"
+ ],
+ "onl": [
+  "Göğüs travması riskli ortamları ve çıkıntıları düzeltin",
+  "Zor doğumda buzağıyı aşırı kuvvetle çekmeyin",
+  "Göğüs bölgesine girişimde uygun teknik",
+  "Kırık veya yaralanmayı geç bırakmadan muayene ettirin"
+ ]
+});
+prot("aspirasyon",{
+ "ozet": "Aspirasyon pnömonisi (sığır): yabancı sıvı veya madde (drenç, sonda, süt, kusma/regürjitasyon, yatalak inekte tükürük ve rumen içeriği) solunum yoluna kaçar; kraniyoventral bronkopnömoni, çoğu kez anaerop ve nekrotik, ağır toksemiyle seyreder. Merck aspirasyon pnömonisi sayfası sığırı kapsar. Prognoz ihtiyatlıdan vahime kadar; süt hastalığı tedavisi sonrası aspirasyon çoğunlukla ölümcüldür (Merck). KRONİK İNTERSTİSYEL (ATİPİK) PNÖMONİ: Merck'te ayrı bir kronik interstisyel pnömoni sayfası yoktur, yalnızca akut tablo (ABPEE, 3-metilindol) bulunur; bu kayıt kronik interstisyel pnömoniyi aspirasyonla ilgili ayırıcı ve tanı notu olarak ele alır (ayrıntılar genel klinik bilgidir).",
+ "kb": [
+  "Drenç veya sonda sonrası öksürük, ateş, fetid burun akıntısı: aspirasyon pnömonisi (Merck)",
+  "Yatalak inek (hipokalsemi, toksemi, travma) ve ağır nefes: aspirasyon; ön-alt akciğer sesleri azalmış, endotoksemi bulguları",
+  "Buzağıda difteritik stomatit veya laringit, mekonyum aspirasyonu, doğum stresi: aspirasyon (Merck)",
+  "Öksürük ve zayıflama, haftalarca süren hırıltı, tedaviye dirençli: kronik interstisyel pnömoni, kronik apse, yapışıklık",
+  "Mera değişiminden günler sonra çok sayıda hayvanda hızlı soluma ve ağız açık nefes: ABPEE (ayrı kayıt)"
+ ],
+ "tani": [
+  "Öykü: 1-2 gün önce aspirasyon, drenç veya sonda, yatalaklık (süt hastalığı), buzağı hastalığı. Neden: Merck en net göstergeyi 1-2 gün önceki aspirasyon öyküsü olarak belirtir; görünür lezyon yokluğu tedaviyi geciktirmemelidir",
+  "Muayene: ateş 40-40,5 derece (dehidrasyonda düşebilir), fetid, bazen kırmızı-kahverengi veya yeşil burun akıntısı, solunum sayısı 40-60 üstü yüzeysel karın solunumu, mukoza koyu kırmızı, kambur ve ağrı. Neden: Merck bu bulguları verir",
+  "Oskültasyon: konsolide alanda ses yokluğu, başka yerde artmış bronkovezikuler ses; plevral sürtünme sesi olmayabilir. Neden: Merck bunu verir",
+  "Ultrason (5 MHz lineer): kraniyoventral konsolidasyon, hiperekoik plevral sıvı. Neden: Merck bunu verir",
+  "Radyografi: ventral loblarda bronkoalveoler desen; hasar bir veya birkaç gün sonra görünebilir. Neden: Merck bunu belirtir",
+  "Transtrakeal veya endotrakeal yıkama: sitoloji, aerop ve anaerop kültür, duyarlılık; plevral sıvı varsa plevrosentez. Neden: Merck bunu verir",
+  "Hemogram, biyokimya, hastanede seri arter gazı. Neden: Merck ek test olarak sayar",
+  "Kronik interstisyel pnömoniyi ayırın: yumuşak öksürük, haftalarca süren nefes güçlüğü, hırıltı, ateşsiz veya hafif ateşli, ses yaygın; mera, küflü yem, toksin ve BRSV öyküsü. Neden: genel klinik bilgi; Merck'te ayrı sayfa yok, yalnızca ABPEE akut tablodur ve nedeni 3-metilindol olarak verir",
+  "Ayırıcı: BRD (nakil pnömonisi), M. bovis pnömonisi, plevritis, ABPEE, kalp yetmezliği, akciğer apsesi, vena kava trombozu. Neden: Merck aspirasyon sayfası sığırda altta yatan nedenleri sayar; ayırıcı listesi genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "1. Acil: hava yolu ve solunum (solunum, dolaşım)",
+   "m": [
+    "Sonda veya drenç sırasında öksürük, geri akım veya salgı gelirse işlemi hemen durdurun; baş yukarıda dil dışarıdayken sonda vermeyin. Neden: Merck bu durumları aspirasyon için yüksek riskli sayar ve geri akımda durdurmayı belirtir",
+    "Dispne ve hipoksemi için nemlendirilmiş nazal oksijen (ağır olgu veya arter gazında hipoksemi). Neden: Merck bunu belirtir; akış hızı vermez",
+    "Hayvanı yormayın, havadar ve serin bölmeye alın. Neden: Merck havalandırmalı veya klimalı barınmayı ve ısı stresini azaltmayı belirtir"
+   ]
+  },
+  {
+   "b": "2. Tanı ve neden (solunum, sindirim)",
+   "m": [
+    "Ultrason, trakeal yıkama ve kültür alın; sonucu beklemeden tedaviye başlayın. Neden: Merck lezyon görülmeyişinin agresif tedaviyi geciktirmemesi gerektiğini belirtir",
+    "Altta yatan nedeni arayın: hipokalsemi veya diğer yatalaklık nedenleri, mastit, metrit, yutma bozukluğu, yemek borusu veya ön mide tıkanıklığı. Neden: Merck yatalak ineğin zayıflık nedenlerini (toksemi, hipokalsemi, potasyum, magnezyum, fosfor) sayar",
+    "Plevral sıvı varsa plevritis protokolüne bakın. Neden: Merck plevral sıvıyı ultrasonda gösterir ve plevrosentez belirtir"
+   ]
+  },
+  {
+   "b": "3. Antimikrobiyal tedavi (bağışıklık)",
+   "m": [
+    "Erken, geniş spektrumlu, anaerop etkili: sığır için Merck penisilin veya oksitetrasiklini sayar; kültür ve duyarlılığa göre değiştirin. Neden: Merck bunu belirtir; doz vermez, kütüphane dozu hekim kararıyla",
+    "Süre en az 10-14, sık olarak 21-28 gün. Neden: Merck bu süreyi verir",
+    "Kloramfenikol gıda hayvanında yasaktır. Neden: Merck bunu ABD için belirtir; Türkiye mevzuatı bu kaynakta aranmadı"
+   ]
+  },
+  {
+   "b": "4. Ağrı, toksemi ve iltihap (nöroendokrin)",
+   "m": [
+    "Flunixin meglumin veya fenilbutazon ağrı ve toksemi için; bekleme süresi ve etiket kısıtları. Neden: Merck sığır ve at için bu iki NSAİİ'yi sayar; fenilbutazon kütüphanede sığır için yoktur ve gıda hayvanında çoğu yerde yasaktır",
+    "Deksametazon Merck sayfasında sığır için sayılır, ancak doz verilmez; gebelikte düşük riski. Neden: Merck sayar fakat doz vermez; kütüphanede sığır dozu yoktur"
+   ]
+  },
+  {
+   "b": "5. Destek (sıvı, beslenme)",
+   "m": [
+    "Dehidrasyonda oral veya IV sıvı, beslenme desteği; ön mide dolgunluğunda sonda yerine IV sıvıyı ve 4-6 saat beklemeyi düşünün. Neden: Merck regürjitasyon riski nedeniyle bunu belirtir; hacim vermez",
+    "Gerekirse göğüs dreni ve diğer invaziv girişimler (hekim kararı). Neden: Merck bunu belirtir; teknik ayrıntı yok"
+   ]
+  },
+  {
+   "b": "6. Kronik interstisyel pnömoni (seçilmiş olgular)",
+   "m": [
+    "Tetikleyiciyi kaldırın: mera ve yem değişimi, küflü yem, toksin (ör. küf ve bitki), duman. Neden: genel klinik bilgi; Merck ABPEE için mera yönetimini ve monensin/lasalosid önlemeyi belirtir",
+    "Antimikrobiyal yalnızca ikincil bakteriyel pnömoni bulgusu varsa; antiinflamatuvar (NSAİİ, glukokortikoid) hekim kararı. Neden: Merck ABPEE için etkili tedavi olmadığını belirtir; kronik biçim için yönerge Merck'te yok",
+    "ABPEE olguları için ayrı kaydı kullanın (mera değişimi öyküsü, akut seyir). Neden: Merck bunu ayrı hastalık olarak verir"
+   ]
+  },
+  {
+   "b": "7. İzlem, prognoz ve önleme",
+   "m": [
+    "Ateş, solunum sayısı, ultrason ve iştahı günlük, kültür sonuçlarını geldiğinde izleyin. Neden: tedavi yanıtını gösterir; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: ihtiyatlıdan vahime; süt hastalığı tedavisi sonrası aspirasyon çoğunlukla ölümcül, endotoksemili yatalak inek 1-2 günde ölebilir; yaşayanlarda kronik apse ve plevral yapışıklık olabilir. Neden: Merck bunu verir",
+    "Önleme: yatalaklığa yol açan hastalıkları önlemek, drenç ve sonda uygulayanları eğitmek, doğru kısıtlama, sıvıyı yutma hızından hızlı vermemek. Neden: Merck bunu belirtir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "penisilin",
+   "Merck sığır için penisilin veya oksitetrasiklin; kütüphane dozu hekim kararıyla"
+  ],
+  [
+   "oksit_uz",
+   "Alternatif; antibiyogram"
+  ],
+  [
+   "flunixin",
+   "Ağrı ve toksemi, kısa süre; damar dışına kaçırmayın"
+  ],
+  [
+   "meloksikam",
+   "Alternatif NSAİİ, bekleme süresi"
+  ]
+ ],
+ "izlem": [
+  [
+   "Ateş",
+   "Günde 2 kez",
+   "Normale dönmeli"
+  ],
+  [
+   "Solunum sayısı ve çabası",
+   "Günde 2-3 kez",
+   "Azalmalı"
+  ],
+  [
+   "Toraks ultrasonu",
+   "48-72 saatte",
+   "Konsolidasyon azalmalı"
+  ],
+  [
+   "Hidrasyon, iştah, süt verimi",
+   "Günlük",
+   "Düzelmeli"
+  ],
+  [
+   "Kültür ve duyarlılık",
+   "Sonuç gelince",
+   "İlaç seçimini uyarla"
+  ]
+ ],
+ "komp": [
+  "Akciğer apsesi ve gangren",
+  "Plevral yapışıklık, plevritis ve empiyem",
+  "Endotoksemi ve septisemi",
+  "Kronik solunum yetmezliği ve ısı toleransı kaybı",
+  "Ani ölüm (büyük hacimli aspirasyon)"
+ ],
+ "prog": "İhtiyatlıdan vahime kadar; süt hastalığı tedavisi sonrası aspirasyon çoğunlukla ölümcüldür; yatalak ve endotoksemili sığır 1-2 günde ölebilir; yaşayanlar kronik apse ve plevral yapışıklıkla kalabilir (Merck).",
+ "sahip": [
+  "Zorla su, ilaç veya süt vermeyin, öksürürse hemen durdurun",
+  "Yatalak hayvanı mümkünse göğüs üstü (sternal) pozisyonda tutun (genel klinik bilgi)",
+  "Tedavi 2-4 hafta sürebilir, kısaltmayın",
+  "Et ve süt bekleme süresine uyun",
+  "Fetid burun akıntısı, ağır nefes veya kötüleşme olursa hemen haber verin"
+ ],
+ "onl": [
+  "Yatalaklığa yol açan hastalıkları (süt hastalığı vb.) erken tedavi edin",
+  "Drenç ve sonda uygulayanları eğitin, doğru sondayı kullanın",
+  "Ön mide dolgunluğunda sonda yerine IV sıvı",
+  "Buzağıda difteritik stomatit ve laringiti erken tedavi edin"
+ ]
+});
 prot("indiges",{
  "ozet": "Rumen indigesyonu (basit sindirim bozukluğu): ani yem değişimi, aşırı silaj veya tahıl, bozuk veya donmuş yem, üre eklenmiş yem ya da düşük kaliteli kaba yem sonrası rumen ortamının (pH ve mikroplar) bozulması. Genellikle gruptaki birden çok hayvan etkilenir. İştahsızlık, rumen hareketinin azalması veya durması, süt düşüşü görülür, ateş, nabız ve solunum normaldir. Çoğu olgu yemi düzeltince 24-48 saatte kendiliğinden iyileşir. Tek hayvanlı veya ateşli olguda başka hastalık (LDA, travmatik retikuloperitonit, ketozis, vagal indigesyon) düşünülür.",
  "kb": [
@@ -23410,7 +23823,7 @@ var CKSTEPS=[
  {kind:"chips",l:"Dışkı bulguları",ids:[["ishal","İshal"],["kanliishal","Kanlı ishal"],["melena","Siyah, katran gibi"],["mukus","Mukuslu"],["kabizlik","Kuru, az, kabızlık"],["dis_tane","Sindirilmemiş tane, köpüklü"],["tenezm","Ikınma"],["anus_kirli","Kuyruk ve anüs çevresi kirli"]]}
 ]},
 {t:"Akciğer ve üst solunum yolu",how:"İki tarafta akciğer alanını dinle; burun akıntısı, öksürük, ses.",items:[
- {kind:"chips",l:"Solunum bulguları",ids:[["oksuruk","Öksürük"],["burun","Burun akıntısı"],["burun_irin","İrinli burun akıntısı"],["burunkan","Kanlı burun akıntısı"],["hirilti","Hırıltılı, ıslıklı solunum"],["krepitasyon","Akciğerde çıtırtı"],["karinsolunum","Karın kasıyla solunum"],["gogus_asimetri","Göğüs hareketinde asimetri"],["nefes","Nefes güçlüğü"]]}
+ {kind:"chips",l:"Solunum bulguları",ids:[["oksuruk","Öksürük"],["burun","Burun akıntısı"],["burun_irin","İrinli burun akıntısı"],["burunkan","Kanlı burun akıntısı"],["hirilti","Hırıltılı, ıslıklı solunum"],["krepitasyon","Akciğerde çıtırtı"],["karinsolunum","Karın kasıyla solunum"],["gogus_asimetri","Göğüs hareketinde asimetri"],["nefes","Nefes güçlüğü"],["akc_ses_azal","Akciğer sesi ön-altta azalmış"],["gogus_yara","Göğüs duvarında yara veya kaburga kırığı"],["fetid_burun","Kötü kokulu burun akıntısı veya soluk"]]}
 ]},
 {t:"Meme ve süt",how:"Dört çeyreği elle muayene et (ısı, sertlik, şişlik, asimetri), ilk sütleri kaba kapta çek, pıhtı ve renk değişikliğine bak.",items:[
  {kind:"chips",l:"Meme ve süt bulguları",ids:[["meme","Memede şişlik, sertlik"],["sut_degisim","Sütte pıhtı, renk veya kıvam değişimi"],["meme_basi","Meme başında lezyon"],["sutdus","Süt veriminde düşüş"],["sutyag","Süt yağında düşüş"]]}
