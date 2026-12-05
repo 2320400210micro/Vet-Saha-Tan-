@@ -815,6 +815,8 @@ var D=[
   test:"Ksifoid bölgede ağrı testi, metal dedektör, hemogram ve fibrinojen, ultrasonografi",not:"Tel veya çivi yemiş inekte aniden düşen süt ve işkembe hareketsizliği."},
  {id:"lda",ad:"Sol abomasum yer değiştirmesi",sp:["sigir"],w:{durus:2,istahsiz:4,rumen:3,sutdus:5,sisme:2,kabizlik:2,ishal:1,ping:7},ctx:["dogum"],
   test:"Sol kaburgalarda steteskop-perküsyon (ping sesi), ketozis testi",not:"Doğumdan birkaç hafta sonra yüksek verimli ineklerde sık görülür."},
+ {id:"abom_ulser",ad:"Abomasum (şirden) ülseri",sp:["sigir"],w:{melena:6,soluk:4,tasikardi:3,disgicirdat:3,istahsiz:4,kolik:2,agri:2,rumen:2,sutdus:3,ates:2,aniolum:2,dehidrasyon:2,kollaps:2,yatalak:2,letarji:2,ishal:1},ctx:["dogum","genc"],
+  test:"Dışkıda gizli kan testi (melena), PCV ve hemogram, kanamada klinik anemi bulguları; delinmeden şüphede karın sıvısı ve ultrason",not:"Yüksek verimli ineklerde buzağılamadan sonraki ilk 6 haftada, süt alan buzağılarda 4-12. haftada görülür. Kanayan formda melena ve solukluk, delinen formda ateş ve peritonit; görünüşte sağlıklı hayvan aniden ölebilir. NSAİİ vermeyin."},
  {id:"asidoz",ad:"Işkembe asidozu (aşırı tane tüketimi)",sp:RUM,w:{kdt_uzun:3,terleme:1,ishal:3,istahsiz:4,rumen:4,letarji:3,dehidrasyon:3,topallik:2,sisme:2,disgicirdat:1},ctx:["suru"],
   test:"Işkembe sıvısı pH ölçümü, yem öyküsü, mikroskopi",not:"Ani yem değişimi veya tahıl çuvalına ulaşma öyküsü. Hızlı seyrederse ölüme gider."},
  {id:"indiges",x:["ates"],ad:"Rumen indigesyonu (basit sindirim bozukluğu)",sp:RUM,w:{istahsiz:4,rumen:5,sutdus:3,kabizlik:2,ishal:1,letarji:2,sisme:1},ctx:["yem","suru"],
@@ -1247,6 +1249,11 @@ T("lda","oncelikli",[
  ["Spesifik tedavi","Cerrahi düzeltme (sağ yan omentopeksi veya sol yan abomasopeksi) | Seçili olguda yuvarlama tekniği"],
  ["Destek ve beslenme","Elektrolit (hipokloremik, hipokalemik metabolik alkaloz) ve iştah desteği"],
  ["Önleme","Doğum öncesi yem ve lif dengesi, ketozis ve hipokalsemi kontrolü"]]);
+T("abom_ulser","oncelikli",[
+ ["İlk müdahale","Sakin tutun, mukoza ve nabız ile kan kaybını değerlendirin | Yem yedirmeyi sağlayın"],
+ ["Spesifik tedavi","Klinik anemi veya PCV %12 altında kan nakli (10-15 mL/kg) ve IV sıvı | Buzağıda H2 bloker veya PPI | Delinmede geniş spektrumlu antibiyotik en az 5 gün | NSAİİ'den kaçının"],
+ ["Destek ve beslenme","Ahırda kısıtlama, lezzetli kaba yem"],
+ ["Önleme","Nakil, gruplama ve kalabalık stresini azaltın | Uzun iştahsızlığı çabuk çözün"]]);
 T("trp","oncelikli",[
  ["İlk müdahale","Yemi kesin, mıknatıs kontrolü yapın"],
  ["Spesifik tedavi","Geniş spektrumlu antibiyotik ve analjezi | Mıknatısla cismi yakalama | Gerekirse rumenotomi"],
@@ -13209,6 +13216,11 @@ DR.p9_atropin_op={ad:"Atropin (organofosfat ve karbamat)",s:{pet:dz(0.2,2,"mg/kg
 DR.p9_vitk1_zehir={ad:"K1 vitamini (antikoagülan rodentisit)",s:{pet:fx("Merck: 2,5 mg/kg ağızdan 12 saatte bir veya 5 mg/kg ağızdan 24 saatte bir","Ağızdan (yağlı yemle); alamıyorsa SC","12 veya 24 saatte bir","28 gün","IV vermeyin (anafilaktoid risk). PT'yi bitişten 2-3 gün sonra ölçün, uzunsa 1-2 hafta daha sürdürün (Merck).")}};
 DR.p9_etanol_eg={ad:"Etanol (etilen glikol, fomepizol yoksa)",s:{kopek:fx("Merck: %20 etanol 5,5 mL/kg IV 4 saatte bir 5 kez, sonra 6 saatte bir 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir."),kedi:fx("Merck: %20 etanol 5 mL/kg IV sıvıda seyreltilmiş, 6 saatte 5 kez, sonra 8 saatte 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir.")}};
 DR.p9_dekstroz_ip_kuzu={ad:"Dekstroz %20 karın içi (kuzu ve oğlak hipoglisemisi)",s:{rum:fx("%20 dekstroz 10 mL/kg (2 g/kg), 38-40 °C'ye ısıtılmış; 20 mL %50 dekstroz + 30 mL kaynatılmış su = 50 mL %20","Karın içi: göbeğin 2,5 cm altı ve yanı, 20 G 1 inç iğne, 45 derece","tek doz","","Kuzu bilgi sayfası (yazarı belirtilmemiş) ve Alabama uzantısı 2025. 5 saatten büyük emme refleksi olmayan kuzuda ısıtmadan ÖNCE verin. Oğlak için ayrı veri yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_omeprazol_abom={ad:"Omeprazol (abomasum ülseri, buzağı)",s:{sigir:dz(4,4,"mg/kg","Ağızdan","24 saatte bir","hekim kararı",null,"Merck: buzağı için 4 mg/kg ağızdan 24 saatte bir. Etkinlik etkilenen popülasyonda kanıtlanmamıştır. Yetişkin sığır dozu Merck'te yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_pantoprazol_abom={ad:"Pantoprazol (abomasum ülseri, buzağı)",s:{sigir:dz(1,2,"mg/kg","1 mg/kg IV veya 2 mg/kg SC","24 saatte bir","hekim kararı",null,"Merck: 1 mg/kg IV veya 2 mg/kg SC, 24 saatte bir (buzağı). Etkinlik kanıtlanmamıştır. Yetişkin dozu yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_simetidin_abom={ad:"Simetidin (abomasum ülseri, süt alan buzağı)",s:{sigir:dz(100,100,"mg/kg","Ağızdan","8 saatte bir","hekim kararı",null,"Merck: süt alan buzağıda etkili, yüksek ağız dozlarında pahalı. Yetişkin dozu yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_ranitidin_abom={ad:"Ranitidin (abomasum ülseri, süt alan buzağı)",s:{sigir:dz(50,50,"mg/kg","Ağızdan","8 saatte bir","hekim kararı",null,"Merck: süt alan buzağıda etkili, yüksek ağız dozlarında pahalı. Ranitidin birçok ülkede piyasadan çekilmiştir (genel bilgi), Türkiye'de bulunabilirliği doğrulanmadı. Yetişkin dozu yok.")}};
+DR.p9_kan_nakli_abom={ad:"Kan nakli (kanayan abomasum ülseri)",s:{sigir:fx("Sağlıklı vericiden kan hacminin %20'sine kadar alınabilir (10-15 mL/kg); tetikleyici PCV %12 altı veya klinik anemi bulguları","IV, kan nakli seti ile","tek nakil","bkz. metin","Merck: kan grubu belirleme pratik değil, tek nakilde çapraz karşılaştırma genelde gerekmez, tekrarlayan nakilde reaksiyon riski artar. Nakil formülü Merck'te yalnızca görsel olarak verilir ve okunmadı. Nakil sırasında reaksiyon izleyin.")}};
 DR.p9_dekstroz_sicak={ad:"Dekstroz %25 (sıcak çarpması hipoglisemisi)",s:{pet:dz(0.5,0.5,"g/kg","IV bolus","tek doz, yanıta göre",null,0.25,"Johnson 2006: %25 çözelti 0,5 g/kg IV, sonra kristaloide %2,5-5 dekstroz. Persistan hipoglisemi kötü göstergedir. Ruminant için okunan kaynak yok.")}};
 DR.p9_hts_travma={ad:"Hipertonik salin %7 (kafa travması)",s:{pet:dz(2,4,"mL/kg","IV","tek doz",null,null,"Merck: kafa travmasında 2-4 mL/kg (şok bölümünde %7 için 4 mL/kg). Dehidrate veya hipernatremi riskinde kullanmayın.")}};
 DR.p3_buprenorfin={ad:"Buprenorfin (opioid analjezik)",s:{kopek:dz(0.01,0.02,"mg/kg","IM veya IV yavaş","6-8 saatte bir","gerektiği kadar",0.3,"Derişim 0,3 mg/mL. Orta düzey ağrıda uygundur, şiddetli ağrıda tam agonist gerekebilir.",[2,5]),kedi:dz(0.01,0.03,"mg/kg","IV, IM veya oral mukoza","6-8 saatte bir","gerektiği kadar",0.3,"Derişim 0,3 mg/mL. Kedide oral mukoza yolu iyi etkilidir.",[2,5])}};
@@ -13237,11 +13249,11 @@ DR.p3_ketamin_cri={ad:"Ketamin (düşük doz infüzyon, ek analjezi)",s:{pet:dz(
 DR.p3_dekstroz={ad:"Dekstroz (hipoglisemi, küçük hayvan ve yavru)",s:{pet:dz(0.25,0.5,"g/kg","IV yavaş (en az 1:2 seyreltilmiş)","tek bolus, sonra %2,5-5 infüzyon",null,0.5,"Stok %50 = 0,5 g/mL. Damar dışına kaçırmayın, hızlı verilirse hipoglisemi sonrası ters tepki olabilir.",[3,10]),rum:fx("Kuzu ve oğlakta yaklaşık 10 mL/kg %20 dekstroz karın içi (önce ısıtın); buzağıda %5 dekstroz IV infüzyon","Karın içi veya IV","hekim kararı","","Hipotermik yavruda önce ısıtın. Dozu güncel formülerden doğrulayın.")}};
 DR.p3_siklosporin={ad:"Siklosporin (atopik ve alerjik kaşıntı)",s:{kopek:dz(5,5,"mg/kg","Ağızdan, aç karnına","24 saatte bir (yanıtta aralığı açın)","4-6 hafta, sonra azaltın",null,"Bulantı sık, genellikle geçer. Yemekten 1-2 saat önce verin."),kedi:dz(7,7,"mg/kg","Ağızdan","24 saatte bir","4-6 hafta, sonra azaltın",null,"FeLV, FIV ve toksoplazma durumunu önceden bilin. Gebe kadınlar kedi dışkısı temasında dikkatli olmalıdır.")}};
 DR.p3_lokivetmab={ad:"Lokivetmab (köpek, kaşıntı)",s:{kopek:dz(1,2,"mg/kg","SC","4-8 saatte bir değil, 4-8 haftada bir (etkiye göre)","uzun süreli",null,"Ruhsatlı ürün, doz ağırlık bandına göre etiketten. Etkisi 1 gün içinde başlar.")}};
-DR.p3_taurin={ad:"Taurin (kedi, diyet eksikliği)",s:{kedi:fx("250 mg toplam doz","Ağızdan","12 saatte bir","en az 3 ay (kan düzeyi ve ekokardiyografiye göre)","Bazı kaynaklar 250-500 mg önerir. Dozu güncel formülerden doğrulayın.")}};
+DR.p3_taurin={ad:"Taurin (kedi, diyet eksikliği)",s:{kedi:fx("250 mg toplam doz","Ağızdan","12 saatte bir","en az 3 ay (genel klinik bilgi)","Merck'te taurin dozu yok; 250 mg 12 saatte bir yaygın klinik dozdur (bazı kaynaklar 250-500 mg). Merck: etki 2-3 haftada başlar, taurine yanıtlı olguda hastalık tamamen geri döner. Türkiye ruhsatı doğrulanmadı.")}};
 DR.p3_furosemid={ad:"Furosemid (akciğer ödemi ve plevral sıvı)",s:{kopek:dz(2,4,"mg/kg","IV veya IM","acilde 1-2 saatte bir, sonra azaltın","hekim kararı",50,"Derişimi etiketten girin. Dehidrasyon ve böbrek yetmezliğinde dikkat.",[1,2]),kedi:dz(1,2,"mg/kg","IV veya IM","acilde 1-2 saatte bir, sonra azaltın","hekim kararı",50,"Kedide daha düşük doz, aşırı diürez ve prerenal azotemiyi izleyin.",[1,2])}};
-DR.p3_pimobendan={ad:"Pimobendan",s:{pet:dz(0.25,0.3,"mg/kg","Ağızdan","12 saatte bir","uzun süreli",null,"Yemekten bir saat önce verin. Kedide etiket dışıdır.")}};
-DR.p3_benazepril={ad:"Benazepril veya enalapril (ACE inhibitörü)",s:{pet:dz(0.25,0.5,"mg/kg","Ağızdan","24 saatte bir (köpekte gerekirse 12 saatte bir)","uzun süreli",null,"Böbrek ve potasyumu izleyin. Dehidrasyonda vermeyin.")}};
-DR.p3_tiamin_k={ad:"Tiamin (B1 vitamini, kedi)",s:{kedi:fx("50-100 mg toplam doz","SC veya IM (veya sıvıya katkı)","24 saatte bir","5 gün, sonra ağızdan 3-4 hafta","Dozu güncel formülerden doğrulayın. Bazı kaynaklar ilk günlerde daha yüksek veya sık doz önerir. Konsantre IV bolus yapmayın.")}};
+DR.p3_pimobendan={ad:"Pimobendan",s:{pet:dz(0.25,0.3,"mg/kg","Ağızdan","12 saatte bir","uzun süreli",null,"Merck dilate kardiyomiyopatide pimobendanın başlanmasını söyler ama doz vermez; bu doz genel klinik bilgidir. Yemekten bir saat önce verin. Kedide etiket dışıdır. Türkiye ruhsatı doğrulanmadı.")}};
+DR.p3_benazepril={ad:"Benazepril veya enalapril (ACE inhibitörü)",s:{pet:dz(0.25,0.5,"mg/kg","Ağızdan","24 saatte bir (köpekte gerekirse 12 saatte bir)","uzun süreli",null,"Merck enalapril ve benazeprili ACE inhibitörü örneği verir ama doz vermez; bu doz genel klinik bilgidir. Böbrek ve potasyumu izleyin. Dehidrasyonda vermeyin. Türkiye ruhsatı doğrulanmadı.")}};
+DR.p3_tiamin_k={ad:"Tiamin (B1 vitamini, kedi)",s:{kedi:fx("50-100 mg toplam doz","IM (sıvıya katkı genel klinik bilgi)","12 saatte bir","3-5 gün IM, sonra ağızdan","Merck: kedi 50-100 mg 12 saatte bir, önce 3-5 gün IM sonra ağızdan; kusma veya sindirim hastalığında parenteral yol önemlidir (köpek 100-600 mg 12-24 saatte bir). Ağızdan süre (yaklaşık 3-4 hafta) Merck'te yok, genel klinik bilgidir. Konsantre IV bolus yapmayın. Türkiye ruhsatı doğrulanmadı.")}};
 DR.p3_gabapentin={ad:"Gabapentin (nöropatik ve kronik ağrı)",s:{pet:dz(5,10,"mg/kg","Ağızdan","8-12 saatte bir","gerektiği kadar",null,"Sedasyon yapar, böbrek yetmezliğinde azaltın. Kedide kapsül içeriği acıdır, ıslak mamaya katın.")}};
 DR.p3_nac={ad:"N-asetilsistein (karaciğer koruyucu)",s:{pet:dz(70,140,"mg/kg","IV (0,2 mikron filtreyle, 15-20 dakikada)","ilk doz 140 mg/kg, sonra 70 mg/kg 6 saatte bir","yaklaşık 17 doz veya klinik karar",null,"Derişim genelde %20 (200 mg/mL), %5'e seyreltin. Hızlı verilirse anafilaktoid reaksiyon olabilir.",[15,20])}};
 DR.p3_toxo_rum={ad:"Toksoplazma koruyucu (koyun ve keçi)",s:{rum:fx("Ruhsatlı program ve güncel formüler (örneğin yemle monensin veya dekokinat)","Yemle","gebeliğin ilk 2 ayında","ruhsatlı programa göre","Aşı veya kemoprofilaksi ruhsatlıysa kullanılır. Ruhsatlı ürün ve bekleme süresi.")}};
@@ -15474,33 +15486,151 @@ prot("pika_r",{
 });
 
 // m4 grubu: yeni ilaç ve diyet ürünü tanımları
-DR.m4_kilo_diyeti={ad:"Terapötik kilo verme diyeti (düşük kalorili, yüksek proteinli ve lifli)",s:{pet:fx("Günlük kalori hedefine göre tartılı; ideal kilonun RER değeri (70 x ideal kilo üzeri 0,75 kcal) esas","Ağızdan, tartılı öğün","günde 2-4 öğün",null,"Kediyi tam aç bırakmayın, 48 saatten uzun yetersiz alım hepatik lipidoz riskidir. Ürün etiketindeki kcal/kg veya kcal/ölçek değerini kullanın, gram cinsinden tartın. Kedide başlangıçta ideal kilonun RER değerinin yaklaşık %80 ile başlayın, köpekte %80-100 arası. Hesabı kilo kaybı hızına göre 2-4 haftada bir güncelleyin.")}};
+DR.m4_kilo_diyeti={ad:"Terapötik kilo verme diyeti (düşük kalorili, yeterli proteinli, lifli, L-karnitinli)",s:{pet:fx("Merck: başlangıç enerjisi idame enerji gereksiniminin (MER) köpekte %60'ı, kedide %70'i; ürün etiketindeki kcal/kg ile gram hesaplayın","Ağızdan, tartılı öğün","günde birkaç öğüne bölünmüş",null,"Merck: hedef haftada yaklaşık %1 kilo kaybı, 2 haftada bir tartı, ödül en fazla %10 kalori; idame veya reçetesiz kilo mamasını kısıtlı vermeyin; kediyi aç bırakmayın (hepatik lipidoz). RER (70 x kilo üzeri 0,75) ve MER çarpanları (köpek 1,6, kısırlaştırılmış kedi 1,2) Merck sayfasında yok, genel klinik bilgidir. Türkiye ruhsatı doğrulanmadı.")}};
 DR.m4_eliminasyon_diyeti={ad:"Eliminasyon diyeti (hidrolize, ultrahidrolize, yeni protein veya elemental)",s:{pet:fx("Hastanın tek besin kaynağı olarak, günlük enerji ihtiyacına göre tartılı","Ağızdan","günde 2 öğün","en az 8 hafta, ideal 10 hafta (Merck: 10 haftada besin alerjililerin %95'i); eşlik eden prednizolonla 4 haftaya kısalabilir","Başka hiçbir gıda, ödül, çiğneme ürünü, aromalı ilaç ve vitamin vermeyin. Çiğnenebilir pire ürünleri sığır, domuz, soya içerebilir (Merck).")}};
-DR.m4_buyume_diyeti={ad:"Dengeli büyüme (yavru) diyeti, kalsiyum ve fosfor dengeli",s:{pet:fx("Yavrunun yaşına ve ideal yetişkin kilosuna göre ürün etiketindeki tabloya göre","Ağızdan","günde 3-4 öğün",null,"Köpek yavru için Ca:P oranı yaklaşık 1:1 ile 1,8:1 arasında olmalıdır. Büyük ırk yavruda büyük ırk büyüme diyeti seçin, kalsiyum sınırını aşmayın. Kediye köpek maması vermeyin. Mama dışı kalsiyum ve D vitamini takviyesi eklemeyin, yalnızca hekim kararıyla.")}};
+DR.m4_buyume_diyeti={ad:"Dengeli büyüme (yavru) diyeti, kalsiyum ve fosfor dengeli",s:{pet:fx("Yavrunun yaşına ve ideal yetişkin kilosuna göre ürün etiketindeki tabloya göre","Ağızdan","günde 3-4 öğün",null,"Merck: yüksek kaliteli ticari yavru maması veya kredili veteriner beslenme uzmanı diyeti; yalnızca et veya mineral dengesiz ev diyeti kullanmayın; normalin yaklaşık 3 katı kalsiyum Great Dane'lerde raşitizme benzer bulgu yaptı. Ca:P sayıları Merck'te yok (genel klinik bilgi: köpek yavrusu yaklaşık 1:1-1,8:1). Büyük ırkta büyük ırk büyüme maması. Mama dışı kalsiyum ve D vitamini takviyesini yalnızca hekim kararıyla verin.")}};
 DR.m4_oral_glukoz={ad:"Ağızdan hızlı glukoz (yavru hipoglisemisi)",s:{pet:fx("Merck: %50 dekstroz dişetine sürülür (dolaşım yeterliyse); bal veya glukoz şurubu saha karşılığıdır","Dişetine sürme","yanıt görülene kadar, 10-15 dakikada bir","en fazla 2-3 kez, sonra mama","Yalnızca bilinci açık ve yutabilen yavruda. Bilinç bozuk veya nöbetteyse ağıza sıvı dökmeyin. Bal ve şurup Merck'te yok (genel klinik bilgi).")}};
 DR.m4_enema={ad:"Enema (ılık su veya ılık fizyolojik tuzlu su)",s:{pet:fx("Ilık musluk suyu veya ılık %0,9 NaCl 5-10 mL/kg (Merck); kedide DSS, mineral yağ veya laktuloz 5-10 mL/kedi","Rektal, 10-12 French lastik sonda veya besleme tüpü, yavaş","gerekirse sedasyonla 2-3 kez","gerektiği kadar","Merck: kedide fosfatlı enema KULLANMAYIN (ölümcül hiperfosfatemi, hipokalsemi, hipernatremi). Mineral yağı yalnızca rektal verin. Dehidrate hayvanda yapmayın.")}};
 DR.m4_oral_kalsiyum={ad:"Ağızdan kalsiyum (eklampsi, laktasyon)",s:{pet:fx("Merck: 25-50 mg/kg/gün elemental kalsiyum, 3-4 bölünmüş doz (köpek 1-4 g/gün, kedi 0,5-1 g/gün elemental)","Ağızdan, mamayla","günde 3-4 bölünmüş doz","laktasyon boyunca","Ürünün elemental kalsiyum miktarını etiketten hesaplayın. Etkisi 24-96 saatte oturur. Gebelikte vermeyin. Haftalık kalsiyum ölçün.")}};
 DR.m4_silibinin={ad:"Silibinin (karaciğer koruyucu, ksilitol zehirlenmesinde)",s:{pet:fx("Ürün etiketine göre, silibinin fosfatidilkolin kompleksi veya silimarin","Ağızdan","günde 1-2 kez","2-4 hafta","Biyoyararlanım ürüne göre değişir. SAMe ile birlikte kullanılabilir. Bu ürünlerde kanıt düzeyi sınırlıdır, dozu güncel formülerden doğrulayın.")}};
 
 prot("obezite",{
- ozet:"Hedef: ideal kiloya kontrollü, güvenli kalori kısıtıyla ulaşmak, kas kitlesini korumak ve eşlik eden hastalıkları (eklem, diyabet, solunum) yönetmek. Köpekte haftada %1-2, kedide haftada %0,5-1 kilo kaybı hedeflenir.",
- kb:["Kedi 2 gün veya daha uzun süre hiç yemiyorsa: hepatik lipidoz riski, derhal değerlendirin","Obez kedide susuzluk, çok idrar ve kilo kaybı: diyabet taraması yapın","Obez köpekte ağır nefes darlığı, siyanoz veya egzersiz intoleransı: solunum yolu, kalp ve larinks paralizisi taraması","Ani topallık veya yürüyememe: çapraz bağ yırtığı, disk hastalığı, osteoartrit","Çok hızlı kilo artışı, tüy kaybı ve yağ dağılımı: Cushing veya hipotiroidizm dışlayın"],
- tani:["Vücut kondisyon skoru (9 puanlı ölçek): 5 ideal, her fazla puan yaklaşık %10 fazla kilo anlamına gelir. 7 ve üzeri tedavi gerektirir","İdeal kilo tahmini: ideal kilo = mevcut kilo x 100 / (100 + fazla kilo yüzdesi). Örnek: 20 kg köpek, BKS 8/9 (yaklaşık %30 fazla): ideal 20 x 100 / 130 = yaklaşık 15 kg","Baz tetkik: hemogram, biyokimya (ALT, ALP, kolesterol, trigliserit), glukoz, idrar, kedide fruktozamin, köpekte total T4","Hipotiroidizm, Cushing ve diyabeti dışlamadan kilo programı başlamayın","Diyet öyküsü: marka ve miktar, ödül, masa artığı, kimin beslediği, evdeki başka hayvanlar","Ortopedik muayene, kalp ve solunum muayenesi, kan basıncı"],
- faz:[
-  {b:"Hafta 0: Tanı ve hedefin belirlenmesi",m:["BKS ve kiloyu kaydedin, göğüs, bel ve kalça çevresini ölçün, fotoğraf çekin","İdeal kiloyu hesaplayın ve sahiple 6-12 ay süreli bir hedef üzerinde anlaşın (köpekte haftada %1-2, kedide haftada %0,5-1)","Eşlik eden hastalıkları taramadan başlamayın (diyabet, hipotiroidizm, Cushing)","Ağrılı eklem varsa kilo kaybından önce ağrı kontrolünü planlayın"]},
-  {b:"Hafta 0-1: Kalori hesabı",m:["Dinlenme enerjisini (RER) hesaplayın: 70 x ideal kilo üzeri 0,75 kcal/gün (pratik yaklaşım: 30 x ideal kilo + 70). Örnek 15 kg ideal köpek: yaklaşık 530 kcal","Başlangıç hedefi: köpekte ideal kilo RER değerinin %80-100'ü (örnek: yaklaşık 425-530 kcal/gün), kedide %80'i. Örnek 4 kg ideal kedi: RER yaklaşık 200 kcal, hedef yaklaşık 160 kcal/gün","Kalori için etiketteki kcal/kg değerine bölün: 425 kcal / 3500 kcal/kg = yaklaşık 120 g kuru mama. Mutlaka mutfak tartısıyla ölçün, bardakla vermeyin","Günlük miktarı 2-4 öğüne bölün, kedide mümkünse 4-6 küçük öğün veya bulmaca kaplar","Ödül ve atıştırmalıkları günlük kalorinin en fazla %10'una sınırlayın, bu miktarı ana öğünden düşün"]},
-  {b:"Hafta 1-2: Diyet geçişi",m:["Terapötik kilo verme diyetine (düşük kalorili, yüksek proteinli, yüksek lifli) 7-10 günde geçin: 1-2. gün %25, 3-4. gün %50, 5-7. gün %75, sonra %100","Kedide geçişi daha yavaş (10-14 gün) yapın, kedi yeni diyeti reddederse 2 günden uzun aç bırakmayın","Serbest bırakılan (ad libitum) kuru mamayı bırakın, tüm öğünler ölçülü olsun","Evdeki diğer hayvanların mamasına erişimi engelleyin (ayrı oda, mikroçipli besleyici)"]},
-  {b:"Hafta 2-12: Kilo kaybı ve aktivite",m:["Her 2 haftada bir kontrol: kilo, BKS ve çevre ölçümü","Kayıp hedefin altındaysa kaloriyi %10 azaltın, hedefin üstünde (çok hızlı) ise %10 artırın","Köpekte kademeli yürüyüş (günde 10-15 dakikadan başlayıp haftalık artırın), yüzme veya su yürüteci, kedide oyuncak ve avlanma oyunları","Ağrı varsa eklem kontrolü için uygun analjezi, kedide NSAİİ'yi yalnızca düşük doz ve su içiyorken verin","Kas kaybını izleyin, proteini azaltmayın"]},
-  {b:"Kilo plato ve dönüm noktaları",m:["Kilo kaybı 2-3 hafta durursa: öğünleri ve ödülleri yeniden sorgulayın, sonra kaloriyi %10-15 daha azaltın","Kedide haftalık kayıp %1'i aşarsa kaloriyi artırın, iştahsızlık veya sarılık varsa derhal değerlendirin","Hedef kilonun %80-90'ına gelince hızı yavaşlatın, kedide ve genelde köpekte kalori yeniden hesaplayın","İdeal kiloya ulaşınca yaklaşık 4-6 hafta kalori kademeli artırılarak idame düzeyi bulunur (genelde RER'in 1,2-1,4 katı)"]},
-  {b:"İdame ve nüks önleme",m:["İdame diyetine geçişi 2-4 haftada yapın, ölçülü beslemeye devam edin","İlk yıl aylık, sonra 3 ayda bir tartı ve BKS kontrolü yapın","Sahibe tartı, ölçü kabı ve kilo çizelgesi verin, 0,5 kilo üzeri artışta başvurmasını isteyin","Her yıl hemogram, biyokimya ve idrar kontrolü yapın"]}
+ "ozet": "Hedef: ideal kondisyona kontrollü kalori kısıtıyla ulaşmak, kası korumak ve eşlik eden hastalıkları (eklem, diyabet, solunum) yönetmek. Kaynak: Merck Veterinary Manual obezite bölümü (küçük hayvan beslenmesi). Merck'e göre obezite ideal kilonun %20'den fazlası, %10-20 arası fazla kilodur; başlangıç enerjisi idame enerji gereksiniminin (MER) köpekte %60'ı, kedide %70'idir; hedef haftada yaklaşık %1 kilo kaybı, 2 haftada bir tartıdır. Eski kayıttaki 'RER'in %80-100'ü' ve 'köpekte haftada %1-2, kedide %0,5-1' ifadeleri buna göre düzeltildi; RER formülü ve MER çarpanları (köpek 1,6, kısırlaştırılmış kedi 1,2) Merck sayfasında yok, genel klinik bilgidir. Merck'te okunmayanlar: BKS ölçeğinin tanımı, diyet geçiş takvimi, hormonal tarama listesi, egzersiz reçetesi, analjezik dozu; bu satırlar genel klinik bilgi olarak işaretli. Türkiye kaynağı aranmadı/okunmadı; Türkiye ruhsatı doğrulanmadı.",
+ "kb": [
+  "Kedi 24-48 saatten uzun yemiyorsa: hepatik lipidoz riski, derhal değerlendirin",
+  "Obez kedide çok su içme, çok idrar ve kilo kaybı: diyabet taraması",
+  "Obez köpekte nefes darlığı, siyanoz, egzersiz ve sıcak intoleransı: solunum yolu, kalp ve larinks değerlendirmesi",
+  "Ani topallık veya yürüyememe: çapraz bağ, disk hastalığı, osteoartrit",
+  "Hızlı kilo artışı, tüy kaybı, karın şişkinliği: Cushing veya hipotiroidizm"
  ],
- sivi:{mod:"yok"},
- ilac:[["m4_kilo_diyeti","Kalori hedefi ve geçiş programına göre"],["p2_meloksikam_kronik","Eşlik eden osteoartritte, kedide çok düşük doz ve kısa süre, böbrek izlemiyle"]],
- izlem:[["Vücut ağırlığı","2 haftada bir (hedef kilo yakınında aylık)","Köpekte haftada %1-2, kedide %0,5-1 kayıp, hedefe göre kalori ayarı"],["Vücut kondisyon skoru ve çevre ölçümleri","Aylık","BKS 4-5 hedeflenir"],["Günlük kalori ve ölçü doğrulaması","Her kontrolde","Gerçek günlük gram, hedefle uyumlu"],["Kedide iştah, sarılık, kusma","Her kontrolde ve evde günlük","Kedi 24-48 saat yemezse acil, hepatik lipidoz"],["Glukoz ve lipid paneli, fruktozamin","3-6 ayda bir","Normal veya iyileşen değerler"],["Eklem ağrısı ve hareketlilik skoru","Her kontrolde","Topallık ve zorlanma azalmalı"]],
- komp:["Hepatik lipidoz (kedi): iştahsızlık veya 2 günden uzun alımsızlık, sarılık, kusma, ALT ve ALP yüksek. Beslenmeyi hemen tüple başlatın, ayrıntılı protokolü uygulayın","Kilo yeniden alma (yo-yo): ölçülü beslemeye geri dönün, ödül ve masa artığını sınırlayın","Kas kaybı ve düşük enerji: protein yetersiz veya kalori çok düşük, kaloriyi %10 artırın","Diyabet veya hipotiroidizm tanısı sonradan çıkarsa: kilo programını bu hastalığın protokolüne uyarlayın","Ağrı ve egzersiz isteksizliği: ortopedik değerlendirme ve analjezi, su yürüteci"],
- prog:"Köpeklerin büyük kısmı sabırlı bir programla ideal kiloya ulaşır, ancak nüks sıktır. Kedide yavaş ilerleme, ortalama 6-12 ay sürer. Başarıyı sahibin uyumu, ölçülü beslenme ve düzenli kontroller belirler.",
- sahip:["Obezite bir hastalıktır, ömrü ve yaşam kalitesini kısaltır, hedef kilo ve süreyi birlikte belirleyin","Mama mutlaka tartıyla verilir, ölçü kabı hata yapar, ödül miktarı ana öğünden düşülür","Kedide hızlı kilo kaybı tehlikelidir, kedi yemeyi bırakırsa hemen getirin","Masa artığı, çiğneme ürünleri, dışarıda başka evlerden beslenme gibi gizli kaloriyi sorgulayın","Ailenin tüm bireyleri aynı kurallara uysun, tek kişi besleme sorumlusu olsun"],
- onl:["Yavruluktan itibaren ölçülü beslenme, 12 ayda BKS 4-5 koruyun","Kısırlaştırma sonrası kaloriyi yaklaşık %20-30 azaltın","Yetişkinde BKS ve kiloyu 3-6 ayda bir kontrol edin","Evde yaşayan kedilere oyun, bulmaca besleyici ve tırmanma alanı sağlayın","Ödül miktarını günlük kalorinin %10'unu aşmayacak biçimde sınırlayın"]
+ "tani": [
+  "Vücut ağırlığı ve kondisyon skoru: Merck ideal skoru hedef alır; kilonun ideal kilonun %20'sinden fazla olması obezite, %10-20 arası fazla kilodur. Neden: Merck bu tanımları verir; 9 puanlı ölçek ve her fazla puanın yaklaşık %10 fazla kilo olduğu genel klinik bilgidir",
+  "İdeal kilo tahmini: ideal kilo = mevcut kilo x 100 / (100 + fazla kilo yüzdesi). Örnek: 20 kg köpek, yaklaşık %30 fazla: 20 x 100 / 130 = yaklaşık 15 kg. Neden: kalori ve hedef için başlangıç noktasıdır, formül Merck'te yok (genel klinik bilgi)",
+  "Risk faktörlerini sorgulayın: hareketsizlik, ırk eğilimi (Labrador, Minyatür Şnauzer, Dachshund, Shetland, Cocker, Beagle, Basset, Cairn), yaş, kısırlaştırma, endokrin hastalık, ilaç (kortikosteroid, fenobarbital). Neden: Merck bu listeyi verir ve ilaç veya hastalık varsa önce onların yönetilmesini gerektirir",
+  "Eşlik edenleri tarayın: köpekte pankreatit, kedide diyabet ve hepatik lipidoz; ortopedi, solunum, kalp, kan basıncı. Neden: Merck obezitenin bu hastalıklarla ilişkisini ve anestezide riskini belirtir",
+  "Baz tetkik: hemogram, biyokimya, glukoz, idrar; şüphede total T4 (köpek), fruktozamin (kedi). Neden: Merck bu tetkik listesini vermez; hipotiroidizm, Cushing ve diyabeti dışlamak genel klinik bilgidir",
+  "Diyet öyküsü: marka ve miktar, ödül, masa artığı, kim besliyor, evde başka hayvan. Neden: Merck sahip uyumunu başarının koşulu sayar; ayrıntılı öykü genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "Hafta 0: değerlendirme ve hedef (genel durum, ortopedi, kalp ve solunum)",
+   "m": [
+    "Kilo, BKS ve çevre ölçümlerini kaydedin; ideal kiloyu hesaplayın; sahiple 'kısa hedef: ideal BKS'e ulaşmak, uzun hedef: korumak' üzerinde anlaşın. Neden: Merck kısa ve uzun vadeli hedefi böyle tanımlar ve davranış değişikliği olmadan sahip uyumunun düşük kalacağını belirtir",
+    "Altta yatan endokrin hastalık veya ilaç etkisi varsa önce onu yönetin (hipotiroidizm, Cushing, kortikosteroid, fenobarbital). Neden: Merck bunları obezite nedenleri olarak sayar",
+    "Ağrılı eklem varsa kilo kaybıyla birlikte ağrı kontrolü planlayın. Neden: Merck eklem hastalığını obezitenin sonucu olarak sayar, analjezi planı genel klinik bilgidir",
+    "Kalp ve solunum muayenesi yapın; ağır nefes darlığı, siyanoz varsa programdan önce acil değerlendirin. Neden: Merck pulmoner ve kardiyovasküler sorunları obezite komplikasyonu sayar"
+   ]
+  },
+  {
+   "b": "Hafta 0-1: enerji hedefi ve diyet seçimi (beslenme)",
+   "m": [
+    "Başlangıç enerjisi: köpekte MER'in %60'ı, kedide MER'in %70'i. Örnek: 15 kg ideal köpek RER = 70 x 15^0,75 = yaklaşık 530 kcal, MER (x1,6) yaklaşık 850, hedef yaklaşık 510 kcal/gün. 4 kg ideal kısırlaştırılmış kedi RER yaklaşık 200, MER (x1,2) yaklaşık 240, hedef yaklaşık 165 kcal/gün. Neden: %60 ve %70 Merck'ten; RER ve MER çarpanları genel klinik bilgidir (eski %80-100 RER ifadesi düzeltildi); hesap yalnızca başlangıçtır, yanıta göre ayarlanır",
+    "Terapötik kilo verme diyeti seçin (kalori kısıtlı, yeterli protein, yüksek lif, L-karnitin). İdame mamayı kısıtlamayın. Neden: Merck idame veya reçetesiz kilo yönetimi mamalarının kısıtlı verilince çok sayıda besin eksikliği gösterdiğini belirtir",
+    "Günlük miktarı mutfak tartısıyla gram olarak verin, birkaç öğüne bölün (kedide mümkünse çok küçük öğün veya bulmaca kap). Neden: Merck günlük kalorinin birden çok öğüne bölünmesini söyler; gram ölçümü genel klinik bilgidir (bardak hata yapar)",
+    "Ödül ve atıştırmalığı toplam kalorinin en fazla %10'u ile sınırlayın ve ana öğünden düşün; sahibe düşük kalorili seçenekler önerin. Neden: Merck bunu verir"
+   ]
+  },
+  {
+   "b": "Hafta 1-2: geçiş ve besleme düzeni (sindirim, davranış)",
+   "m": [
+    "Yeni diyete 7-10 günde geçin (%25, %50, %75, %100); kedide 10-14 gün. Neden: Merck geçiş takvimi vermez, genel klinik bilgidir",
+    "Kedi diyeti reddederse yiyeceğini değiştirin, aç bırakmayın. Neden: Merck 'açlık hiçbir zaman güvenli veya insancıl bir kilo verme yöntemi değildir' der ve reddedilen diyet için alternatif bulunmasını söyler",
+    "Serbest bırakılan mamayı kaldırın, evdeki diğer hayvanların mamasına erişimi engelleyin. Neden: Merck enerji alımının harcamayı aşmasını nedeni sayar; bu pratik önlem genel klinik bilgidir",
+    "Ailenin tüm bireyleri aynı kuralı uygulasın, tek kişi besleme sorumlusu olsun. Neden: Merck sahip-hayvan bağı içinde davranış değişikliğini başarının koşulu sayar"
+   ]
+  },
+  {
+   "b": "Hafta 2-12: izlem, hareket ve eklem (kas-iskelet)",
+   "m": [
+    "2 haftada bir kilo, BKS ve çevre ölçümü yapın, programı değiştirin. Neden: Merck 2 haftada bir tartıyı söyler",
+    "Hedef haftada yaklaşık %1 kilo kaybıdır; daha yavaş ama hasta iyi ise ve sahip memnunsa devam edilebilir; hiç kayıp yoksa kaloriyi yaklaşık %10 azaltın. Neden: %1 hedefi ve yavaş kaybın kabul edilebilirliği Merck'ten, %10 ayar genel klinik bilgidir",
+    "Köpekte kademeli yürüyüş (10-15 dakikadan başlayın), yüzme veya su yürüteci; kedide oyun ve bulmaca besleyici. Neden: Merck kalori kısıtını egzersizle birleştiren programların en başarılısı olduğunu söyler; programın ayrıntısı Merck'te yok (genel klinik bilgi)",
+    "Eklem ağrısı varsa meloksikam (kedide ruhsatlı ürünle, düşük doz, hidrasyon ve böbrek normalse) düşünün; proteini azaltmayın. Neden: Merck'te yok, genel klinik bilgidir; Merck yeterli proteini her kilo verme diyetinde önemli sayar"
+   ]
+  },
+  {
+   "b": "Kedide özel risk: hepatik lipidoz (karaciğer)",
+   "m": [
+    "Kilo veren kedi günlük kaloriyi ve besini yeterince almalıdır; iştah kaybı veya 24-48 saatten uzun yememe varsa derhal değerlendirin ve beslenme tüpü başlatın. Neden: Merck kilo veren obez kedide hepatik lipidoz riskinin arttığını söyler; 24-48 saat eşiği genel klinik bilgidir",
+    "Haftalık kayıp %1'i belirgin aşarsa kaloriyi artırın, sarılık veya kusma varsa karaciğer enzimlerine bakın. Neden: hedef %1 Merck'ten; sarılık ve enzim izlemi genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Plato, hedef ve idame",
+   "m": [
+    "Kayıp 2-3 hafta durursa öğünleri, ödülleri ve ek besinleri yeniden sorgulayın, sonra kaloriyi %10-15 daha azaltın. Neden: Merck kaloriyi başlangıç noktası sayıp yanıta göre ayarlamayı söyler; yüzdeler genel klinik bilgidir",
+    "Hedef kiloya yaklaşırken hızı yavaşlatın; ideal BKS'e ulaşınca idame kalorisini kademeli artırın (genelde RER'in 1,2-1,4 katı). Neden: Merck uzun vadeli hedefi ideal BKS'i korumak olarak verir; çarpan genel klinik bilgidir",
+    "İdame sürecinde ilk yıl aylık, sonra 3 ayda bir tartı ve BKS kontrolü; her yıl hemogram, biyokimya ve idrar. Neden: Merck izlem sıklığını yalnızca kilo verme dönemi için verir; idame takvimi genel klinik bilgidir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "m4_kilo_diyeti",
+   "Merck: başlangıç MER'in köpekte %60'ı, kedide %70'i; terapötik diyet; 2 haftada bir kontrol"
+  ],
+  [
+   "p2_meloksikam_kronik",
+   "Ağrılı eklem için; Merck'te yok, genel klinik bilgi"
+  ]
+ ],
+ "izlem": [
+  [
+   "Vücut ağırlığı",
+   "2 haftada bir (Merck)",
+   "Haftada yaklaşık %1 kayıp"
+  ],
+  [
+   "BKS ve çevre ölçümleri",
+   "Aylık (genel klinik)",
+   "İdeal BKS"
+  ],
+  [
+   "Günlük kalori ve gram doğrulaması",
+   "Her kontrolde",
+   "Hedefle uyumlu"
+  ],
+  [
+   "Kedide iştah, sarılık, kusma",
+   "Her kontrolde ve evde günlük",
+   "24-48 saatten uzun yememe acil"
+  ],
+  [
+   "Glukoz, lipid, fruktozamin (kedi)",
+   "3-6 ayda bir (genel klinik)",
+   "Normal veya iyileşen"
+  ],
+  [
+   "Eklem ağrısı ve hareket",
+   "Her kontrolde",
+   "Topallık azalmalı"
+  ]
+ ],
+ "komp": [
+  "Hepatik lipidoz (kedi): iştah kaybı, sarılık; beslenme tüpü ve ayrıntılı lipidoz protokolü",
+  "Kilo yeniden alma: ölçülü beslenmeye dönün, ödülü sınırlayın",
+  "Kas kaybı ve halsizlik: protein yetersiz veya kalori çok düşük, kaloriyi %10 artırın",
+  "Diyabet veya hipotiroidizm sonradan çıkarsa: kilo programını o hastalığın protokolüne uyarlayın",
+  "Ağrı ve egzersiz isteksizliği: ortopedik değerlendirme, analjezi"
+ ],
+ "prog": "Merck 'herhangi bir kilo kaybı iyi kilo kaybıdır' der ve sahibin başarıyı kutlamasını önerir. Çoğu hayvan sabırlı programla ideal kiloya yaklaşır, ancak nüks sıktır (genel klinik bilgi). Başarıyı sahip uyumu ve düzenli kontrol belirler.",
+ "sahip": [
+  "Obezite bir hastalıktır; ömrü ve yaşam kalitesini kısaltır, hedef kilo ve süreyi birlikte belirleyin",
+  "Mama mutlaka tartıyla verilir; ödül, günlük kalorinin en fazla %10'u ve ana öğünden düşülür",
+  "Kedide aç bırakma tehlikelidir; kedi yemeyi bırakırsa hemen getirin",
+  "Masa artığı, çiğneme ürünleri ve başka evlerden beslenmeyi sorgulayın",
+  "Ailenin herkesi aynı kurala uysun, tek kişi besleme sorumlusu olsun"
+ ],
+ "onl": [
+  "Yavruluktan itibaren ölçülü beslenme ve düzenli BKS takibi (genel klinik bilgi)",
+  "Kısırlaştırma sonrası kalori ihtiyacı düşer; miktarı küçültün (Merck kısırlaştırmayı risk faktörü sayar, yüzde genel klinik bilgidir)",
+  "Yetişkinde BKS ve kiloyu 3-6 ayda bir kontrol edin",
+  "Evde yaşayan kedilere oyun, bulmaca besleyici ve tırmanma alanı sağlayın",
+  "Ödülü toplam kalorinin %10'unu aşmayacak biçimde sınırlayın (Merck)"
+ ]
 });
 
 prot("besin_alerji",{
@@ -15649,82 +15779,578 @@ prot("besin_alerji",{
  ]
 });
 prot("taurin",{
- ozet:"Hedef: taurin eksikliğine bağlı dilate kardiyomiyopatiyi ve retina dejenerasyonunu saptamak, taurini yerine koymak, kalp yetmezliğini stabilize etmek ve kediyi taurin açısından yeterli ticari mamaya kalıcı geçirmek. Kalp bulguları genelde geri döner, retina hasarı kalıcıdır.",
- kb:["Açık ağız solunumu, dakikada 40 üzeri dinlenme solunumu, karın solunumu: akciğer ödemi veya plevral sıvı","Arka ayaklarda ani felç, soğuk ve ağrılı ayak, nabız yokluğu: arteriyel tromboemboli (ATE)","Hipotermi, zayıf nabız, soluk veya gri mukoza: kardiyojenik şok","Aniden kör olma veya geniş, ışığa yanıtsız gözbebekleri","Senkop, ritim bozukluğu, ani ölüm riski"],
- tani:["Diyet öyküsü: köpek maması, vejetaryen veya vegan diyet, evde hazırlanan dengesiz diyet, uzun süre tek tip çiğ veya haşlanmış et","Ekokardiyografi: sol ventrikül dilatasyonu, ince duvar, fraksiyonel kısalma %25'in altı, ayırıcı tanı: hipertrofik kardiyomiyopati, hipertiroidi, hipertansiyon","Taurin düzeyi: plazma taurin 40 nmol/mL altı eksik kabul edilir, tam kanda 200 nmol/mL altı eksikliği gösterir (laboratuvarın referansına bakın). Tedaviye başlamadan önce örnek alın","Göz dibi muayenesi: alan sentralis bölgesinde yatay oval retina dejenerasyonu","Toraks röntgeni, NT-proBNP, kan basıncı, total T4, EKG, biyokimya (böbrek, elektrolit)","Taurinden bağımsız ayırıcı tanı için köpek tarafı: köpek DCM'si ayrı bir hastalık olarak ele alınır, bu protokol kedi içindir"],
- faz:[
-  {b:"İlk 0-2 saat: Stabilizasyon",m:["Stres vermeden oksijen kafesi veya akış-yanı oksijen verin, sedasyon ve kontensiyondan kaçının","Solunum güçlüğü varsa ultrasonla plevral sıvıyı bakın, büyük hacimli sıvıda torasentez yapın","Akciğer ödeminde furosemid IV veya IM (kedide 1-2 mg/kg), yanıta göre 1-2 saatte tekrar","Hipotermiyi yavaşça düzeltin, ATE varsa analjezi için opioid verin"]},
-  {b:"2-24 saat: Tanı ve taurin",m:["Taurin için kan örneğini diyet değişmeden önce alın, ardından beklemeden taurin başlayın","Taurin 250 mg ağızdan 12 saatte bir (bazı kaynaklar 250-500 mg önerir), tamamlayıcı bir kediye uygun form kullanın","Ekokardiyografi, toraks röntgeni, kan basıncı, T4 ve böbrek değerlerini tamamlayın","Retina bulgusu varsa sahibe görmenin kalıcı kaybı olabileceğini anlatın"]},
-  {b:"Kalp yetmezliği tedavisi",m:["Pimobendan 0,25-0,3 mg/kg ağızdan 12 saatte bir (kedide etiket dışı, DCM'de sıkça kullanılır)","Konjestif belirti sürüyorsa furosemidi ağızdan en düşük etkili dozda (1-2 mg/kg 8-12 saatte bir) sürdürün","ACE inhibitörü (benazepril 0,25-0,5 mg/kg günde bir) böbrek ve elektrolit izlemiyle eklenebilir","ATE riski yüksekse klopidogrel (kedide yaklaşık 18,75 mg toplam, günde bir) düşünün","Hipotansif veya böbrek yetmezliği olan kedide diüretik dozunu dikkatle ayarlayın"]},
-  {b:"Diyet geçişi ve beslenme",m:["Taurin yeterli, AAFCO veya FEDIAF onaylı tam ve dengeli ticari kedi maması (kuru mamada en az %0,1, konservede en az %0,2 taurin) seçin","Kalori hesabı: RER = 70 x kilo üzeri 0,75. Örnek 4 kg kedi: yaklaşık 200 kcal, yetişkin idame yaklaşık 1,2-1,4 x RER. Kardiyak kaşeksi varsa kalori yoğun diyet","Eski diyetten yeniye 5-7 günde geçin: %25, %50, %75, %100. İştah yoksa 48 saatten uzun beklemeden tüple destek","Köpek maması, vejetaryen, vegan ve evde hazırlanan dengesiz diyeti kesin durdurun","Ev yapımı diyeti sürdürmek isteyen sahibe veteriner beslenme uzmanıyla dengeli reçete yazdırın"]},
-  {b:"Kontroller ve devam",m:["Kontrol: 1. hafta, 4. hafta, 3. ay. Taurin kan düzeyini 4-8 haftada tekrarlayın","Ekokardiyografiyi 3-6 ayda tekrar edin, fraksiyonel kısalma düzelirse kalp ilaçlarını kademeli azaltın","Yeterli taurin sonrası genelde 3-6 ayda kalp işlevi düzelir, ardından ilaçlar kesilebilir (kardiyoloğa danışın)","Taurin takviyesini en az 3 ay sürdürün, kan düzeyi ve ekokardiyografiye göre ya da diyet düzeltilince bırakın"]}
+ "ozet": "Hedef: taurin eksikliğine bağlı olabilecek dilate kardiyomiyopatiyi (DKM) saptamak, kalp yetmezliğini stabilize etmek, taurini yerine koymak ve taurin yeterli ticari mamaya geçirmek. Kaynak: Merck Veterinary Manual dilate kardiyomiyopati (köpek ve kedi). Merck'e göre 1987'den beri taurin eksikliği saptanıp tüm ticari kedi mamalarına taurin eklendiğinden kedi DKM'si çok azaldı; bugünkü olguların çoğu taurine yanıtsızdır (idiyopatik) ve prognoz kötüdür (ortanca sağ kalım 2 hafta); taurine yanıtlı kediler 2-3 haftada etki başlayana kadar yaşarsa tamamen geri dönüşlüdür. Eski kayıttaki 'çoğu kedi ilaçsız yaşar' ve '3-6 ayda düzelir' ifadeleri bu nedenle yumuşatıldı. Merck'te okunmayanlar: taurin dozu (250 mg ağızdan 12 saatte bir yaygın klinik dozdur), plazma ve tam kan taurin eşikleri, retina dejenerasyonu, furosemid, pimobendan, ACE inhibitörü ve klopidogrel dozları (Merck pimobendan ve ACE inhibitörü başlanmasını genel kalp yetmezliği bölümünde söyler); bu satırlar genel klinik bilgi olarak işaretli. Türkiye kaynağı aranmadı/okunmadı; Türkiye ruhsatı doğrulanmadı.",
+ "kb": [
+  "Açık ağız solunumu, dinlenme solunumu dakikada 40 üzeri, karın solunumu: akciğer ödemi veya plevral efüzyon",
+  "Arka bacaklarda ani felç, soğuk ve ağrılı ayak, nabız yokluğu: arteriyel tromboemboli",
+  "Hipotermi, zayıf femoral nabız, soluk veya gri mukoza: kardiyojenik şok",
+  "Ani körlük veya geniş, ışığa tepkisiz gözbebekleri: retina dejenerasyonu (genel klinik bilgi)",
+  "Senkop, ritim bozukluğu, ani ölüm"
  ],
- sivi:{mod:"yok"},
- ilac:[["p3_taurin","Tüm olgularda"],["p3_furosemid","Akciğer ödemi ve plevral sıvıda"],["p3_pimobendan","Sistolik işlev düşüklüğünde, etiket dışı"],["p3_benazepril","Konjestif kalp yetmezliğinde, böbrek izlemiyle"],["p2_klopidogrel","ATE profilaksisinde"],["p1_buprenorfin","ATE ağrısında"]],
- izlem:[["Dinlenme solunum sayısı (evde)","Günlük, sahip sayar","Dakikada 30-40 altı; 40 üzeri çağrı nedenidir"],["Kilo ve kalp ritmi","Her vizitte","Stabil kilo, ritim bozukluğu olmamalı"],["Böbrek değerleri ve elektrolitler","Diüretik başlandıktan 5-7 gün sonra, sonra 1-3 ayda bir","Kreatinin ve K normal aralık, hafif azotemi tolere edilir"],["Taurin düzeyi (kan)","4-8 hafta sonra","Referans aralığına çıkmalı"],["Ekokardiyografi (fraksiyonel kısalma)","3-6 ayda bir","İyileşme, FS %30 ve üzeri"],["Kan basıncı","Her vizitte","Sistolik 160 mmHg altı"]],
- komp:["Kalp yetmezliği ve akciğer ödemi: oksijen, furosemid, torasentez, sıkı solunum sayısı takibi","Arteriyel tromboemboli: analjezi, klopidogrel, sıcak tutma, prognoz kötü, sahibe seçenekleri açıkça anlatın","Kalıcı retina dejenerasyonu ve görme kaybı: geri dönmez, evde güvenli düzen sağlayın","Diüretiğe bağlı dehidrasyon ve böbrek bozukluğu: dozu azaltın, sıvı ve kreatinin kontrolü","Aritmi ve ani ölüm: EKG, gerekirse kardiyoloji sevki"],
- prog:"Erken tanı ve taurin yerine koymayla kalp işlevi 3-6 ayda belirgin düzelir, çoğu kedi ilaçsız yaşayabilir. Ağır kalp yetmezliği, ATE veya geç tanıda prognoz temkinlidir. Retina kaybı kalıcıdır.",
- sahip:["Kedinin kalp ve gözlerini taurin eksikliği etkilemiş, düzelmesi için ömür boyu taurin yeterli mama şarttır","Köpek maması, vejetaryen ya da evde hazırlanan mama kediler için güvenli değildir, hemen bırakın","Evde solunum sayısını uyku halinde sayın, dakikada 40 üstü ise acil başvurun","Arka ayağın ani felci, ağrılı ağlama ve soğuk bacak acildir"],
- onl:["Yalnızca tam ve dengeli kedi maması, etiket onayı kontrol edilmeli","Evde mama hazırlanacaksa veteriner beslenme uzmanı reçetesi","Kedinin vejetaryen veya vegan beslenmesi önerilmez","Yıllık veya 6 ayda bir kontrol, ekokardiyografiyle kalp izlemi"]
+ "tani": [
+  "Diyet öyküsü: vejetaryen, bebek maması, ev yapımı veya köpek maması; hangi ticari mama. Neden: Merck DKM'nin ara sıra bu beslenme tiplerinde görüldüğünü söyler",
+  "Muayene: ağır solunum belirtileri, sol apekste hafif sistolik üfürüm, belirgin galop, zayıf femoral nabız, aritmi. Neden: Merck bu bulguları verir",
+  "Ekokardiyografi: sol atriyum ve ventrikül dilate, kontraktilite belirgin azalmış, mitral yetmezlik. Neden: Merck ekokardiyografiyi en iyi test sayar; fraksiyonel kısalma %25 altı eşiği Merck'te yok (genel klinik bilgi)",
+  "EKG: ventriküler erken vuru, ventriküler taşikardi, atriyal fibrilasyon. Neden: Merck bunları sayar",
+  "Taurin düzeyi: tedaviden önce kan alın (plazma 40 nmol/mL altı, tam kan 200 nmol/mL altı eksik kabul edilir, laboratuvarın referansına bakın). Neden: Merck eşik vermez, bu değerler genel klinik bilgidir; Merck yanıtın 2-3 haftada görüldüğünü söyler",
+  "Ayırıcı tanı: hipertrofik kardiyomiyopati, hipertiroidi, hipertansiyon; toraks röntgeni, kan basıncı, total T4, böbrek. Neden: Merck bu listeyi bu sayfada vermez, genel klinik bilgidir; amaç taurinden bağımsız nedenleri atlamamak"
+ ],
+ "faz": [
+  {
+   "b": "İlk 0-2 saat: stabilizasyon (solunum ve dolaşım)",
+   "m": [
+    "Stres vermeden oksijen kafesi veya akış-yanı oksijen verin; sedasyon ve kontensiyondan kaçının. Neden: Merck oksijenin belirtiler kontrol edilene kadar sürdürülmesini söyler; stressiz yaklaşım genel klinik bilgidir",
+    "Solunum güçlüğünde ultrasonla plevral sıvıya bakın, büyük hacimli sıvıda torasentez yapın. Neden: Merck kedi DKM'sinde pulmoner ödem ve plevral efüzyonu tipik sayar; torasentez genel klinik bilgidir",
+    "Akciğer ödeminde furosemid (kedide 1-2 mg/kg IV veya IM), yanıta göre 1-2 saatte bir tekrar. Neden: Merck ağır ödem çözülünce ağızdan furosemidi başlatmayı söyler; IV doz genel kalp yetmezliği bölümünde ve burada okunmadı (genel klinik bilgi)",
+    "Hipotermiyi yavaşça düzeltin, arteriyel tromboemboli şüphesinde opioid analjezi verin. Neden: Merck bu başlıkta bunları vermez, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "2-24 saat: tanı ve taurin (kalp, beslenme)",
+   "m": [
+    "Tanıdan önce taurin için kan örneği alın, sonra beklemeden taurin başlayın: 250 mg ağızdan 12 saatte bir (bazı kaynaklar 250-500 mg). Neden: doz Merck'te yok (genel klinik bilgi); Merck taurine yanıtın 2-3 haftada başladığını ve yanıtlı olguda hastalığın tamamen geri dönüşlü olduğunu söyler",
+    "Ekokardiyografi, toraks röntgeni, kan basıncı, total T4 ve böbrek değerlerini tamamlayın. Neden: Merck ekokardiyografiyi en iyi test sayar; diğer tetkikler ayırıcı tanı için genel klinik bilgidir",
+    "Sahibe iki gerçeği anlatın: çoğu olgu taurine yanıtsızdır ve prognozu kötüdür; yanıtlı olgu tamamen düzelebilir. Neden: Merck prognozu bu iki yola ayırır (yanıtsız ortanca sağ kalım 2 hafta)",
+    "Retinada oval alan sentralis lezyonu varsa görmenin kalıcı kaybolabileceğini söyleyin. Neden: retina bulgusu Merck'te yok (genel klinik bilgi)"
+   ]
+  },
+  {
+   "b": "Kalp yetmezliği tedavisi",
+   "m": [
+    "Pimobendan 0,25-0,3 mg/kg ağızdan 12 saatte bir (kedide etiket dışı) başlayın. Neden: Merck pimobendan ve ACE inhibitörünün başlanması gerektiğini söyler (genel kalp yetmezliği bölümü); doz Merck'te yok, kart notu genel klinik bilgidir",
+    "ACE inhibitörü (benazepril 0,25-0,5 mg/kg günde bir) böbrek ve potasyum izlemiyle ekleyin. Neden: Merck enalapril ve benazeprili örnek verir; doz Merck'te yok",
+    "Konjestif belirti sürüyorsa furosemidi ağızdan en düşük etkili dozda (1-2 mg/kg 8-12 saatte bir) sürdürün. Neden: Merck ağır ödem çözülünce ağızdan furosemidi söyler; doz genel klinik bilgidir",
+    "Tromboemboli riski yüksekse klopidogrel (kedide yaklaşık 18,75 mg toplam, günde bir) düşünün. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Beslenme ve diyet geçişi",
+   "m": [
+    "Tam ve dengeli ticari kedi maması seçin (AAFCO veya FEDIAF onaylı; kuru mamada en az %0,1, konservede en az %0,2 taurin). Neden: Merck taurinin tüm ticari kedi mamalarına eklendiğini söyler; yüzdeler genel klinik bilgidir",
+    "Köpek maması, vejetaryen, vegan ve dengesiz ev yapımı diyeti bırakın; ev yapımı diyet isteniyorsa veteriner beslenme uzmanı reçetesi. Neden: Merck DKM'nin bu beslenme tiplerinde ara sıra görüldüğünü söyler",
+    "Eski diyetten yeniye 5-7 günde geçin; iştah yoksa 48 saatten uzun beklemeden beslenme desteği. Neden: Merck geçiş takvimi vermez, genel klinik bilgidir",
+    "Kalori: RER = 70 x kilo üzeri 0,75 (4 kg kedide yaklaşık 200 kcal), kardiyak kaşeksi varsa kalori yoğun diyet. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Kontrol ve devam",
+   "m": [
+    "Kontroller: 1. hafta, 2-3. hafta (etki başlangıcı), 1. ay, 3. ay. Taurin düzeyini 4-8 haftada tekrarlayın. Neden: Merck yanıtın 2-3 haftada başladığını söyler; diğer aralıklar genel klinik bilgidir",
+    "Ekokardiyografiyi 3-6 ayda tekrar edin; fraksiyonel kısalma düzelirse kalp ilaçları kardiyolog önerisiyle azaltılır. Neden: Merck yanıtlı olguda hastalığın tamamen geri dönüşlü olduğunu söyler, azaltma programı genel klinik bilgidir",
+    "Taurin takviyesini en az 3 ay sürdürün veya diyet düzelince ve kan düzeyi normalse bırakın. Neden: süre Merck'te yok (genel klinik bilgi)",
+    "Yanıtsız olguda prognozu açıkça konuşun: palyatif bakım ve yaşam kalitesi. Neden: Merck bu grubun prognozunu 'ağır' ve ortanca sağ kalımı 2 hafta olarak verir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "p3_taurin",
+   "Merck'te doz yok; yaygın klinik doz"
+  ],
+  [
+   "p3_furosemid",
+   "Merck'te doz yok; ağır ödem çözülünce ağızdan (Merck)"
+  ],
+  [
+   "p3_pimobendan",
+   "Merck: başlanmalı; doz Merck'te yok"
+  ],
+  [
+   "p3_benazepril",
+   "Merck: enalapril, benazepril örnek; doz Merck'te yok"
+  ],
+  [
+   "p2_klopidogrel",
+   "Merck'te yok; genel klinik bilgi"
+  ],
+  [
+   "p1_buprenorfin",
+   "Tromboemboli ağrısı için; Merck'te yok"
+  ]
+ ],
+ "izlem": [
+  [
+   "Dinlenme solunum sayısı (evde)",
+   "Günlük, sahip sayar (genel klinik)",
+   "Dakikada 40 altı; 40 üzeri çağrı nedeni"
+  ],
+  [
+   "Kilo ve kalp ritmi",
+   "Her vizitte",
+   "Stabil kilo, ritim bozukluğu yok"
+  ],
+  [
+   "Böbrek ve elektrolit",
+   "Diüretik başlandıktan 5-7 gün sonra, sonra 1-3 ayda",
+   "Kreatinin ve potasyum normal"
+  ],
+  [
+   "Taurin düzeyi",
+   "4-8 hafta sonra",
+   "Referans aralığı"
+  ],
+  [
+   "Ekokardiyografi",
+   "3-6 ayda bir",
+   "İyileşme (taurine yanıtlıda)"
+  ],
+  [
+   "Kan basıncı",
+   "Her vizitte",
+   "Sistolik 160 mmHg altı"
+  ]
+ ],
+ "komp": [
+  "Kalp yetmezliği ve akciğer ödemi: oksijen, furosemid, torasentez, solunum sayısı takibi",
+  "Arteriyel tromboemboli: analjezi, klopidogrel, ısıtma, kötü prognoz; sahibe açıkça anlatın",
+  "Kalıcı retina dejenerasyonu ve görme kaybı: geri dönmez, evde güvenli düzen",
+  "Diüretiğe bağlı dehidrasyon ve böbrek bozukluğu: dozu azaltın, kreatinin kontrolü",
+  "Aritmi ve ani ölüm: EKG, kardiyoloji sevki"
+ ],
+ "prog": "Merck: taurine yanıtsız (bugünkü olguların çoğu) kedilerde prognoz ağır, ortanca sağ kalım 2 hafta; taurine yanıtlı kediler yüksek erken ölüm riskine sahiptir, taurinin etkisi başlayana kadar (2-3 hafta) yaşayanlarda prognoz çok iyidir ve hastalık tamamen geri dönüşlüdür. Retina hasarı kalıcıdır (genel klinik bilgi).",
+ "sahip": [
+  "Bugün çoğu kedi DKM'si taurinle düzelmeyen türdendir; ilk 2-3 hafta kritiktir",
+  "Köpek maması, vejetaryen veya dengesiz ev yapımı mama kediler için güvenli değildir, hemen bırakın",
+  "Evde uyku halinde solunum sayısını sayın; dakikada 40 üstü ise acil başvurun",
+  "Arka ayağın ani felci, ağrılı ağlama ve soğuk bacak acildir"
+ ],
+ "onl": [
+  "Yalnızca tam ve dengeli ticari kedi maması, taurin etiketi kontrol edilmeli (Merck: ticari mamaya taurin eklenir)",
+  "Evde mama hazırlanacaksa veteriner beslenme uzmanı reçetesi",
+  "Kediye vejetaryen veya vegan diyet önerilmez",
+  "Yıllık veya 6 ayda bir kontrol, gerekirse ekokardiyografi (genel klinik bilgi)"
+ ]
 });
 
 prot("tiamin",{
- ozet:"Hedef: kedide tiamin eksikliğine bağlı nörolojik hastalığı (Wernicke benzeri ensefalopati) hemen parenteral tiaminle durdurmak, nöbeti kontrol etmek, beslenmeyi düzeltmek. Erken tedavide 24-48 saatte belirgin yanıt görülür, geç kalınırsa kalıcı hasar ve ölüm olur.",
- kb:["Boynun karına bükülmesi (ventrofleksiyon), başın yere eğilmesi, sürekli kıvranma","Nöbet, bilinç kaybı, koma","Geniş ve ışığa tepkisiz gözbebekleri, kasılmış ataksik yürüyüş","Kusma ve tam iştahsızlık, 48 saatten uzun","Gelişen ventriküler aritmi ve solunum durması, nöbet serisi"],
- tani:["Öykü: çiğ balık (tiaminaz), işlenmiş ve ısıtılmış mama, kükürt dioksit (sülfit) içeren koruyucular, uzun süre tek tip diyet","Nörolojik muayene: ventrofleksiyon, ataksi, midriyazis, nistagmus, kasılmalar, ayırıcı tanı için zehirlenme, FIP, toksoplazmozis, hepatik ensefalopati","Hipokalemi ve hipoglisemiyi dışlayın (ventrofleksiyon yapabilir): kan glukozu, K, Ca, Mg, biyokimya, hemogram","Tanı tedaviye yanıtla desteklenir (24 saatte düzelme), BT veya MR'da bilateral simetrik lezyonlar. Tiamin yanıtını beklemeden tedaviyi geciktirmeyin","Kan basıncı, kafa travması ve zehirlenme öyküsü"],
- faz:[
-  {b:"İlk 0-2 saat: Acil tedavi",m:["Önce kan glukozunu ölçün, hipoglisemi varsa dekstroz verin. Dekstroz bolusundan önce veya aynı anda tiamin verin (glukoz yükü Wernicke tablosunu kötüleştirebilir)","Tiamin 50-100 mg toplam doz SC veya IM, 24 saatte bir. Sıvı içine katılıp yavaş infüze edilebilir. Konsantre IV bolus yapmayın (anafilaksi riski)","Nöbet varsa diazepam 0,5-1 mg/kg IV yavaş veya midazolam, nöbet sürerse levetirasetam veya fenobarbital","Hipotermi varsa yavaşça ısıtın, solunum ve oksijenasyonu sağlayın"]},
-  {b:"2-24 saat: Destek ve tanı",m:["Dehidrasyonu düzeltin, ilk tedavi sonrası LR veya %0,9 NaCl, potasyum ve glukoz izleyerek","İştah yoksa 24-48 saat içinde nazogastrik tüp veya özofagostomi ile RER karşılayın (70 x kilo üzeri 0,75, 4 kg kedi için yaklaşık 200 kcal/gün)","Kan ve biyokimya: glukoz, K, Ca, Mg, karaciğer, böbrek","Sakin, karanlık, sessiz, kafesli ortam, düşme ve yaralanma önlemi","Ventrofleksiyon olan kedide kafayı destekleyin, aspirasyon riski nedeniyle yatış pozisyonunu değiştirin"]},
-  {b:"Gün 2-5: Spesifik tedavi sürdürme",m:["Tiamini 24 saatte bir 5 gün parenteral sürdürün (bazı kaynaklar ilk gün daha yüksek veya 12 saatte bir doz önerir, formülerden doğrulayın)","İlk 24-48 saatte nörolojik yanıt beklenir, yanıt yoksa tanıyı yeniden sorgulayın: MR, BOS, FIP, toksoplazmozis","Nöbet sürüyorsa fenobarbital veya levetirasetam ile kontrol, kısa süreli","Gerekirse mirtazapin veya maropitant ile iştah ve bulantı desteği"]},
-  {b:"Diyet düzeltmesi ve geçiş",m:["Çiğ balık, balık sakatatı ve tiaminaz içeren gıdaları kalıcı olarak kesin","Tam ve dengeli ticari kedi maması (tiamin açısından yeterli) ile beslenin. Isıtılmış, uzun süre depolanmış, sülfit içeren mamaları bırakın","5 günlük parenteral tedaviden sonra ağızdan tiamin 3-4 hafta sürdürün (ürün etiketine ve formülere göre)","Diyet geçişi 5-7 günde yapılır, kedinin 48 saatten fazla aç kalmasına izin vermeyin","Ev yapımı diyette vitamin takviyesini veteriner beslenme uzmanıyla düzenleyin"]},
-  {b:"Takip ve taburcu",m:["Kendi başına yiyor, yürüyor ve nöbet yoksa taburcu edin","Kontrol: 1 hafta ve 4 hafta, nörolojik muayene","Kalıcı nörolojik hasar (ataksi, görme kaybı, nöbet) varsa uzun dönem destek ve sahip bilgilendirmesi","Çoklu kedi evinde diğer kedilerin diyetini de gözden geçirin"]}
+ "ozet": "Hedef: kedide tiamin (B1) eksikliğine bağlı beyin hastalığını parenteral tiaminle hemen durdurmak, nöbeti kontrol etmek ve beslenmeyi düzeltmek. Kaynak: Merck Veterinary Manual omurga ve omurilik beslenme bozuklukları sayfasındaki tiamin eksikliği bölümü. Merck'e göre kedide doz 50-100 mg 12 saatte bir (köpekte 100-600 mg 12-24 saatte bir), önce 3-5 gün IM, sonra ağızdan; kusma veya sindirim hastalığı varsa parenteral yol önemlidir; neden yetersiz formüle ticari mama, vejetaryen diyet, kükürt dioksitle korunmuş gıda ve tiaminaz içeren çiğ balıktır; tanı klinik bulgu, diyet öyküsü ve tiamin tedavisine yanıtla konur. Eski kayıttaki '24 saatte bir' doz sıklığı Merck'e göre 12 saatte bire düzeltildi. Merck'te okunmayanlar: prognoz, ağızdan tedavi süresi, dekstroz öncesi tiamin, nöbet ilaçları, sıvı ve beslenme planı; bu satırlar genel klinik bilgi olarak işaretli. Türkiye kaynağı aranmadı/okunmadı; Türkiye ruhsatı doğrulanmadı.",
+ "kb": [
+  "Boynun karına bükülmesi (ventrofleksiyon), baş titremesi, vestibüler bulgular, ataksi",
+  "Nöbet, bilinç kaybı, koma",
+  "Geniş ve ışığa tepkisiz gözbebekleri",
+  "Kusma ve tam iştahsızlık, 48 saatten uzun",
+  "Nöbet serisi, solunum durması riski"
  ],
- sivi:{pct:5,tur:"Laktatlı Ringer veya %0,9 NaCl, hastanın durumuna göre. Dekstroz içeren sıvıyı tiamin verildikten sonra kullanın, potasyum eksikse ekleyin.",not:"Kedide hacim yüklemesine dikkat edin, kalp muayenesi yapın. Bu hastalıkta dehidrasyon genelde hafiftir, ancak kusma ve iştahsızlık varsa idame sıvısı verin."},
- ilac:[["p3_tiamin_k","Tüm olgularda, ilk saatte"],["diazepam","Nöbet ve kas kasılmasında"],["midazolam","Diazepam alternatifi, IM da verilebilir"],["levetirasetam","Nöbet sürerse"],["fenobarbital","Uzun süren nöbette idame"],["maropitant","Kusma ve bulantıda"],["p1_mirtazapin","İştah açma"],["p3_dekstroz","Hipoglisemi varsa, tiaminden sonra"]],
- izlem:[["Nörolojik muayene (ventrofleksiyon, ataksi, bilinç)","Saatlik ilk 6 saat, sonra 4-6 saatte bir","24-48 saatte belirgin düzelme"],["Kan glukozu","İlk gün 4-6 saatte bir","60-120 mg/dL"],["Rektal ısı","6 saatte bir","37,8-39,2 °C"],["İştah ve alım (kcal)","Günlük","48 saat içinde kendi yemeli"],["K, Ca, Mg","24-48 saatte bir","Referans aralığı"],["Nöbet sıklığı","Sürekli","Nöbet yok, ilaç ayarına göre"]],
- komp:["Nöbet serisi: diazepam veya midazolam, sürerse levetirasetam veya fenobarbital, gerekirse propofol","Aspirasyon pnömonisi: oksijen, antibiyotik, yatış pozisyonu","Kalıcı nörolojik sekel (ataksi, körlük, nöbet): erken tedavi azaltır, uzun dönem destek","Hipoglisemi ve hipokalemi: dekstroz ve potasyum, ventrofleksiyonu kötüleştirir","Aritmi ve solunum arresti: EKG izlemi, solunum desteği"],
- prog:"Erken tedavide (ilk 24-48 saat) çoğu kedi tamamen iyileşir. Nöbet, koma, BT veya MR'da yaygın lezyon ve geç tedavi prognozu kötüleştirir, kalıcı sekel kalabilir.",
- sahip:["Çiğ balık, balık sakatatı ve bozulmuş veya yanlış saklanmış mamayı kedi bir daha yememeli","Tiamin enjeksiyonlarını ve takip randevularını aksatmayın, yanıt hızlıdır","Kedi tek başına bırakılmasın, düşebilir, yüksek yerlere çıkmasını engelleyin","Nöbet, bilinç kaybı ve yemeyi reddetmede hemen başvurun"],
- onl:["Çiğ balık ve tiaminaz içeren gıdaları kediye vermeyin","Tam ve dengeli ticari mama, uzun süre ısıtılmış veya depolanmış mamadan kaçının","Aynı evdeki tüm kedilerin diyetini gözden geçirin","Ev yapımı diyette tiamin takviyesi veteriner onayıyla"]
+ "tani": [
+  "Öykü: çiğ balık (tiaminaz), vejetaryen veya yetersiz formüle mama, kükürt dioksitle korunmuş gıda. Neden: Merck bu nedenleri sayar",
+  "Nörolojik muayene: vestibüler bulgular, baş titremesi, ataksi, depresyon, belirgin ventrofleksiyon, nöbet. Neden: Merck kedide beyin işlev bozukluğu bulgularını bunlarla verir",
+  "Hipokalemi ve hipoglisemiyi dışlayın (ventrofleksiyon yapabilir): glukoz, K, Ca, Mg, biyokimya, hemogram. Neden: Merck'te yok, genel klinik bilgidir; ventrofleksiyonun başka nedenleri vardır",
+  "Tanı tedaviye yanıtla desteklenir: tiamin başladıktan sonraki 24-48 saatte düzelme beklenir; yanıt yoksa tanıyı yeniden sorgulayın (FIP, toksoplazma, zehirlenme, hepatik ensefalopati). Neden: Merck tanıyı 'tiamin deneme tedavisine yanıt'la koyar; 24-48 saat süresi genel klinik bilgidir",
+  "İleri görüntüleme (BT, MR) bilateral simetrik, orta beyin ağırlıklı lezyonlar gösterebilir. Neden: Merck patolojide poliensefalomalaziyi en çok orta beyinde belirtir; görüntüleme bulgusu genel klinik bilgidir",
+  "Kan basıncı, kafa travması ve zehir öyküsü. Neden: Merck'te yok, genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "İlk 0-2 saat: acil tedavi (sinir sistemi)",
+   "m": [
+    "Tiamin 50-100 mg toplam doz IM, 12 saatte bir başlayın; tiamini beklemeden verin. Neden: Merck kedi dozunu 50-100 mg 12 saatte bir, ilk yolu IM olarak verir (eski '24 saatte bir' düzeltildi)",
+    "Önce kan glukozunu ölçün; hipoglisemi varsa dekstrozu tiaminle birlikte veya sonra verin. Neden: glukoz yükünün tablo kötüleştirmesi Merck'te yok (genel klinik bilgi); hipoglisemi ventrofleksiyon yapabilir",
+    "Konsantre tiamini hızlı IV bolus yapmayın; IM verin veya sıvıya katıp yavaş infüze edin. Neden: Merck IM yolu verir; IV bolusta anafilaksi riski genel klinik bilgidir",
+    "Nöbette diazepam 0,5-1 mg/kg IV yavaş veya midazolam, sürerse levetirasetam veya fenobarbital. Neden: Merck bu sayfada nöbet ilacı vermez, genel klinik bilgidir",
+    "Hipotermiyi yavaşça düzeltin, solunum ve oksijenasyonu sağlayın. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "2-24 saat: destek (sıvı, beslenme, çevre)",
+   "m": [
+    "Dehidrasyonu düzeltin: laktatlı Ringer veya %0,9 NaCl, potasyum ve glukoz izleyerek. Neden: Merck'te yok, genel klinik bilgidir; kusma varsa parenteral yol önemlidir (Merck)",
+    "İştah yoksa 24-48 saat içinde nazogastrik veya özofagostomi tüpüyle RER karşılayın (70 x kilo üzeri 0,75, 4 kg kedide yaklaşık 200 kcal/gün). Neden: Merck'te yok, genel klinik bilgidir; yetersiz alım karaciğeri tehdit eder",
+    "Sakin, karanlık, sessiz, kafesli ortam; düşme ve yaralanma önlemi; ventrofleksiyonda başı destekleyin, aspirasyon riski nedeniyle yatış pozisyonunu değiştirin. Neden: Merck'te yok, genel klinik bilgidir",
+    "Bulantı veya iştahsızlıkta maropitant veya mirtazapin ekleyin. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Gün 1-5: spesifik tedaviyi sürdürme (sinir sistemi)",
+   "m": [
+    "Tiamini 50-100 mg 12 saatte bir IM olarak 3-5 gün sürdürün. Neden: Merck IM yolu 3-5 gün verir (ağızdan geçiş sonra)",
+    "Nörolojik yanıtı izleyin: ilk 24-48 saatte belirgin düzelme beklenir. Neden: Merck tanıyı tedaviye yanıtla koyar; 24-48 saat süresi genel klinik bilgidir",
+    "Nöbet sürüyorsa fenobarbital veya levetirasetam ile kısa süreli kontrol. Neden: Merck'te yok, genel klinik bilgidir",
+    "Kusma ve sindirim hastalığı varsa ağızdan geçişi geciktirin. Neden: Merck bu durumda oral emilimin yetersiz olabileceğini ve parenteral yolun önemli olduğunu söyler"
+   ]
+  },
+  {
+   "b": "Diyet düzeltmesi ve ağızdan geçiş",
+   "m": [
+    "3-5 günlük IM tedaviden sonra ağızdan tiamine geçin; süre yaklaşık 3-4 hafta. Neden: Merck ağızdan geçişi söyler ama süre vermez; 3-4 hafta genel klinik bilgidir",
+    "Çiğ balığı, balık sakatatını ve tiaminaz içeren gıdaları kalıcı olarak kesin; kükürt dioksitle korunmuş gıdadan kaçının. Neden: Merck bu nedenleri sayar",
+    "Tam ve dengeli, tiamin açısından yeterli ticari kedi mamasına geçin; vejetaryen veya yetersiz formüle diyeti bırakın; geçiş 5-7 gün. Neden: Merck bu nedenleri sayar; geçiş süresi genel klinik bilgidir",
+    "Çok kedili evde diğer kedilerin diyetini gözden geçirin. Neden: Merck'te yok, genel klinik bilgidir; aynı diyet ortak risktir"
+   ]
+  },
+  {
+   "b": "Taburcu ve takip",
+   "m": [
+    "Kendi başına yiyor, yürüyor ve nöbet yoksa taburcu edin. Neden: Merck'te yok, genel klinik bilgidir",
+    "Kontroller: 1 hafta ve 4 hafta, nörolojik muayene. Neden: Merck'te yok, genel klinik bilgidir",
+    "Kalıcı nörolojik hasar (ataksi, görme kaybı, nöbet) varsa uzun dönem destek ve sahibe açıklama. Neden: Merck prognoz vermez; Merck patolojide poliensefalomalaziyi sayar, bu nedenle kalıcı hasar mümkündür"
+   ]
+  }
+ ],
+ "sivi": {
+  "pct": 5,
+  "tur": "Laktatlı Ringer veya %0,9 NaCl, hastanın durumuna göre. Dekstroz içeren sıvıyı tiamin verildikten sonra kullanın, potasyum eksikse ekleyin.",
+  "not": "Kedide hacim yüklemesine dikkat edin, kalp muayenesi yapın. Bu hastalıkta dehidrasyon genelde hafiftir; kusma ve iştahsızlık varsa idame sıvısı verin (genel klinik bilgi)."
+ },
+ "ilac": [
+  [
+   "p3_tiamin_k",
+   "Merck: kedi 50-100 mg 12 saatte bir, 3-5 gün IM, sonra ağızdan"
+  ],
+  [
+   "p3_dekstroz",
+   "Hipoglisemi varsa, tiaminle birlikte; Merck'te yok"
+  ],
+  [
+   "diazepam",
+   "Nöbet; Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "midazolam",
+   "Nöbet; Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "levetirasetam",
+   "Nöbet sürerse; Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "fenobarbital",
+   "Nöbet sürerse; Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "maropitant",
+   "Bulantı; Merck'te yok"
+  ],
+  [
+   "p1_mirtazapin",
+   "İştah; Merck'te yok"
+  ]
+ ],
+ "izlem": [
+  [
+   "Nörolojik muayene (ventrofleksiyon, ataksi, bilinç)",
+   "İlk 6 saat saatlik, sonra 4-6 saatte bir (genel klinik)",
+   "24-48 saatte belirgin düzelme"
+  ],
+  [
+   "Kan glukozu",
+   "İlk gün 4-6 saatte bir",
+   "60-120 mg/dL"
+  ],
+  [
+   "Rektal ısı",
+   "6 saatte bir",
+   "37,8-39,2 °C"
+  ],
+  [
+   "İştah ve alım (kcal)",
+   "Günlük",
+   "48 saatte kendi yemeli"
+  ],
+  [
+   "K, Ca, Mg",
+   "24-48 saatte bir",
+   "Referans aralığı"
+  ],
+  [
+   "Nöbet sıklığı",
+   "Sürekli",
+   "Nöbet yok"
+  ]
+ ],
+ "komp": [
+  "Nöbet serisi: diazepam veya midazolam, sürerse levetirasetam veya fenobarbital",
+  "Aspirasyon pnömonisi: oksijen, antibiyotik, yatış pozisyonu",
+  "Kalıcı nörolojik sekel (ataksi, körlük, nöbet): erken tedavi azaltır",
+  "Hipoglisemi ve hipokalemi: dekstroz ve potasyum",
+  "Aritmi ve solunum arresti: EKG, solunum desteği"
+ ],
+ "prog": "Merck prognozu vermez. Erken tedavide çoğu kedinin düzeldiği genel klinik bilgidir; nöbet, koma, yaygın lezyon ve geç tedavi prognozu kötüleştirir, kalıcı sekel kalabilir. Merck patolojide poliensefalomalaziyi en çok orta beyinde belirtir.",
+ "sahip": [
+  "Çiğ balık, balık sakatatı ve bozulmuş veya yanlış saklanmış mamayı kedi bir daha yememeli",
+  "Tiamin enjeksiyonlarını ve kontrol randevularını aksatmayın, yanıt hızlıdır",
+  "Kedi tek başına bırakılmasın, düşebilir, yüksek yerlere çıkmasını engelleyin",
+  "Nöbet, bilinç kaybı ve yemeyi reddetmede hemen başvurun"
+ ],
+ "onl": [
+  "Çiğ balık ve tiaminaz içeren gıdaları kediye vermeyin (Merck)",
+  "Tam ve dengeli ticari mama; vejetaryen veya yetersiz formüle diyetten kaçının (Merck)",
+  "Kükürt dioksitle korunmuş gıdaları vermeyin (Merck)",
+  "Ev yapımı diyette tiamin takviyesi veteriner beslenme uzmanıyla (genel klinik bilgi)"
+ ]
 });
 
 prot("hipervita",{
- ozet:"Hedef: kedide kronik A vitamini fazlalığına bağlı kemik ve eklem hastalığında kaynağı kesmek, ağrıyı kontrol etmek, hareket kabiliyetini korumak ve dengeli beslenmeye geçmek. Yeni kemik köprüleşmesi durur, oluşmuş değişiklikler kalıcı olabilir.",
- kb:["Ağrıdan hareketsizlik, kafayı veya boynu kaldıramama, yemek yiyememe, tımar bırakma","Ağrılı bir ya da iki ön bacak topallığı, kediyi kaldırınca çığlık atma","Yürüyemeyen veya idrar ve dışkı kontrolünü kaybeden kedi: omurilik sıkışması","Karaciğer ağırlıklı diyetle uzun süre beslenen ve ateş, kusma, ishali olan kedi","İştahsızlık, 48 saatten uzun: hepatik lipidoz riski"],
- tani:["Diyet öyküsü: haftalar ve yıllar boyunca çiğ veya pişmiş karaciğer, balık yağı, A vitamini takviyesi","Muayene: boyun, omurga ve ön ayak eklemlerinde ağrı, kısıtlı hareket, ön ayakta kas erimesi","Röntgen: servikal, torasik omurga ve eklemlerde ekzostoz, spondiloz, köprüleşme, ankiloz","Ayırıcı tanı: osteoartrit, enfeksiyöz artrit, disk hastalığı, tümör, travma, akromegali","Hemogram, biyokimya (karaciğer, böbrek), kan basıncı, FeLV ve FIV"],
- faz:[
-  {b:"İlk gün: Ağrı kontrolü",m:["Ağrıyı değerlendirin (kedi ağrı ölçeği), ağrılı omurga ve boyunda sakin kafeste yatış sağlayın","Buprenorfin 0,01-0,03 mg/kg IV, IM veya oral mukoza, 6-8 saatte bir","Ağrı yoğunsa gabapentin 5-10 mg/kg ağızdan 8-12 saatte bir (sedasyon olabilir)","Kedide NSAİİ'yi hidrasyon ve böbrek durumu normalse, yalnızca kısa süre ve düşük dozda düşünün (meloksikam kronik dozu 0,03 mg/kg)","İştahsızlıkta mirtazapin ve nazal veya özofagus tüpüyle destek"]},
-  {b:"Diyet düzeltmesi",m:["Karaciğer, sakatat, balık yağı ve A vitamini takviyesini hemen ve kalıcı olarak kesin","Tam ve dengeli ticari kedi maması seçin, sahibine etiket okumayı öğretin","Geçiş 7-10 günde: %25, %50, %75, %100. Kedi mamaları reddederse 48 saatten fazla bekleme","Kalori: RER = 70 x kilo üzeri 0,75 (4 kg kedi yaklaşık 200 kcal), idame yaklaşık 1,2 x RER. Kilo kaybı olduysa ideal kilo hedefiyle yoğun kalori","Takviye (vitamin, mineral) vermeyin, kalsiyum ve fosfor dengesi bozuk ev diyetini düzeltin"]},
-  {b:"Hafta 1-4: Rehabilitasyon",m:["Ağrı düzeldikçe gabapentin dozunu kademeli azaltın","Kafes istirahati yerine kontrollü, hafif aktiviteye geçin, zıplama ve yüksekten atlamayı engelleyin","Yatağı, mama ve su kabını, kum kabını kolay ulaşılır yere alın, giriş kenarı düşük kum kabı","Boyun kısıtlıysa mama ve suyu yüksek yere koyun, tımar yardımı verin","Fizik tedavi, hafif masaj, sıcak uygulama"]},
-  {b:"Uzun dönem izlem",m:["Kontrol: 2. hafta, 4. hafta, sonra 3 ayda bir. Ağrı skoru, hareket kabiliyeti, kilo","Röntgeni 3-6 ayda tekrar edin, yeni kemik oluşumu durur, mevcut köprüleşme genelde değişmez","Kronik ağrıda gabapentin, gerekirse düşük doz meloksikam veya frunevetmab (kedi NGF antikoru) ile uzun süreli plan","Karaciğer ve böbrek değerlerini yıllık izleyin","Ağrısı kontrol edilemeyen ve yaşam kalitesi kötü kedide ötanazi seçeneğini nazikçe konuşun"]}
+ "ozet": "Hedef: kedide kronik A vitamini fazlalığına bağlı kemik ve omurga hastalığında kaynağı kesmek, ağrıyı kontrol etmek ve hareket kabiliyetini korumak. Kaynak: Merck Veterinary Manual omurga ve omurilik beslenme bozuklukları sayfasındaki kedide hipervitaminoz A bölümü. Merck'e göre kedi köpekten daha duyarlıdır, risk ağırlıklı karaciğer (çiğ karaciğer) veya karaciğer yağı takviyesiyle beslenen kedidedir; belirtiler aylar süren fazlalıktan sonra çıkar; omurgada (en çok boyun ve göğüs) yaygın ekzostozlar omuriliği veya sinir köklerini sıkıştırabilir; boyun ağrısı ve sertliği, ön bacak topallığı, halsizlik, iştahsızlık ve kilo kaybı görülür; tanı röntgen ve serum A vitamini düzeyiyle konur; A vitamininin kesilmesi yeni ekzostozu önler ama var olan lezyonları belirgin geri çevirmez. Merck'te okunmayanlar: ağrı kesici dozları, rehabilitasyon, uzun dönem plan, diyet geçiş takvimi; bu satırlar genel klinik bilgi olarak işaretli. Eski kayıttaki 'bulgular 2-4 haftada azalır' ifadesi kaldırıldı (Merck bu süreyi vermez) ve 'ara sıra küçük karaciğer miktarı verilebilir' önerisi çıkarıldı. Türkiye kaynağı aranmadı/okunmadı; Türkiye ruhsatı doğrulanmadı.",
+ "kb": [
+  "Ağrıdan hareketsizlik, kafayı veya boynu kaldıramama, yemek yiyememe, tımar bırakma",
+  "Ağrılı bir veya iki ön bacak topallığı, kaldırınca çığlık atma",
+  "Yürüyemeyen veya idrar ve dışkı kontrolünü kaybeden kedi: omurilik sıkışması",
+  "Karaciğer ağırlıklı diyetle uzun süre beslenen kedide halsizlik, iştahsızlık, kilo kaybı",
+  "İştahsızlık 48 saatten uzun: hepatik lipidoz riski"
  ],
- sivi:{mod:"yok"},
- ilac:[["p1_buprenorfin","Orta ve şiddetli ağrıda"],["p2_gabapentin","Kronik ve nöropatik ağrıda"],["p2_meloksikam_kronik","Kısa süreli, düşük doz, hidrasyon ve böbrek normalken"],["p1_mirtazapin","İştah açıcı"],["p2_solensia","Kronik osteoartrit tipi ağrıda uzun süreli"]],
- izlem:[["Ağrı skoru ve hareket kabiliyeti","Her vizitte, evde günlük","Ağrı azalmalı, yürüme ve zıplama iyileşmeli"],["İştah ve kilo","Haftalık ilk ay, sonra aylık","Stabil kilo, iyi iştah, 48 saatte tamamı yemiş"],["Böbrek ve karaciğer değerleri","Meloksikam kullanılırsa 1-2 haftada, sonra 3-6 ayda","Kreatinin ve ALT normal"],["Röntgen","3-6 ayda bir","Yeni kemik oluşumu yok"],["Tımar ve tuvalet davranışı","Her vizitte","Düzeliyor"]],
- komp:["Kalıcı ankiloz ve ağrılı omurga: gabapentin, kronik analjezi, hareket kolaylaştırıcı düzenleme","Omurilik sıkışması, yürüyememe: nörolojik muayene, BT veya MR, cerrahi nadir","NSAİİ'ye bağlı böbrek hasarı veya mide ülseri: dozu düşürün, ilacı bırakın, sıvı","Hepatik lipidoz (iştahsızlıkta): erken tüple besleme","Beslenme yetersizliği ve kilo kaybı: yoğun kalorili, dengeli diyet"],
- prog:"Kaynağı keserek bulgular 2-4 haftada azalır, ancak oluşmuş kemik köprüleşmesi ve ankiloz kalıcıdır. Hafif olgular iyi yaşar, ağır omurga tutulumunda ağrı ve hareket kısıtlılığı sürebilir.",
- sahip:["Karaciğeri ve balık yağını hiç vermeyin, bu hastalık yalnızca beslenmeyle oluşur","Kemikteki değişiklikler kalıcı olabilir, ama ağrıyı yönetebiliriz","Kedinize insan ağrı kesicileri (parasetamol, ibuprofen, aspirin) vermeyin, kedi için ölümcül olabilir","Kum kabı, yatak ve mama yüksekliğini kolay ulaşılır şekilde düzenleyin","Ağrı, yemeyi bırakma veya yürüyememe varsa hemen getirin"],
- onl:["Kediyi yalnızca tam ve dengeli ticari mamayla besleyin","Karaciğer, sakatat ve balık yağını sürekli beslenme kaynağı yapmayın, ara sıra küçük miktar verilebilir","Vitamin takviyesini yalnızca hekim önerisiyle verin","Çiğ veya ev yapımı diyette A vitamini miktarını veteriner beslenme uzmanı hesaplasın"]
+ "tani": [
+  "Diyet öyküsü: çiğ veya pişmiş karaciğer ağırlıklı beslenme, karaciğer yağı veya A vitamini takviyesi, aylarca süren. Neden: Merck kronik toksikozu bu beslenmeyle ilişkilendirir ve belirtilerin aylar sonra çıktığını söyler",
+  "Muayene: boyun ve omurgada ağrı ve sertlik, ön bacak topallığı, halsizlik, kilo kaybı. Neden: Merck bu bulguları verir",
+  "Röntgen: servikal ve torasik omurgada ekzostoz ve köprüleşme. Neden: Merck tanıyı vertebral lezyonların röntgende görülmesine dayandırır",
+  "Serum A vitamini düzeyi: tanıyı destekler. Neden: Merck bunu belirtir",
+  "Ayırıcı tanı: osteoartrit, enfeksiyöz artrit, disk hastalığı, tümör, travma, akromegali. Neden: Merck'te yok, genel klinik bilgidir; röntgen bulgusu başka hastalıkla karışabilir",
+  "Hemogram, biyokimya (karaciğer, böbrek), kan basıncı, FeLV ve FIV. Neden: Merck'te yok, genel klinik bilgidir; ağrı tedavisi seçiminde böbrek ve karaciğer durumu belirleyicidir"
+ ],
+ "faz": [
+  {
+   "b": "İlk gün: ağrı kontrolü (kas-iskelet ve sinir)",
+   "m": [
+    "Ağrıyı kedi ağrı ölçeğiyle değerlendirin; sakin, sessiz kafeste yatış sağlayın. Neden: Merck ağrı ve sertlik bulgularını verir; ağrı ölçeği genel klinik bilgidir",
+    "Buprenorfin 0,01-0,03 mg/kg IV, IM veya oral mukoza, 6-8 saatte bir. Neden: Merck'te ağrı kesici dozu yok, genel klinik bilgidir",
+    "Ağrı yoğunsa gabapentin 5-10 mg/kg ağızdan 8-12 saatte bir (sedasyon olabilir). Neden: Merck'te yok, genel klinik bilgidir",
+    "Kedide NSAİİ'yi yalnızca hidrasyon ve böbrek normalse, kısa süre ve düşük dozda düşünün (meloksikam kronik doz 0,03 mg/kg). Neden: Merck'te yok, genel klinik bilgidir; kedide böbrek riski bilinen bir sorundur",
+    "İştahsızlıkta mirtazapin ve gerekirse nazal veya özofagus tüpüyle destek. Neden: Merck iştahsızlığı ve kilo kaybını bulgu olarak verir; destek genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Diyet düzeltmesi: asıl tedavi (beslenme)",
+   "m": [
+    "Karaciğer, sakatat, karaciğer yağı ve A vitamini takviyesini hemen ve kalıcı olarak kesin. Neden: Merck A vitamininin azaltılmasının yeni ekzostozu önlediğini söyler",
+    "Tam ve dengeli ticari kedi mamasına geçin; geçiş 7-10 günde (%25, %50, %75, %100); 48 saatten uzun aç bırakmayın. Neden: geçiş takvimi Merck'te yok, genel klinik bilgidir; aç kalma karaciğeri tehdit eder",
+    "Kalori: RER = 70 x kilo üzeri 0,75 (4 kg kedide yaklaşık 200 kcal), kilo kaybı olduysa ideal kiloya göre yoğun kalori. Neden: Merck kilo kaybını bulgu olarak verir; hesap genel klinik bilgidir",
+    "Vitamin ve mineral takviyesi eklemeyin, kalsiyum ve fosfor dengesi bozuk ev diyetini düzeltin. Neden: Merck'te yok, genel klinik bilgidir; takviye kaynak olabilir"
+   ]
+  },
+  {
+   "b": "Hafta 1-4: rehabilitasyon",
+   "m": [
+    "Ağrı düzeldikçe gabapentini kademeli azaltın. Neden: Merck'te yok, genel klinik bilgidir",
+    "Kafes istirahatinden kontrollü, hafif aktiviteye geçin; zıplamayı ve yüksekten atlamayı engelleyin. Neden: Merck'te yok, genel klinik bilgidir; omurgada ekzostozlar ağrılı ve kırılgandır",
+    "Mama, su ve kum kabını kolay ulaşılır yere alın; boyun kısıtlıysa mama ve suyu yüksek yere koyun ve tımara yardım edin. Neden: Merck boyun sertliğini belirtir; düzenleme genel klinik bilgidir",
+    "Hafif masaj ve sıcak uygulama; fizik tedavi. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Uzun dönem izlem",
+   "m": [
+    "Kontroller: 2. hafta, 4. hafta, sonra 3 ayda bir; ağrı skoru, hareket kabiliyeti, kilo. Neden: Merck'te yok, genel klinik bilgidir",
+    "Röntgeni 3-6 ayda tekrar edin; yeni kemik oluşumu durmalı, var olan köprüleşme genelde değişmez. Neden: Merck diyet düzeltmesinin yeni ekzostozu önlediğini ama mevcut lezyonları belirgin azaltmadığını söyler",
+    "Kronik ağrıda gabapentin, gerekirse düşük doz meloksikam veya frunevetmab (kedi NGF antikoru) ile uzun süreli plan. Neden: Merck'te yok, genel klinik bilgidir; ruhsat ve kullanım Türkiye'de doğrulanmadı",
+    "Ağrısı kontrol edilemeyen ve yaşam kalitesi kötü kedide ötanazi seçeneğini nazikçe konuşun. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "p1_buprenorfin",
+   "Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "p2_gabapentin",
+   "Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "p2_meloksikam_kronik",
+   "Kedide yalnızca ruhsatlı oral ürün; Merck'te yok"
+  ],
+  [
+   "p1_mirtazapin",
+   "İştah; Merck'te yok"
+  ],
+  [
+   "p2_solensia",
+   "Merck'te yok; Türkiye ruhsatı doğrulanmadı"
+  ]
+ ],
+ "izlem": [
+  [
+   "Ağrı skoru ve hareket kabiliyeti",
+   "Her vizitte, evde günlük",
+   "Ağrı azalmalı, yürüme ve zıplama iyileşmeli"
+  ],
+  [
+   "İştah ve kilo",
+   "Haftalık ilk ay, sonra aylık",
+   "Stabil kilo, 48 saatte tamamı yemiş"
+  ],
+  [
+   "Böbrek ve karaciğer",
+   "Meloksikamda 1-2 haftada, sonra 3-6 ayda",
+   "Kreatinin ve ALT normal"
+  ],
+  [
+   "Röntgen",
+   "3-6 ayda bir",
+   "Yeni kemik oluşumu yok"
+  ],
+  [
+   "Tımar ve tuvalet davranışı",
+   "Her vizitte",
+   "Düzeliyor"
+  ]
+ ],
+ "komp": [
+  "Kalıcı ankiloz ve ağrılı omurga: kronik analjezi, evde düzenleme",
+  "Omurilik sıkışması, yürüyememe: nörolojik muayene, BT veya MR; cerrahi nadir",
+  "NSAİİ'ye bağlı böbrek hasarı veya mide ülseri: ilacı bırakın, sıvı",
+  "Hepatik lipidoz (iştahsızlıkta): erken tüple besleme",
+  "Beslenme yetersizliği ve kilo kaybı: yoğun kalorili, dengeli diyet"
+ ],
+ "prog": "Merck: A vitamininin kesilmesi yeni ekzostozu önler ama var olan lezyonları belirgin azaltmaz; kemik köprüleşmesi ve ankiloz kalıcıdır. Hafif olgularda ağrı yönetimiyle iyi yaşam mümkündür, ağır omurga tutulumunda ağrı ve kısıtlılık sürebilir (genel klinik bilgi).",
+ "sahip": [
+  "Bu hastalık yalnızca fazla A vitaminiyle oluşur; karaciğeri ve karaciğer yağını hiç vermeyin",
+  "Kemikteki değişiklikler kalıcı olabilir, ama ağrıyı yönetebiliriz",
+  "Kedinize insan ağrı kesicileri (parasetamol, ibuprofen, aspirin) vermeyin, ölümcül olabilir",
+  "Kum kabı, yatak ve mama yüksekliğini kolay ulaşılır düzenleyin",
+  "Ağrı, yemeyi bırakma veya yürüyememe varsa hemen getirin"
+ ],
+ "onl": [
+  "Kediyi yalnızca tam ve dengeli ticari mamayla besleyin; karaciğer ağırlıklı diyet Merck'e göre riskli",
+  "Karaciğer yağı ve vitamin takviyesini yalnızca hekim önerisiyle verin",
+  "Çiğ veya ev yapımı diyette A vitamini miktarını veteriner beslenme uzmanı hesaplasın (genel klinik bilgi)",
+  "Karaciğer ve sakatatı sürekli beslenme kaynağı yapmayın (Merck)"
+ ]
 });
 
 prot("rasitizm",{
- ozet:"Hedef: yavru köpek ve kedide kalsiyum, fosfor ve D vitamini dengesizliğine bağlı kemik hastalığını düzeltmek, ağrı ve kırığı yönetmek, dengeli büyüme diyetine geçirmek. Erken tedavide radyografik düzelme 4-8 haftada başlar, deformiteler kalıcı olabilir.",
- kb:["Ani topallık, yürüyememe, kırık şüphesi: acil radyografi ve hareket kısıtlaması","Kedi ve köpekte nöbet, titreme, kas seğirmesi: hipokalsemi","Dışkılama ve idrar yapmada bozulma, kuyruk ve arka ayak parezisi: omurga kompresyon kırığı","Yürürken ağrı, ciyaklama, kaldırınca bağırma, sırt eğriliği","Yavrunun gelişme durması, yem yememe, sürekli yatma"],
- tani:["Öykü: et ağırlıklı, kemiksiz, evde hazırlanan, süt veya kalsiyum içermeyen diyet, yetersiz güneşe maruz kalma, tek tip beslenme","Muayene: eklem şişkinliği (kostokondral birleşim ve metafiz), arka ayak eğriliği (bacak kıvrılması), kırık, yürüyüş bozukluğu","Röntgen: kortekste incelme, kemik yoğunluğu azalması, greenstick (yeşil dal) kırıklar, kalın olmayan büyüme plağı, omurga kompresyonu","Serum Ca, fosfor (nutrisyonel sekonder hiperparatiroidizmde Ca normal veya düşük, P normal veya yüksek), ALP, PTH, 25-OH D","BUN, kreatinin, idrar özgül ağırlığı: renal sekonder hiperparatiroidizm ve D vitamini bağımlı raşitizm ayırıcı tanıda","Diyet analizi: Ca:P oranı, mama etiketi"],
- faz:[
-  {b:"İlk 0-2 saat: Ağrı ve kırık yönetimi",m:["Hareketi kısıtlayın, kafes istirahati, kırık şüphesinde dikkatli taşıyın","Ağrı: buprenorfin 0,01-0,02 mg/kg IM, IV (köpek), kedide 0,01-0,03 mg/kg, 6-8 saatte bir","Hipokalsemi bulguları varsa (titreme, nöbet) iyonize kalsiyumu ölçün, kalsiyum glukonat gerekebilir (hekim kararı)","Yavruda NSAİİ'yi kısıtlı kullanın: hipovolemi, böbrek ve yaş sınırı, kedide özellikle kaçının"]},
-  {b:"Tanı doğrulama",m:["Röntgen, serum Ca, fosfor, ALP, PTH ve 25-OH D örneğini alın","Diyet analizini yapın: Ca:P oranı, kalori, protein ve vitamin D","Böbrek hastalığı, doğuştan hipofosfatemi, D vitamini bağımlı raşitizmi ayırın","Yavrunun yaşını, ırkını ve beklenen yetişkin kilosunu kaydedin"]},
-  {b:"Diyet düzeltmesi: asıl tedavi",m:["Dengeli, tam bir büyüme diyetine (köpekte ırkına uygun yavru maması, kedide yavru maması) geçin","Köpek yavrusu için Ca:P yaklaşık 1:1 ile 1,8:1; büyük ırkta kalsiyum üst sınırını aşmayın","Geçiş 5-7 günde: %25, %50, %75, %100. İştah düşükse küçük sık öğünler","Ca ve vitamin D takviyesini mama dışında körlemesine vermeyin, aşırı kalsiyum büyük ırkta ortopedik hastalığı kötüleştirir. Takviye gerekiyorsa serum Ca izlemiyle ve hekim önerisiyle","Kalori: köpek yavrusunda yaklaşık 2-3 x RER (RER = 70 x kilo üzeri 0,75), kedi yavrusunda 2,5 x RER; ürün etiketine ve kilo artışına göre ayarlayın"]},
-  {b:"Kırık ve ortopedik tedavi",m:["Greenstick ve kompresyon kırıkları: ağrı kontrolü ve kafes istirahati, hareket kısıtlaması","Dengeli diyetle 4-8 haftada kemik yoğunluğu artar, bu süreden önce cerrahi fiksasyon zor olabilir","Ciddi deformite, açısal bacak eğriliği ve omurga kompresyonunda ortopedik konsültasyon","Kırık fiksasyonu gerekiyorsa vitamin ve mineral dengesi düzelmeden implantı gevşetme riski yüksektir","Ağrılı yavruda gabapentin 5-10 mg/kg 8-12 saatte bir, sedasyonu izleyin"]},
-  {b:"İzlem ve taburcu",m:["Kontrol: 2. hafta, 4. hafta, 8. hafta. Kilo, hareket, ağrı","Röntgeni 4-8 haftada tekrar edin, kemik yoğunluğu ve kortikal kalınlık artmalı","Serum Ca, P, ALP'yi 4 haftada yeniden ölçün","Büyüme tamamlanana kadar (köpekte 12-18 ay, kedide 12 ay) düzenli kilo ve ortopedik kontrol"]}
+ "ozet": "Hedef: yavru köpek ve kedide kalsiyum, fosfor ve D vitamini dengesizliğine bağlı kemik hastalığını (raşitizm; erişkinde osteomalazi) düzeltmek, ağrı ve kırığı yönetmek, dengeli diyete geçirmek. Kaynak: Merck Veterinary Manual raşitizm bölümü ve kedi sahipleri için Merck kalsiyum-fosfor-D vitamini bozuklukları sayfası. Merck'e göre en sık neden diyette fosfor veya D vitamini yetersizliğidir, kalsiyum eksikliği nadirdir; normalin yaklaşık 3 katı kalsiyumla beslenen büyüyen Great Dane'lerde raşitizme benzer bulgular görülmüştür; kedi yavrusunda neden yalnızca et (özellikle sığır kalbi) diyetidir; en güvenilir tanı büyük kemik ve eklemlerin röntgenidir, ALP sıklıkla yüksektir; fosfor veya D eksikliğinde kalsiyum, fosfor ve D düşüktür ve PTH normal olabilir, hipokalsemi ile yüksek PTH birincil kalsiyum eksikliğini gösterir; tedavi diyeti düzeltmektir, güneş (UV) D3 yapımını artırır; kırık veya kalıcı fiz hasarı yoksa prognoz iyidir. Merck'te okunmayanlar: 'nutrisyonel sekonder hiperparatiroidizm' terimi (profesyonel sayfada geçmez), Ca:P oranı sayıları, kalsiyum ve D vitamini dozları, kalori çarpanları, gabapentin ve opioid dozları; bu satırlar genel klinik bilgi olarak işaretli. Türkiye kaynağı aranmadı/okunmadı; Türkiye ruhsatı doğrulanmadı.",
+ "kb": [
+  "Ani topallık, yürüyememe, kırık şüphesi: acil radyografi ve hareket kısıtlaması",
+  "Kedi ve köpekte nöbet, titreme, kas seğirmesi: hipokalsemi",
+  "Dışkılama ve idrar yapmada bozulma, kuyruk ve arka ayak parezisi: omurga kompresyon kırığı",
+  "Yürürken ağrı, ciyaklama, kaldırınca bağırma, sırt eğriliği",
+  "Yavruda gelişme durması, yem yememe, sürekli yatma"
  ],
- sivi:{mod:"yok"},
- ilac:[["m4_buyume_diyeti","Tedavinin temeli"],["p2_buprenorfin","Orta ve şiddetli ağrıda"],["p2_gabapentin","Kronik ağrıda"],["diazepam","Hipokalsemik nöbette"],["p2_ca_gluk","Hipokalsemik nöbette, yavaş IV (hekim kararı)"]],
- izlem:[["Hareket ve ağrı skoru","Her vizitte","Yürüyüş düzelmeli, ağrı azalmalı"],["Kilo ve büyüme eğrisi","2 haftada bir","Yaşa uygun artış"],["Serum Ca, P, ALP","4 haftada bir","Ca ve P dengeye gelmeli, ALP düşmeli"],["Röntgen","4-8 haftada bir","Kemik yoğunluğu ve korteks artışı"],["Diyet kaydı","Her vizitte","Yalnızca dengeli büyüme diyeti"]],
- komp:["Patolojik kırık: kafes istirahati, cerrahi fiksasyon, dengeli diyetten sonra","Omurga kompresyonu ve parezi: nörolojik muayene, BT veya MR, cerrahi gerekebilir","Kalıcı deformite ve osteoartrit: kronik analjezi, kilo kontrolü","Hipokalsemik nöbet: iyonize kalsiyum ölçümü, kalsiyum glukonat yavaş IV, EKG","Gelişme geriliği ve aşırı mineral takviyesi: tekrar diyet analizi"],
- prog:"Erken tanıda diyet düzeltmesiyle belirgin iyileşme beklenir. Kalıcı deformite, çoklu kırık, omurga hasarı veya geç dönemde prognoz temkinlidir.",
- sahip:["Bu hastalık yavruyu yalnızca et veya ev yapımı eksik beslemekle oluşur, doğru büyüme maması tedavidir","Kalsiyum tabletlerini veya vitaminleri kendi başınıza eklemeyin, aşırı kalsiyum zararlıdır","Kafes istirahati zorunlu, zıplama, merdiven ve oyunu 4-8 hafta sınırlayın","Ağrı, topallık ve ayakta duramamada hemen başvurun"],
- onl:["Yavrulara tam ve dengeli büyüme maması verin, kediyi köpek maması veya yalnızca etle beslemeyin","Ev yapımı mamada Ca:P dengesini veteriner beslenme uzmanı hesaplasın","Büyük ırk yavruda büyük ırk büyüme maması kullanın, aşırı kalsiyum ve aşırı kalori yok","Düzenli ağırlık ve büyüme kontrolü, vitamin D takviyesi mamayla fazlalaşmasın"]
+ "tani": [
+  "Öykü: et ağırlıklı (kedide özellikle sığır kalbi), kemiksiz, ev yapımı veya mineral dengesiz diyet, süt veya mineral içermeyen mama, yetersiz güneş. Neden: Merck bunları nedenler olarak verir ve ev yapımı diyetlerin çoğunun mineral açığı veya bozuk Ca:P oranı taşıdığını söyler",
+  "Muayene: kemik ağrısı, katı yürüyüş, metafiz şişliği, kalkma güçlüğü, bacak eğriliği, kırık; kedide isteksiz hareket, arka bacak topallığı, ataksi, ani şiddetli topallık (katlanma kırığı). Neden: Merck bu bulguları verir",
+  "Röntgen: genişlemiş fiz, daha az radyoopak kemik, korteks incelmesi, katlanma kırıkları. Neden: Merck röntgeni canlıda en güvenilir tanı aracı sayar",
+  "Serum ALP (sıklıkla yüksek), kalsiyum, fosfor, PTH ve 25-OH D: fosfor veya D eksikliğinde kalsiyum, fosfor ve D düşük, PTH normal olabilir; hipokalsemi ve yüksek PTH birincil kalsiyum eksikliğini gösterir. Neden: Merck bu yorumu verir; nutrisyonel sekonder hiperparatiroidide Ca normal-düşük, P normal-yüksek tablosu genel klinik bilgidir",
+  "İdrar fosforu ve böbrek değerleri (BUN, kreatinin, idrar özgül ağırlığı): fosfor kaybettiren böbrek hastalığını, böbrek sekonder hiperparatiroidizmini ve genetik D bağımlı formları ayırın. Neden: Merck idrar fosforunun fosfopenik raşitizmi ayırdığını ve genetik formları söyler",
+  "Diyet analizi: Ca:P oranı, kalori, protein, D vitamini, mama etiketi. Neden: Merck tanıyı klinik bulgu ve yetersiz besin tanımına dayandırır"
+ ],
+ "faz": [
+  {
+   "b": "İlk 0-2 saat: ağrı ve kırık yönetimi (kas-iskelet)",
+   "m": [
+    "Hareketi kısıtlayın, kafes istirahati; kırık şüphesinde dikkatli taşıyın. Neden: Merck kedi yavrusunda ani şiddetli topallığa neden olan eksik veya katlanma kırıklarını ve köpekte uzun kemik ve omurga katlanma kırıklarını söyler",
+    "Ağrı: buprenorfin köpekte 0,01-0,02 mg/kg IM veya IV, kedide 0,01-0,03 mg/kg, 6-8 saatte bir. Neden: Merck'te ağrı kesici dozu yok, genel klinik bilgidir",
+    "Yavruda NSAİİ'yi kısıtlı kullanın; kedide özellikle kaçının. Neden: Merck'te yok, genel klinik bilgidir (hipovolemi, böbrek ve yaş sınırı)",
+    "Nöbet, titreme veya kas seğirmesi varsa iyonize kalsiyumu ölçün; hipokalsemik nöbette kalsiyum glukonat yavaş IV (EKG ile) ve diazepam. Neden: hipokalsemi bulgusu raşitizm sayfasında yok; doz eklampsi sayfasından (Merck) alınmıştır, burada çapraz kullanım genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "Tanı doğrulama (kemik, kan)",
+   "m": [
+    "Büyük kemik ve eklemlerin röntgenini çekin. Neden: Merck röntgeni en güvenilir tanı aracı sayar",
+    "Serum Ca, fosfor, ALP, PTH ve 25-OH D örneğini diyeti değiştirmeden önce alın. Neden: Merck nedene göre değerlerin değiştiğini ve PTH'nin normal olabileceğini söyler",
+    "Diyet analizini yapın (Ca:P, kalori, D vitamini). Neden: Merck tedavinin birincil adımını diyet ve D eksikliğinin düzeltilmesi olarak verir",
+    "Böbrek hastalığı, doğuştan hipofosfatemi ve D bağımlı formu ayırın; yavrunun yaşını, ırkını ve beklenen yetişkin kilosunu kaydedin. Neden: Merck genetik formları ve idrar fosforunun ayırıcı rolünü söyler"
+   ]
+  },
+  {
+   "b": "Diyet düzeltmesi: asıl tedavi (beslenme)",
+   "m": [
+    "Yüksek kaliteli ticari yavru maması veya kredili veteriner beslenme uzmanının hazırladığı diyetle besleyin; ev yapımı köpek diyetlerinin çoğunda mineral açığı vardır. Neden: Merck bunu açıkça önerir",
+    "Kedi yavrusunu yalnızca etle (özellikle sığır kalbi) ve köpek mamasıyla beslemeyin. Neden: Merck kedi yavrusu raşitizminin nedeni olarak yalnızca et diyetini verir",
+    "Büyük ırk köpek yavrusunda büyük ırk büyüme maması seçin, kalsiyumu üst sınırın üstüne çıkarmayın. Neden: Merck normalin yaklaşık 3 katı kalsiyumun Great Dane'lerde raşitizme benzer bulgu yaptığını söyler",
+    "Ca ve D vitamini takviyesini mama dışında körlemesine vermeyin; gerekiyorsa serum Ca izlemiyle ve hekim kararıyla. Neden: Merck takviye dozu vermez; fazla kalsiyum riski Merck'ten, izlem genel klinik bilgidir",
+    "Güneşe (UV) çıkarmak D3 yapımını artırır; kapalı ortamda tutulan hayvanda önemlidir. Neden: Merck bunu söyler (özellikle domuz ve kapalı hayvan için)",
+    "Geçiş 5-7 günde (%25, %50, %75, %100); kalori yavru köpekte yaklaşık 2-3, kedi yavrusunda yaklaşık 2,5 x RER. Neden: Merck'te yok, genel klinik bilgidir; ürün etiketi ve kilo artışına göre ayarlayın"
+   ]
+  },
+  {
+   "b": "Kırık ve ortopedik tedavi",
+   "m": [
+    "Greenstick ve kompresyon kırıklarında kafes istirahati ve ağrı kontrolü. Neden: Merck kırık ve katlanma kırıklarını belirtir; tedavi planı genel klinik bilgidir",
+    "Dengeli diyetle kemik yoğunluğu artar (genelde 4-8 hafta); bu süreden önce cerrahi fiksasyon zor ve implant gevşeme riski yüksektir. Neden: Merck'te yok, genel klinik bilgidir; kedi sahipleri sayfasında diyetle düzelme aylar sürebilir",
+    "Ağır deformite, açısal bacak eğriliği veya omurga kompresyonunda ortopedik konsültasyon. Neden: Merck kalıcı fiz hasarında prognozun değiştiğini söyler",
+    "Ağrılı yavruda gabapentin 5-10 mg/kg 8-12 saatte bir, sedasyonu izleyin. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "İzlem ve taburcu",
+   "m": [
+    "Kontroller: 2., 4. ve 8. hafta; kilo, hareket ve ağrı. Neden: Merck kırıksız hastada prognozun iyi olduğunu söyler; erişkin kedide diyet düzeltince aktivitenin yaklaşık 1 haftada arttığı, tam iyileşmenin aylar sürebildiği ve ilk haftalarda hareket kısıtlamasının (yaklaşık 3 haftada gevşetilebilir) sürdürüldüğü kedi sahipleri sayfasından alınmıştır",
+    "Röntgeni 4-8 haftada tekrar edin: kemik yoğunluğu ve korteks kalınlığı artmalı. Neden: Merck röntgeni tanı için söyler; kontrol aralığı genel klinik bilgidir",
+    "Serum Ca, P ve ALP'yi 4 haftada yeniden ölçün. Neden: Merck ALP'nin yüksek olabileceğini söyler; kontrol aralığı genel klinik bilgidir",
+    "Büyüme tamamlanana kadar (köpekte 12-18 ay, kedide yaklaşık 12 ay) düzenli kilo ve ortopedik kontrol. Neden: Merck'te yok, genel klinik bilgidir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "m4_buyume_diyeti",
+   "Merck: yüksek kaliteli ticari yavru maması veya beslenme uzmanı reçetesi; Ca:P sayıları Merck'te yok"
+  ],
+  [
+   "p2_buprenorfin",
+   "Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "p2_gabapentin",
+   "Merck'te yok, genel klinik bilgi"
+  ],
+  [
+   "diazepam",
+   "Hipokalsemik nöbet; Merck'te yok"
+  ],
+  [
+   "p9_ca_gluk_ekl",
+   "Hipokalsemik nöbet; doz Merck eklampsi sayfasından, burada çapraz kullanım"
+  ]
+ ],
+ "izlem": [
+  [
+   "Hareket ve ağrı skoru",
+   "Her vizitte",
+   "Yürüyüş düzelmeli, ağrı azalmalı"
+  ],
+  [
+   "Kilo ve büyüme eğrisi",
+   "2 haftada bir (genel klinik)",
+   "Yaşa uygun artış"
+  ],
+  [
+   "Serum Ca, P, ALP",
+   "4 haftada bir (genel klinik)",
+   "Ca ve P dengeye gelmeli, ALP düşmeli"
+  ],
+  [
+   "Röntgen",
+   "4-8 haftada bir",
+   "Kemik yoğunluğu ve korteks artışı"
+  ],
+  [
+   "Diyet kaydı",
+   "Her vizitte",
+   "Yalnızca dengeli büyüme diyeti"
+  ]
+ ],
+ "komp": [
+  "Patolojik kırık: kafes istirahati, dengeli diyet sonrası fiksasyon",
+  "Omurga kompresyonu ve parezi: nörolojik muayene, BT veya MR, cerrahi gerekebilir",
+  "Kalıcı deformite ve osteoartrit: kronik analjezi, kilo kontrolü",
+  "Hipokalsemik nöbet: iyonize kalsiyum, kalsiyum glukonat yavaş IV, EKG",
+  "Gelişme geriliği ve aşırı mineral takviyesi: diyeti yeniden analiz edin"
+ ],
+ "prog": "Merck: kırık veya fizde geri dönüşsüz hasar yoksa prognoz iyidir. Kalıcı deformite, çoklu kırık, omurga hasarı veya geç tanıda prognoz temkinlidir. Erişkin kedi osteomalazisinde diyet düzeltmesine yanıt hızlıdır (yaklaşık 1 haftada aktivite artışı, aylar içinde tam iyileşme, kedi sahipleri sayfası).",
+ "sahip": [
+  "Bu hastalık yavruyu yalnızca et veya eksik ev yapımı mamayla beslemekle oluşur; doğru büyüme maması tedavidir",
+  "Kalsiyum tabletlerini veya vitaminleri kendi başınıza eklemeyin, fazlası da zararlıdır",
+  "Kafes istirahati zorunlu: zıplama, merdiven ve oyunu hekimin söylediği süre kısıtlayın",
+  "Ağrı, topallık ve ayakta duramamada hemen başvurun"
+ ],
+ "onl": [
+  "Yavrulara yüksek kaliteli, tam ve dengeli büyüme maması verin; kediyi köpek maması veya yalnızca etle beslemeyin (Merck)",
+  "Ev yapımı mamada Ca:P dengesini veteriner beslenme uzmanı hesaplasın (Merck)",
+  "Büyük ırk yavruda büyük ırk büyüme maması kullanın, aşırı kalsiyum olmasın (Merck)",
+  "Kapalı ortamda tutulan hayvanı mümkünse güneşe çıkarın (Merck)"
+ ]
 });
 
 
@@ -18690,6 +19316,161 @@ prot("yagli_inek",{
 });
 
 /* ------------------------------------------------------------------ */
+prot("abom_ulser",{
+ "ozet": "Abomasum (şirden) ülseri: sığırda yüksek verimli ineklerde buzağılamadan sonraki ilk 6 haftada, süt veya süt ikamesi alan buzağılarda 4-12. haftada, 2 haftadan küçük buzağılarda ve et buzağılarında (2-4 ay) görülür. Kanayan ülserde hafif karın ağrısı, diş gıcırdatma, ani iştahsızlık, melena ve anemi; ağır kanamada soluk mukoza, çok hızlı nabız, işkembe durması ve ani ölüm olur. Delinen ülserde ateş, hızlı nabız, homurtu, diş gıcırdatma, ishal ve peritonit gelişir; buzağıda kanamadan çok delinme sıktır. Tanı çoğu zaman zordur, hastalık az tanınır, görünüşte sağlıklı hayvan delinmeden ani ölebilir. Tedavide en önemli nokta yem yedirmektir; ağır kanamada transfüzyon ve sıvı, delinmede geniş spektrumlu antibiyotik, yaygın peritonitte prognoz kötüdür. Kaynak: Merck 'Abomasal Ulcers in Cattle'. Merck antasit dozu, antibiyotik adı ve doz, analjezik, IV sıvı hacmi vermez; yetişkin sığırda H2 bloker ve PPI dozu da yoktur.",
+ "kb": [
+  "Soluk mukoza, nabız 100 üzeri, zayıf nabız, soğuk uç, melena, yatalak: ağır kanama, acil transfüzyon ve sıvı değerlendirmesi (Merck)",
+  "Ateş, homurtu, diş gıcırdatma, ishal, derin palpasyonda ağrı: delinmiş ülser ve peritonit, ağırsa prognoz kötü (Merck)",
+  "Görünüşte sağlıklı ama aniden ölen hayvan veya sürüde tek ölüm: delinen ülser, otopsiyle ayırın (Merck)",
+  "Buzağıda şişkin, gaz ve sıvı dolu sağ karın (kaburga yayı arkası) ve tüy yumağı: delinme riski (Merck)",
+  "Aşırı hızlı çöküş, melena yokken solukluk: peracute kanama, melena kanamadan yaklaşık 8 saat sonra görülür (Merck)",
+  "NSAİİ vermeyin: ülser şüphesinde kaçının (Merck, tek-mide verisine dayanır). Ağrılı peritonitte analjezik kararını hekim verir"
+ ],
+ "tani": [
+  "Öykü ve risk: buzağılama sonrası ilk 6 hafta, yüksek verim, uzun iştahsızlık, nakil, gruplama, kalabalık stres; buzağıda 4-12. hafta süt ve süt ikamesi, 2 hafta altında akut kanayan form, et buzağısında 2-4. ay. Neden: Merck bu grupları ve stresi başlıca katkı faktörü olarak sayar",
+  "Klinik: kanayan formda hafif karın ağrısı, diş gıcırdatma, ani iştahsızlık, nabız 90-100, aralıklı gizli kan veya melena; ağır kanamada nabız 100-140, soluk mukoza, zayıf nabız, soğuk uç, hızlı yüzeysel solunum, işkembe durması, inleme, dehidrasyon. Neden: Merck bulguları böyle ayırır",
+  "Delinme bulguları: ateş, hızlı nabız, homurtu, diş gıcırdatma, ishal ve derin palpasyonda ağrı. Kanayan ülser genelde delinmez, delinen ülser nadiren melena yapacak kadar kanar; kronik olgu veya yer değiştirmede ikisi birlikte olabilir. Neden: Merck bu ayrımı verir",
+  "Dışkıda gizli kan testi: melenayı doğrular, hafif kanamada tekrarlanabilir. Parlak kırmızı kan kalın bağırsak, ahududu renkli kan ince bağırsak kaynağına işaret eder. Neden: Merck bu ipuçlarını verir; testin nicel eşiği verilmez",
+  "Hemogram: PCV akut kanamadan yaklaşık 4 saat sonra düşer, bu yüzden güncel ağırlığı yansıtmayabilir; yaygın peritonitte belirgin sola kayma ve hemokonsantrasyon. Neden: Merck bu zamanlamayı belirtir; klinik anemi bulgularına birlikte bakın",
+  "Karın sıvısı (abdominosentez) ve ultrason: delinmede sıvı kolay alınır; sarı, bulanık, fibrinli veya protein ve hücre sayısı yüksek sıvı peritonit gösterir (normal sayı dışlamaz); septik sıvıda glukoz sıfıra yakın, LDH ve D-dimer yüksektir. Ultrason peritonit için yararlıdır, delinmemiş ülserde yararsızdır. Neden: Merck bu tanımı verir",
+  "Ayırıcı kan kaynakları: ağız, yutak, gırtlak kanaması, yutulan kanlı akciğer apsesi, abomasum volvulusu, kanlı helmintler, lenfosarkom (benzer kanama, tedaviye yanıt vermez). Peritonit ayırıcısı: abomasum volvulusu, çekum rotasyonu, travmatik retikuloperitonit. Neden: Merck bu listeleri verir",
+  "Tip I-V sınıflaması (I: kanamasız erozyon, II: kanayan, III: delinmiş ve lokal peritonit, IV: delinmiş ve yaygın peritonit, V: bursa omentalis içi peritonit) klinikte zor ayrılır, otopside işe yarar. Neden: Merck bu sınıflamayı verir ve klinik değerlendirmeyi zor sayar"
+ ],
+ "faz": [
+  {
+   "b": "1. Acil değerlendirme: dolaşım ve kan kaybı",
+   "m": [
+    "Mukoza rengi, kapiller dolum, nabız sayısı ve kalitesi, solunum, uçların ısısı, geviş ve işkembe hareketini değerlendirin. Neden: Merck transfüzyon kararını PCV'den çok klinik anemi bulgularına (hızlı nabız, hızlı solunum, uzun kapiller dolum, güçsüzlük) dayandırır",
+    "Ateş, homurtu, derin palpasyonda ağrı ve ishal varlığına bakın. Neden: Merck bunları delinme ve peritonit bulgusu olarak verir",
+    "Ayakta duruyorsa yatmasını ve stres almasını önleyin, sakin tutun. Neden: Merck stresi başlıca katkı faktörü sayar; ağır kanamada çöküş 6-8 saatte ölümle sonuçlanabilir",
+    "Ayakta duramayan ve ağır solukluğu olan hayvanda tedaviyi geciktirmeyin. Neden: Merck peracute olguda 6-8 saatte ölümü bildirir"
+   ]
+  },
+  {
+   "b": "2. Kanayan mı, delinmiş mi? Tanıyı netleştirin",
+   "m": [
+    "Gizli kan testi ile melenayı doğrulayın; melena yoksa ve olgu peracute ise yeniden test edin. Neden: Merck testi önerir ve melenanın kanamadan yaklaşık 8 saat sonra çıktığını belirtir",
+    "PCV, total protein ve hemogram bakın; PCV'nin akut kanamayı 4 saat gecikmeyle gösterdiğini aklınızda tutun. Neden: Merck bu zamanlamayı verir",
+    "Delinme şüphesinde karın sıvısı alın (görünüm, protein, hücre sayısı, glukoz, LDH, D-dimer) ve ultrason yapın. Neden: Merck peritonit tanısı için bu yöntemleri verir",
+    "Kan kaynağı olarak ağız, solunum yolu apsesi, abomasum volvulusu ve lenfosarkomu ayırın. Neden: Merck bu ayırıcıları verir; lenfosarkom tedaviye yanıt vermez"
+   ]
+  },
+  {
+   "b": "3. Kanayan ülser: kan, sıvı, yem ve mide koruması (dolaşım ve sindirim)",
+   "m": [
+    "Zayıflık veya durgunlukla birlikte klinik anemi bulgusu varsa kan nakli: PCV %12 altı tetikleyici olarak önerilir; sağlıklı vericiden kan hacminin %20'sine kadar (10-15 mL/kg) alınabilir; tek nakilde çapraz karşılaştırma genelde gerekmez, tekrarlayan nakilde reaksiyon riski artar. Neden: Merck eşiği, hacmi ve çapraz karşılaştırma ilkesini verir; kesin formül Merck'te yalnızca görsel olarak yer alır, burada okunmadı",
+    "Dehidrasyon ve şokta IV sıvı verin; hacim ve hızı hastanın durumuna göre hekim belirler. Neden: Merck kanayan ülserde sıvı tedavisini sayar ama hacim ve hız vermez; hızı hastaya göre ayarlamak genel klinik bilgidir",
+    "Yem tüketimini sağlayın: lezzetli, kaliteli kaba yem sunun. Neden: Merck yedirmeyi 'en önemli tedavi' sayar, çünkü ön mide içeriği abomasum pH'ını tamponlar",
+    "Ahırda kısıtlayın (box), sakin ve stressiz tutun. Neden: Merck kanayan ülserde diyet yönetimi, ahır kısıtlaması ve oral antasidi birlikte sayar; süre verilmez",
+    "Süt veya süt ikamesi alan buzağıda antasit (4-6 saatte bir, özofagus oluğunu kapatacak şekilde) veya H2 bloker ya da PPI düşünün: simetidin 100 mg/kg ağızdan 8 saatte bir, ranitidin 50 mg/kg ağızdan 8 saatte bir, omeprazol 4 mg/kg ağızdan 24 saatte bir, pantoprazol 1 mg/kg IV veya 2 mg/kg SC 24 saatte bir. Neden: Merck bu dozları buzağı için verir; H2 blokerler yüksek ağız dozlarında pahalıdır, PPI'ların etkinliği etkilenen popülasyonda kanıtlanmamıştır. Antasit dozu ve ürün adı verilmez",
+    "Yetişkin ineklerde antasitin etkisi şüphelidir (işkembe seyreltmesi) ve yetişkin için H2 bloker ve PPI dozu Merck'te yoktur; kullanımı hekimin kararıdır. Neden: Merck bunu açıkça belirtir; yetişkinde kullanım etiket dışıdır ve hekim kararıdır"
+   ]
+  },
+  {
+   "b": "4. Delinmiş ülser ve peritonit (sindirim ve enfeksiyon)",
+   "m": [
+    "Lokal peritonit: geniş spektrumlu antibiyotik en az 5 gün veya rektal ısı 48 saat normal kalana kadar; yem değişikliği ve diyet yönetimi; iyileşme 1-2 hafta. Neden: Merck bu süre ölçütünü ve iyi prognozu verir; antibiyotik adı ve dozu vermez, kütüphanedeki seftiofur genel klinik tercihtir (Merck'te yok)",
+    "Yaygın peritonit: IV sıvı, ağrı kontrolü ve IV geniş spektrumlu antibiyotik; değerli hayvanda delik kapatma ve karın lavajı cerrahi seçenek olabilir. Neden: Merck bunları verir, yanıtın nadir olduğunu ve yaşayanlarda yaygın yapışıklık kaldığını bildirir",
+    "Cerrahi yalnızca delinmiş ülser ile birlikte abomasum yer değiştirmesi varsa endikedir. Neden: Merck bu ayrımı yapar",
+    "NSAİİ'den kaçının; ağrı kontrolü için hangi ilacın seçileceği Merck'te belirtilmemiştir, hekim kararıdır. Neden: Merck ülser şüphesinde NSAİİ'den kaçınmayı önerir (tek-mide verisinden)"
+   ]
+  },
+  {
+   "b": "5. İzlem, önleme ve prognoz",
+   "m": [
+    "Nabız, mukoza, ateş, işkembe hareketi, iştah, dışkı rengi ve süt verimini günlük kaydedin; kanamada tam iyileşme 1-2 hafta sürer. Neden: Merck bu süreyi verir; izlem sıklığı genel klinik pratiktir",
+    "Stresi azaltın: nakil, gruplama değişimi ve kalabalıktan kaçının. Neden: Merck bunu önleme olarak sayar",
+    "Gelişmemiş işkembeli süt buzağısına kaba yemi sınırlı tutun (veal buzağıları için). Neden: Merck kaba yemden kaçınmayı önerir",
+    "Uzun iştahsızlığı hızla çözün (yem değişimi, altta yatan hastalığın tedavisi). Neden: Merck iştahsızlıktan kaynaklanan düşük pH'ı olası neden sayar",
+    "Sürüde ani ölüm olduysa otopsi yaptırın; ülser, abomasum volvulusu ve lenfosarkom ayrılır. Neden: Merck sınıflamanın otopside daha yararlı olduğunu belirtir"
+   ]
+  }
+ ],
+ "sivi": {
+  "pct": 5,
+  "tur": "Şok ve dehidrasyonda IV izotonik kristaloid (%0,9 NaCl veya Ringer). Kan nakli için ayrı karar.",
+  "not": "Merck IV sıvı hacmi ve hızı vermez. Kanayan hayvanda hızı ve hacmi hastanın dolaşımına göre ayarlayın, hızlı yüklenme akciğer ödemi riski taşır (genel klinik bilgi)."
+ },
+ "ilac": [
+  [
+   "p9_kan_nakli_abom",
+   "PCV %12 altında veya klinik anemi bulgularında; Merck: 10-15 mL/kg, çapraz karşılaştırma tek nakilde genelde gerekmez"
+  ],
+  [
+   "p9_omeprazol_abom",
+   "Buzağıda; Merck kanıtı sınırlı, yetişkin dozu yok"
+  ],
+  [
+   "p9_pantoprazol_abom",
+   "Buzağıda IV veya SC; Merck kanıtı sınırlı"
+  ],
+  [
+   "p9_simetidin_abom",
+   "Süt alan buzağıda ağızdan, pahalı"
+  ],
+  [
+   "p9_ranitidin_abom",
+   "Süt alan buzağıda ağızdan; birçok ülkede piyasadan çekildi, bulunabilirliği doğrulanmadı"
+  ],
+  [
+   "seftiofur",
+   "Delinmede geniş spektrumlu seçenek örneği; Merck ilaç adı vermez, hekim kararı"
+  ]
+ ],
+ "izlem": [
+  [
+   "Nabız, mukoza rengi, kapiller dolum",
+   "Kanayan hayvanda saatlik, sonra günde 2-3 kez",
+   "Nabız düşmeli, mukoza pembeleşmeli"
+  ],
+  [
+   "PCV ve total protein",
+   "Başlangıçta ve 12-24 saat sonra",
+   "Düşüş sürüyorsa transfüzyon yeniden değerlendirilir"
+  ],
+  [
+   "Dışkı rengi ve gizli kan",
+   "Günlük",
+   "Melena azalmalı"
+  ],
+  [
+   "Rektal ısı",
+   "Günde 2 kez",
+   "Ateş delinme ve peritonit işareti, antibiyotik ısı 48 saat normal kalana dek"
+  ],
+  [
+   "İştah, geviş ve işkembe hareketi",
+   "Günde 2 kez",
+   "Yem yeme dönmeli"
+  ],
+  [
+   "Karın ağrısı ve duruş",
+   "Günde 2 kez",
+   "Artıyorsa karın sıvısı ve ultrason tekrarlanır"
+  ]
+ ],
+ "komp": [
+  "Ağır kanamada şok ve ani ölüm",
+  "Delinme ve yaygın peritonit, yapışıklıklar",
+  "Bursa omentalis içi peritonit (tip V)",
+  "Transfüzyon reaksiyonu (tekrarlayan nakilde)",
+  "Altta yatan lenfosarkom veya abomasum yer değiştirmesi"
+ ],
+ "prog": "Lokal peritonit: tıbbi tedavi ve diyetle iyi, iyileşme 1-2 hafta. Yaygın peritonit: nadiren yanıt verir, yaşayanlarda yaygın yapışıklık kalır. Kanayan ülser: tam iyileşme 1-2 hafta (Merck). Ani ölüm ve ağır kanama prognozu kötüdür.",
+ "sahip": [
+  "Hayvanı sakin tutun, nakil ve gruplamadan kaçının",
+  "İştah dönene kadar lezzetli kaba yem verin, yemi hekimin dediği gibi düzenleyin",
+  "Siyah, katran gibi dışkı, solukluk, ateş, karın ağrısı veya yemi bırakma varsa hemen haber verin",
+  "Hekimin önermediği ağrı kesici (NSAİİ) vermeyin",
+  "Süt veya et satışında ilaç bekleme sürelerine uyun (Türkiye ruhsatı ve süreleri doğrulanmadı)"
+ ],
+ "onl": [
+  "Stresi (nakil, gruplama, kalabalık) azaltın",
+  "Uzun iştahsızlığı çabuk tedavi edin, doğum sonrası ilk 6 haftada iştahı izleyin",
+  "Gelişmemiş işkembeli buzağıda kaba yemi kısıtlayın",
+  "Ani ölümlerde otopsi yaptırın"
+ ]
+});
 prot("indiges",{
  "ozet": "Rumen indigesyonu (basit sindirim bozukluğu): ani yem değişimi, aşırı silaj veya tahıl, bozuk veya donmuş yem, üre eklenmiş yem ya da düşük kaliteli kaba yem sonrası rumen ortamının (pH ve mikroplar) bozulması. Genellikle gruptaki birden çok hayvan etkilenir. İştahsızlık, rumen hareketinin azalması veya durması, süt düşüşü görülür, ateş, nabız ve solunum normaldir. Çoğu olgu yemi düzeltince 24-48 saatte kendiliğinden iyileşir. Tek hayvanlı veya ateşli olguda başka hastalık (LDA, travmatik retikuloperitonit, ketozis, vagal indigesyon) düşünülür.",
  "kb": [
