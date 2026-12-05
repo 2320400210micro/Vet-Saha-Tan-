@@ -488,7 +488,8 @@ G("Sindirim",[
  ["anuskas","Anüsü yere sürtme",PET],["sisme","Karın şişkinliği"],["sol_sisme","Sol açlık çukurunda şişkinlik (rumen şişmesi)",RUM],["asit","Karında sıvı birikimi"],
  ["karinagri","Karın ağrısı"],["rumen","Geviş getirmeme, işkembe durması",RUM],["salya","Aşırı salya"],["yutma","Yutma güçlüğü"],
  ["ping","Sol kaburga arkasında tıngırdayan (ping) ses",["sigir"]],
- ["ping_sag","Sağ kaburgalarda ping ve sıçrama (succussion) sesi",["sigir"]]
+ ["ping_sag","Sağ kaburgalarda ping ve sıçrama (succussion) sesi",["sigir"]],
+ ["karin_papple","Arkadan bakınca sol karın elma, sağ karın armut biçimli (papple)",["sigir"]]
 ]);
 G("Solunum",[
  ["oksuruk","Öksürük"],["burun","Burun akıntısı"],["burunkan","Burundan kanlı akıntı"],["hapsirik","Hapşırık"],
@@ -818,6 +819,12 @@ var D=[
   test:"Sol kaburgalarda steteskop-perküsyon (ping sesi), ketozis testi",not:"Doğumdan birkaç hafta sonra yüksek verimli ineklerde sık görülür."},
  {id:"abom_ulser",ad:"Abomasum (şirden) ülseri",sp:["sigir"],w:{melena:6,soluk:4,tasikardi:3,disgicirdat:3,istahsiz:4,kolik:2,agri:2,rumen:2,sutdus:3,ates:2,aniolum:2,dehidrasyon:2,kollaps:2,yatalak:2,letarji:2,ishal:1},ctx:["dogum","genc"],
   test:"Dışkıda gizli kan testi (melena), PCV ve hemogram, kanamada klinik anemi bulguları; delinmeden şüphede karın sıvısı ve ultrason",not:"Yüksek verimli ineklerde buzağılamadan sonraki ilk 6 haftada, süt alan buzağılarda 4-12. haftada görülür. Kanayan formda melena ve solukluk, delinen formda ateş ve peritonit; görünüşte sağlıklı hayvan aniden ölebilir. NSAİİ vermeyin."},
+ {id:"vagal_indiges",ad:"Vagus indigesyonu (kronik indigesyon, Hoflund sendromu)",sp:["sigir"],w:{karin_papple:8,sisme:3,sol_sisme:3,rumen:3,kabizlik:3,kilokaybi:3,istahsiz:3,sutdus:2},ctx:[],
+  test:"Atropin testi (nabız 60 altındaysa), rumen sıvısı klorürü, kan K ve Cl, ultrason, radyografi, laparotomi veya rumenotomi",not:"Travmatik retikuloperitonit en sık nedendir. Proksimal ve distal stenoz biçimleri vardır. Neden bulunamazsa veya RDA/volvulus ameliyatından günler sonra gelişirse prognoz kötüdür."},
+ {id:"karaciger_apse",ad:"Karaciğer apseleri (rumenit ve karaciğer apsesi)",sp:["sigir"],w:{agri:3,ates:3,istahsiz:3,sutdus:3,kilokaybi:2,karinagri:2,asit:1,ishal:1,aniolum:1,nefes:1},ctx:["rasyon","yem"],
+  test:"Ultrason (sağ taraf), hemogram ve fibrinojen, globülin; hemoptizi varsa vena kava trombozu düşünün",not:"Çoğu belirtisizdir, kesimde bulunur. Rumenit ve tane yüklenmesiyle ilişkilidir. Belirtili hayvanda ateş, ksifoid ve sağ arka kaburga ağrısı, süt düşüşü. Bireysel tedavi genelde yapılmaz."},
+ {id:"abpee",ad:"Akut sığır pulmoner amfizem ve ödemi (fog fever)",sp:["sigir"],w:{nefes:8,salya:2,aniolum:2,karinsolunum:3,letarji:2,istahsiz:2,krepitasyon:1,deri_alti_odem:1},ctx:["mera"],
+  test:"Mera değişimi öyküsü, klinik bulgu, ölenlerde otopsi; özgül test yok",not:"Kuru meradan taze meraya geçişten 5-10 gün sonra yetişkin ineklerde ağız açık nefes ve homurtu. Etkili tedavi yok, hayvanı sürmeyin. Önleme kademeli geçiş, monensin veya lasalosid."},
  {id:"bagirsak_tikanma",ad:"Akut bağırsak tıkanması (invajinasyon, volvulus, çekokolon volvulusu, bezoar, atrezi)",sp:["sigir"],w:{kolik:4,kabizlik:4,sisme:3,istahsiz:4,sutdus:3,rumen:2,dehidrasyon:3,tasikardi:2,disgicirdat:2,kanliishal:2,ping_sag:2,karinagri:2,yatalak:1,kollaps:1},ctx:["rasyon","yem"],
   test:"Rektal muayene (genişlemiş bağırsak ağızları), perküsyon-oskültasyon, ultrason, karın sıvısı; gerekirse keşif laparotomisi",not:"Dışkı azalması veya yokluğu, karın ağrısı ve iştahsızlık. Boğulan tıkanmada hızlı dolaşım bozukluğu. Mekanik tıkanma neredeyse her zaman cerrahidir; mekanik tıkanmada prokinetik vermeyin."},
  {id:"rumen_parakeratoz",ad:"Rumen parakeratozu (rumen papillası sertleşmesi)",sp:["sigir","koyun"],w:{zayif_buyume:2,kilokaybi:1},ctx:["yem","rasyon"],
@@ -1272,6 +1279,18 @@ T("abom_ulser","oncelikli",[
  ["Spesifik tedavi","Klinik anemi veya PCV %12 altında kan nakli (10-15 mL/kg) ve IV sıvı | Buzağıda H2 bloker veya PPI | Delinmede geniş spektrumlu antibiyotik en az 5 gün | NSAİİ'den kaçının"],
  ["Destek ve beslenme","Ahırda kısıtlama, lezzetli kaba yem"],
  ["Önleme","Nakil, gruplama ve kalabalık stresini azaltın | Uzun iştahsızlığı çabuk çözün"]]);
+T("vagal_indiges","oncelikli",[
+ ["İlk müdahale","Nabız 60 altındaysa atropin testi (40 mg SC, 15 dk sonra nabız) | Ameliyat öyküsünü sorun"],
+ ["Spesifik tedavi","Nedene göre: TRP için mıknatıs/cerrahi, apse drenajı, tıkaç için rumenotomi, timpani için rumen fistülü | Neden bulunamazsa prognoz vahim"],
+ ["Destek ve beslenme","IV sıvı, rumen transfaunasyonu"],
+ ["Önleme","TRP korunması | Şirden volvulusunda aynı gün cerrahi"]]);
+T("karaciger_apse","planli",[
+ ["Spesifik tedavi","Bireysel tedavi genelde yapılmaz | Süt ineğinde drenaj ve uzun süreli penisilin G 22.000 IU/kg IM (prognoz kötü)"],
+ ["Önleme","Kabadan konsantreye kademeli geçiş, yemlik yönetimi | Tilozin 60-90 mg/baş/gün veya virginiamisin (ruhsat/VFD durumunu doğrulayın) | F. necrophorum lökotoksoid + T. pyogenes aşısı"]]);
+T("abpee","acil",[
+ ["İlk müdahale","Hayvanı yormayın, sürmeyin | Müdahaleyi en aza indirin"],
+ ["Spesifik tedavi","Etkili tedavi yok (Merck) | Sakin tutma, stresi azaltma"],
+ ["Önleme","Taze meraya kademeli geçiş, ilk önce kuru ot | Monensin 1 gün önce, lasalosid 6 gün önce (doz Merck'te yok)"]]);
 T("bagirsak_tikanma","acil",[
  ["İlk müdahale","Nabız, mukoza, dehidrasyon ve dışkıyı değerlendirin | Prokinetik vermeyin (mekanik tıkanma şüphesinde)"],
  ["Spesifik tedavi","Fonksiyonel tıkanma: nedeni giderin, sıvı-elektrolit, kalsiyum, oral potasyum klorür 120 g (12 saatte bir 2 kez) | Mekanik tıkanma: ameliyat öncesi antibiyotik ve sıvı, sonra cerrahi"],
@@ -13267,6 +13286,9 @@ DR.p9_atropin_op={ad:"Atropin (organofosfat ve karbamat)",s:{pet:dz(0.2,2,"mg/kg
 DR.p9_vitk1_zehir={ad:"K1 vitamini (antikoagülan rodentisit)",s:{pet:fx("Merck: 2,5 mg/kg ağızdan 12 saatte bir veya 5 mg/kg ağızdan 24 saatte bir","Ağızdan (yağlı yemle); alamıyorsa SC","12 veya 24 saatte bir","28 gün","IV vermeyin (anafilaktoid risk). PT'yi bitişten 2-3 gün sonra ölçün, uzunsa 1-2 hafta daha sürdürün (Merck).")}};
 DR.p9_etanol_eg={ad:"Etanol (etilen glikol, fomepizol yoksa)",s:{kopek:fx("Merck: %20 etanol 5,5 mL/kg IV 4 saatte bir 5 kez, sonra 6 saatte bir 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir."),kedi:fx("Merck: %20 etanol 5 mL/kg IV sıvıda seyreltilmiş, 6 saatte 5 kez, sonra 8 saatte 4 kez; veya %30 etanol 1,3 mL/kg bolus sonra 0,42 mL/kg/saat 48 saat","IV","bkz. metin","bkz. metin","Glukozu izleyin. Fomepizol tercih edilir.")}};
 DR.p9_dekstroz_ip_kuzu={ad:"Dekstroz %20 karın içi (kuzu ve oğlak hipoglisemisi)",s:{rum:fx("%20 dekstroz 10 mL/kg (2 g/kg), 38-40 °C'ye ısıtılmış; 20 mL %50 dekstroz + 30 mL kaynatılmış su = 50 mL %20","Karın içi: göbeğin 2,5 cm altı ve yanı, 20 G 1 inç iğne, 45 derece","tek doz","","Kuzu bilgi sayfası (yazarı belirtilmemiş) ve Alabama uzantısı 2025. 5 saatten büyük emme refleksi olmayan kuzuda ısıtmadan ÖNCE verin. Oğlak için ayrı veri yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_atropin_vagal={ad:"Atropin sülfat (vagal indigesyon tanı testi)",s:{sigir:fx("40 mg atropin sülfat (%1 çözelti) SC; 15 dakika sonra nabız","SC","tek doz (tanısal)","","Merck: nabız 60/dk altında. Yüzde 16 ve üstü nabız artışı vagal bradikardiyi gösterir; negatif sonuç dışlamaz. Merck hayvan ağırlığı belirtmez, doz hekim sorumluluğundadır. Tanısal kullanım. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_tilozin_abse={ad:"Tilozin fosfat (karaciğer apsesi önleme, yemde)",s:{sigir:fx("60-90 mg/baş/gün yemle","Yemde","her gün","sonlandırma dönemi boyunca","Merck: abse sayısını belirgin azaltır, rumen lezyonlarına etkisi azdır. ABD'de VFD kapsamında, etiket dışı kullanım yasak. Süre Merck'te yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
+DR.p9_virginiamisin_abse={ad:"Virginiamisin (karaciğer apsesi önleme, yemde)",s:{sigir:fx("85-240 mg/baş/gün yemle","Yemde","her gün","sonlandırma dönemi boyunca","Merck: sonlandırma dönemi boyunca. ABD'de VFD kapsamında. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_kcl_oral_bagirsak={ad:"Potasyum klorür, oral (fonksiyonel bağırsak tıkanması, süt ineği)",s:{sigir:fx("120 g, 12 saat arayla 2 kez","Ağızdan","12 saatte bir, 2 doz","","Merck: laktasyondaki inekte fonksiyonel tıkanmada kalsiyumla birlikte. Hipokalemi ve alkalozu kan K ve Cl ile doğrulayın. Büyük hayvan dozu, buzağıya uygulanamaz. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_hts_rda={ad:"Hipertonik salin %7,2 (şirden volvulusu, dehidrasyon)",s:{sigir:dz(4,5,"mL/kg","IV, 5 dakikada","tek doz","bkz. metin",null,"Merck: belirgin dehidrasyon veya metabolik bozuklukta 4-5 mL/kg IV 5 dakikada. Ardından su ve oral veya dengeli sıvı gerekir (genel bilgi). Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
 DR.p9_penisilin_klostri={ad:"Penisilin G (klostridiyal miyozit, yüksek doz)",s:{rum:dz(44000,44000,"IU/kg","IM veya SC 12 saatte bir; IV 4-6 saatte bir","12 saatte bir (IM/SC)","hekim kararı",null,"Merck (yanıkara): 44.000 IU/kg IM veya SC 12 saatte bir, ya da IV 4-6 saatte bir. IV için suda çözünen penisilin gerekir, prokain IV verilmez. Tedavi süresi Merck'te yok. Gıda hayvanı: Türkiye ruhsatı doğrulanmadı.")}};
@@ -20605,6 +20627,363 @@ prot("rumen_parakeratoz",{
   "Asidozu önleyin"
  ]
 });
+prot("vagal_indiges",{
+ "ozet": "Vagus indigesyonu (kronik indigesyon sendromu, Hoflund sendromu): ruminant ön midesinin fonksiyonel veya mekanik geçiş bozukluğu. Merck iki klinik biçim ayırır: proksimal (retikulo-omazal) fonksiyonel stenoz, rumen aşırı dolgunluğuna ve kronik iştahsızlık-kilo kaybına yol açar; distal (pilorik) fonksiyonel stenoz, şirden boşalma bozukluğuyla şirdenden geri akışa yol açar ve çoğu kez günler içinde ani kötüleşir. En sık neden travmatik retikuloperitonittir (yapışıklık ve apse). Arkadan bakınca sol taraf elma, sağ taraf armut biçimli ('papple') karın, dışkı azalması, bazen iri parçalı dışkı, bradikardi, gevişin kısmi veya yok olması, rumende homojen, sulu-hamur içerik; rektalde L biçimli rumen. Prognoz neden bulunamazsa vahimdir; RDA/volvulus ameliyatından günler sonra gelişirse tedavi önerilmez. Kaynak: Merck 'Chronic Indigestion Syndrome in Ruminants' (vagal indigesyon, Hoflund sendromu). Merck antibiyotik, NSAİİ ve sıvı ilaç adı ve dozu vermez (tek doz verilen ilaç tanıdaki atropindir); koyun ve keçiyi ele almaz.",
+ "kb": [
+  "Ameliyattan (RDA veya şirden volvulusu) günler sonra şişkinlik, dışkı azalması, depresyon: ameliyat sonrası vagus indigesyonu benzeri bozukluk, prognoz kötü (Merck)",
+  "Ani şişkinlik, hızlı kötüleşme, hipokloremik alkaloz: distal stenoz ve şirden geri akışı (Merck)",
+  "Papple (elma-armut) karın, nabız 60 altı: vagal bradikardi, atropin testi (Merck)",
+  "Ateş, ksifoid ağrı ve süt düşüşü: TRP ana neden, ayrı protokol",
+  "Tekrarlayan şişkinlik ve rumen fistülü ihtiyacı: kronik işlevsel stenoz, prognoz ihtiyatlı"
+ ],
+ "tani": [
+  "Öykü: TRP, kronik pnömoni (mediasten lenf düğümü büyümesi), geç gebelik, yutak veya yemek borusu yaralanması, RDA veya şirden volvulusu ameliyatı (5 gün içinde gelişebilir), şirden ülseri. Neden: Merck vagus lezyonu ve mekanik nedenleri böyle sayar; şirden ülseri olgularında tipi 1c ülserde başlıca bulgu vagal indigesyon olabilir (94 inekte 26)",
+  "Muayene: arkadan bakınca 'papple' görünüm (sol elma, sağ armut); proksimal stenozda kronik, ilerleyici iştahsızlık ve kilo kaybı; distal stenozda çoğu kez günler içinde başlangıç; rumen dolgun, timpani, içerik homojen, sulu-hamur; rektalde L biçimli rumen; dışkı az, bazen 2-4 cm iri parçalı; bradikardi, donuk tüy, hipotermi, geviş yok veya kısmi. Neden: Merck bu bulguları verir; rumen hareketi normal, azalmış veya artmış olabilir",
+  "Atropin testi: nabız 60/dk altındaysa 40 mg atropin sülfat (%1 çözelti) SC, 15 dakika sonra nabız; artış yüzde 16 ve üstü vagal bradikardiyi gösterir, kalıcı vagus lezyonu için yüzde 98 kesinlik; negatif sonuç dışlamaz. Neden: Merck bunu verir; hayvan ağırlığı belirtmez, doz hekim sorumluluğundadır",
+  "Rumen sıvısı klorürü: proksimal stenozda ortalama yaklaşık 20 mmol/L, distal stenozda yaklaşık 57 mmol/L. Neden: Merck bu ortalamaları verir",
+  "Kan: proksimal stenozda özgül değil, total protein ve fibrinojen artar; distal stenozda hipokloremi, hipokalemi, metabolik alkaloz, hemokonsantrasyon ve prerenal azotemi. Neden: Merck bunu verir",
+  "Ultrason: retikulum, karaciğer, omazum ve şirdende yapışıklık ve apse; 133 inekte yüzde 44'ünde 3 dakikada 5-12 retikulum kasılması (normal 3-4); distal stenozu duodenum ileusundan ayırır (duodenum genişler). Neden: Merck bunu verir",
+  "Radyografi: retikulumda metalik yabancı cisim, retikulo-omazal ağızda tıkaç. Neden: Merck bunu verir",
+  "Laparotomi veya rumenotomi: proksimal stenozda köpüklü içerikle aşırı dolu retikulorumen, küçük boş omazum ve şirden; distal stenozda şirden, omazum ve rumen belirgin genişlemiş. Neden: Merck bunu verir",
+  "Ayırıcı: duodenum veya jejunum ileusu, köpüklü timpani, şirden impaksiyonu, şirden ülseri. Neden: Merck bu listeyi verir"
+ ],
+ "faz": [
+  {
+   "b": "1. Muayene ve ilk karar (sindirim ve dolaşım)",
+   "m": [
+    "Karın şeklini arkadan değerlendirin, nabız, rumen hareketi ve dışkıyı kaydedin; rektal muayenede L biçimli rumeni arayın. Neden: Merck bu bulguları tipik sayar",
+    "Son ameliyat öyküsünü (RDA, volvulus) sorun; ameliyattan 5 gün içinde gelişirse prognoz kötüdür. Neden: Merck bu durumu vagus indigesyonu benzeri gastrointestinal işlev bozukluğu olarak verir ve tedaviyi önermez",
+    "Hızlı kötüleşiyorsa distal stenoz ve şirden geri akışını düşünün. Neden: Merck bu ayrımı verir"
+   ]
+  },
+  {
+   "b": "2. Tanı ve neden araştırması",
+   "m": [
+    "Nabız 60 altındaysa atropin testi: 40 mg atropin SC, 15 dakika sonra nabız, yüzde 16 artış vagal bradikardidir. Neden: Merck bunu verir; negatif sonuç dışlamaz, pozitif sonuç prognozu kötüleştirir",
+    "Rumen sıvı klorürü, kan K, Cl, bikarbonat, total protein ve fibrinojen. Neden: Merck proksimal ve distal stenozu bunlarla ayırır",
+    "Ultrasonla retikulum, karaciğer ve şirden çevresinde apse ve yapışıklık, radyografiyle metalik cisim arayın. Neden: Merck bunları verir",
+    "Neden bulunamazsa ve atropin testi pozitifse tedavi önerilmez. Neden: Merck prognozu kötü sayar"
+   ]
+  },
+  {
+   "b": "3. Nedene yönelik tedavi",
+   "m": [
+    "Bronkopnömoni ile vagus basısı: antimikrobiyal ve NSAİİ denenebilir; Merck ilaç adı ve doz vermez. Neden: Merck bunu belirtir",
+    "TRP: antimikrobiyal ve mıknatıs veya cerrahi yabancı cisim çıkarma. Neden: Merck bunu verir",
+    "Retikulum ve karaciğer apsesi: ultrason eşliğinde retikulum içinden veya deriden açma ve drenaj. Neden: Merck bunu verir",
+    "Halat veya plasenta gibi tıkaç: rumenotomiyle çıkarma. Neden: Merck bunu verir",
+    "Geç gebelikte canlı fetüs varsa doğum indüksiyonu düşünülebilir. Neden: Merck bunu verir; yöntem ve ilaç vermez",
+    "Eruktasyon yapamayan timpanide geçici veya kalıcı rumen fistülü. Neden: Merck bunu verir"
+   ]
+  },
+  {
+   "b": "4. Destek",
+   "m": [
+    "Tüm olgularda IV sıvı, gerekirse rumen transfaunasyonu. Neden: Merck bunu verir; hacim, tür ve protokol vermez",
+    "Distal stenozda hipokloremik, hipokalemik alkaloz için elektrolit düzeltmesi (bkz. RDA/volvulus protokolü). Neden: Merck bu metabolik tabloyu verir; ilaç dozu vermez",
+    "Sol açlık çukurundan laparotomi yalnızca ultrason ve radyografi yoksa ve proksimal stenozda; rumen boşaltma tek başına çoğunlukla geçici iyileşme sağlar. Neden: Merck bunu belirtir"
+   ]
+  },
+  {
+   "b": "5. İzlem, prognoz ve önleme",
+   "m": [
+    "Nabız, iştah, rumen dolgunluğu, dışkı, ağırlık ve süt verimini izleyin. Neden: Merck gelişmenin yavaş veya hızlı olduğunu belirtir; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: nedeni bulunamazsa vahim; TRP veya karaciğer apsesi bulunup başarıyla tedavi edilirse ihtiyatlı; atropin testi pozitifse veya RDA/volvulus ameliyatından günler sonra gelişmişse olumsuz. Neden: Merck bunu verir",
+    "Önleme: TRP'yi önlemek (mıknatıs, yem temizliği), kronik pnömoni vakalarını azaltan yönetim, şirden volvulusunda erken tanı ve aynı gün cerrahi. Neden: Merck bunları verir"
+   ]
+  }
+ ],
+ "sivi": {
+  "pct": 6,
+  "tur": "IV dengeli elektrolit; distal stenozda hipokloremik, hipokalemik alkaloz düzeltmesi, rumen transfaunasyonu hekim kararı.",
+  "not": "Merck sıvı türü, hacim ve hızı vermez. Tüm olgularda IV sıvı önerir."
+ },
+ "ilac": [
+  [
+   "p9_atropin_vagal",
+   "Tanıda: nabız 60 altında 40 mg SC, 15 dakika sonra nabız; Merck ağırlık belirtmez"
+  ]
+ ],
+ "izlem": [
+  [
+   "Nabız",
+   "Günde 2 kez",
+   "Atropin testi sonrası artış, sonra düzelme"
+  ],
+  [
+   "Rumen dolgunluğu, karın şekli",
+   "Günlük",
+   "Küçülmeli"
+  ],
+  [
+   "İştah, geviş, dışkı",
+   "Günde 2 kez",
+   "Dönmeli"
+  ],
+  [
+   "Kan K, Cl, bikarbonat",
+   "Başlangıç ve gerekirse 24 saatte",
+   "Alkaloz ve hipokalemi düzelmeli"
+  ],
+  [
+   "Kilo ve süt",
+   "Haftalık",
+   "Artmalı"
+  ]
+ ],
+ "komp": [
+  "Kronik zayıflama ve ölüm",
+  "Şirden geri akışı sendromu",
+  "Timpani, rumen fistülü ihtiyacı",
+  "Aspirasyon ve dehidrasyon"
+ ],
+ "prog": "Nedeni bulunamazsa vahim; TRP veya karaciğer apsesi bulunup başarıyla tedavi edilirse ihtiyatlı; atropin testi pozitifse veya RDA/volvulus ameliyatından günler sonra gelişmişse tedavi önerilmez (Merck).",
+ "sahip": [
+  "Bu hastalık genellikle kalıcıdır; hayvanın kronik şişkinlik ve zayıflama ile seyrettiğini bilin",
+  "Ekonomik ve refah kararını hekimle konuşun",
+  "Yemde tel, çivi bulunmaması önemlidir",
+  "Şişkinlik, hızlı kötüleşme veya yemi tamamen bırakma olursa hemen haber verin"
+ ],
+ "onl": [
+  "Yemde tel ve çivi temizliği, rumen mıknatısı",
+  "Kronik pnömoniyi erken tedavi edin",
+  "Şirden volvulusunda aynı gün cerrahi",
+  "Doğum öncesi karın şişkinliğine dikkat edin"
+ ]
+});
+prot("karaciger_apse",{
+ "ozet": "Sığırda karaciğer apseleri: Fusobacterium necrophorum (biyovar A daha virulan; biyovar B rumen duvarında mikroapselerde, karaciğerde ise karışık kültürde) ve Trueperella pyogenes, streptokok, stafilokok, Bacteroides ile karışık enfeksiyon. Rumenit (tane aşırı yüklenmesiyle oluşan asidoz) yüzeyel nekroz yapar, F. necrophorum kolonize eder, portal venle karaciğere emboli gider. Diğer kaynaklar retikulum yabancı cismi, buzağıda omfaloflebit ve bakteriyemi. Çoğu olgu belirtisizdir, kesimde tesadüfen bulunur; muayenede periyodik ateş, iştahsızlık, ksifoid ve sağ arka kaburga bölgesinde basınç ağrısı, hareket veya yatarken homurtu, sütçü ineklerde dönemsel süt düşüşü, yemlikte yüzde 5-15 düşük günlük artış. Komplikasyon: rüptür, peritonit, ani ölüm, kaudal vena kava trombozu (pulmoner abse, hemoptizi, ölüm). Bireysel tedavi genelde yapılmaz; sürü düzeyinde tilozin veya virginiamisin ve aşıyla önleme. Kaynak: Merck 'Liver Abscesses in Cattle' (Foreman, 2023). Merck sayısal tanı eşiği, tedavi süresi, bekleme süreleri ve sağkalım oranı vermez.",
+ "kb": [
+  "Kanlı balgam veya burun kanaması, ani solunum sıkıntısı, tekrarlayan ateş: vena kava trombozu ve pulmoner anevrizma rüptürü, ölümcül (Merck)",
+  "Ateş, belirgin karın ağrısı, kötüleşme: abse rüptürü ve peritonit (Merck)",
+  "Karın şişkinliği ve ishal ile asit: portal hipertansiyon, kaudal vena kava trombozu (Merck)",
+  "Ani ölüm: abse rüptürü damar içine (Merck)",
+  "Ksifoid ağrı ve ateşte TRP'yi ayırın; her ikisi birlikte olabilir (Merck)"
+ ],
+ "tani": [
+  "Öykü: yemlik veya süt sığırı, rasyonun kabadan konsantreye ani geçişi, kötü yemlik yönetimi, asidoz, retikulum yabancı cismi, buzağıda omfaloflebit. Neden: Merck bu predispozisyon faktörlerini verir",
+  "Muayene: çoğu zaman belirtisiz; ayrıntılı muayenede periyodik ateş, iştahsızlık, ksifoid ve sağ arka kaburga bölgesinde basınç ağrısı, hareket veya yatma sırasında homurtu, dönemsel süt düşüşü; genç hayvanda omfaloflebit bulguları. Neden: Merck bu bulguları verir",
+  "Ultrason yardımcıdır ama karaciğerin sol tarafındaki apseler görülmeyebilir. Neden: Merck bunu belirtir; duyarlılık verilmez",
+  "Kan: birkaç veya büyük apsede lökositoz ve nötrofili, fibrinojen artışı, globülin artışı; akut faz proteinleri erken artar; serum sialik asit antemortem tanıda kullanılmıştır. Neden: Merck bunları verir; sayısal eşik yoktur",
+  "Kültür nadiren yapılır. Neden: Merck bunu belirtir",
+  "Ayırıcı: TRP'ye bağlı apseler. Neden: Merck F. necrophorum apselerinin bazen TRP'dekilerden ayrılması gerektiğini söyler",
+  "Kesim bulgusu: apseler çoğu kez 4-6 cm, karaciğer başına 3-10 (100'e kadar); 6 günden genç lezyon sarı soluk, küresel, hiperemik halkalı; eski apse fibröz kapsüllü; karaciğer kesimde atılır. Neden: Merck bunları verir"
+ ],
+ "faz": [
+  {
+   "b": "1. Değerlendirme (karaciğer, rumen, dolaşım)",
+   "m": [
+    "Ateş, iştah, süt, ksifoid ve sağ arka kaburga bölgesi basınç ağrısını, homurtuyu değerlendirin. Neden: Merck bunları sayar",
+    "Hemoptizi, burun kanaması, ani solunum güçlüğü varsa vena kava trombozu ve pulmoner anevrizmayı düşünün. Neden: Merck bu komplikasyonu verir",
+    "Rasyon öyküsünü, asidoz ve rumenit olasılığını sorgulayın (bkz. rumen asidozu). Neden: Merck rumeniti ana neden sayar"
+   ]
+  },
+  {
+   "b": "2. Tanı",
+   "m": [
+    "Hemogram (lökosit, nötrofil), fibrinojen, globülin; mümkünse akut faz proteinleri. Neden: Merck bu değişiklikleri verir; eşik yoktur",
+    "Sağ 8-12 kaburga arası ultrason; sol taraf apseleri görülmeyebilir. Neden: Merck ultrasonu yararlı bulur ve bu sınırı verir; kaburga aralığı genel klinik uygulamadır",
+    "TRP ve vagus indigesyonunu ayırın. Neden: Merck TRP kaynaklı apseyi ayırıcı sayar; vagal indigesyonda reticular/karaciğer apsesi de neden olarak anılır"
+   ]
+  },
+  {
+   "b": "3. Tedavi",
+   "m": [
+    "Bireysel tedavi genelde yapılmaz, çünkü belirti yoktur. Neden: Merck bunu belirtir",
+    "Süt ineğinde belirtili olguda perkütan drenaj ve uzun süreli prokain penisilin G 22.000 IU/kg IM 12-24 saatte bir denenebilir; prognoz kötü. Neden: Merck bunu verir; süre vermez",
+    "Sürü: tilozin fosfat 60-90 mg/baş/gün yemde, virginiamisin 85-240 mg/baş/gün sonlandırma dönemi boyunca. Neden: Merck bunları verir; ABD'de VFD kapsamındadır, etiket dışı kullanılamaz; Türkiye'de ruhsat ve yem katkısı olarak kullanım durumu bu oturumda doğrulanmadı",
+    "Tilozin abse sayısını azaltır, verim ve günlük artışı iyileştirir, rumen lezyonlarına etkisi azdır. Neden: Merck bunu belirtir"
+   ]
+  },
+  {
+   "b": "4. Komplikasyon izlemi",
+   "m": [
+    "Ateş, öksürük veya kanlı balgam, burun kanaması, ascit, ishal ve ani ölümü izleyin. Neden: Merck bunları vena kava trombozu, portal hipertansiyon ve rüptür sonrası komplikasyonlar sayar",
+    "Rüptür ve peritonit şüphesinde karın sıvısı ve ultrason yapın. Neden: Merck peritonit ve ani ölümü komplikasyon sayar; yöntem genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "5. Önleme (sürü)",
+   "m": [
+    "Yemliğe girişte F. necrophorum lökotoksoidi ile T. pyogenes bakterini aşısı abse sıklığını ve ağırlığını azaltır. Neden: Merck bunu verir; ürün, doz ve program vermez",
+    "Rasyonda konsantre:kaba oranını azaltın, kaba yemi artırın, kabadan finişere geçişi uzatın. Neden: Merck bunları verir",
+    "Günde birden çok yemleme, yemlik yönetimi, tampon kullanımı. Neden: Merck çiğneme ve tükürüğün rumeni tamponladığını, böylece rumenit ve dolaylı olarak karaciğer apsesinin azaldığını belirtir"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [
+  [
+   "p9_tilozin_abse",
+   "Sürü önlemi, yemde; Merck 60-90 mg/baş/gün, VFD kapsamında"
+  ],
+  [
+   "p9_virginiamisin_abse",
+   "Sürü önlemi, yemde; Merck 85-240 mg/baş/gün"
+  ],
+  [
+   "penisilin",
+   "Süt ineğinde drenajla birlikte; Merck 22.000 IU/kg IM 12-24 saatte bir, prognoz kötü"
+  ]
+ ],
+ "izlem": [
+  [
+   "Ateş, iştah, süt",
+   "Günlük",
+   "Normale dönmeli"
+  ],
+  [
+   "Ksifoid ve sağ arka kaburga ağrısı",
+   "Haftalık",
+   "Azalmalı"
+  ],
+  [
+   "Hemogram ve fibrinojen",
+   "2-4 haftada bir",
+   "Düşmeli"
+  ],
+  [
+   "Hemoptizi, burun kanaması, solunum",
+   "Günlük",
+   "Gelişirse ölümcül komplikasyon"
+  ],
+  [
+   "Sürüde kesim sonrası karaciğer bulgusu",
+   "Her kesim partisinde",
+   "Apse oranı düşmeli"
+  ]
+ ],
+ "komp": [
+  "Rüptür, peritonit, ani ölüm",
+  "Kaudal vena kava trombozu, pulmoner abse, pulmoner anevrizma rüptürü ve hemoptizi",
+  "Portal hipertansiyon, asit",
+  "Yapışıklıklar ve karkas kırpma",
+  "Verim kaybı (günlük artışta yüzde 5-15 düşüş)"
+ ],
+ "prog": "Çoğu abse belirtisiz ve skara dönüşür; belirtili süt ineklerinde drenaj ve penisilinle prognoz kötü; rüptür ve tromboembolizm ölümcül olabilir (Merck).",
+ "sahip": [
+  "Çoğu karaciğer apsesi hayvan sağken fark edilmez, kesimde bulunur",
+  "Ateş, süt düşüşü, karın ağrısı, kanlı balgam veya ani solunum güçlüğü varsa hemen haber verin",
+  "Yemi ani değiştirmeyin, kaba yemi azaltmayın",
+  "Yemlik hayvanlarda önleme programını (aşı, yem katkısı) hekimle planlayın"
+ ],
+ "onl": [
+  "Konsantre rasyona kademeli geçiş",
+  "Kaba yemi artırın, yemlik yönetimi, tampon",
+  "Rumen asidozunu önleyin",
+  "Buzağıda göbek enfeksiyonunu önleyin",
+  "Yemlik girişinde F. necrophorum lökotoksoid + T. pyogenes aşısı"
+ ]
+});
+prot("abpee",{
+ "ozet": "Akut sığır pulmoner amfizem ve ödemi (ABPEE, 'fog fever'): kuru meradan taze, sulu ve L-triptofandan zengin meraya geçişten genelde 5-10 gün sonra, çoğunlukla sonbaharda, yetişkin et ineklerinde görülen, ruminde L-triptofanın indolasetik aside ve 3-metilindole dönüştürülüp akciğerde pnömotoksik hale gelmesiyle oluşan akut solunum hastalığı. Emen buzağılar etkilenmez; sürüde çoğu hayvan hafif etkilenir, az bir kısmı ağır hasta olur. Hafif olgularda hayvan durgun ama uyanık, taşipne ve hiperpne; ağır olguda ağız açık nefes, dil dışarıda, salya, güçlü ekspiryum homurtusu, öksürük nadir, erken dönemde solunum sesleri şaşırtıcı biçimde hafif; hafif egzersizle ölüm olabilir. Etkili tedavi yoktur; ağır hasta hayvana dokunmadan, itmeden sakin tutun. Hayatta kalanlar 3. günde belirgin düzelir, tam iyileşme 3 haftayı bulabilir. Önleme: meraya geçişi kademeli yapmak, monensin veya lasalosid. Kaynak: Merck 'Pulmonary Emphysema, Edema, and Interstitial Pneumonia in Cattle' (akut sığır pulmoner amfizem ve ödemi). Merck tedavi, kortikosteroid, furosemid, antihistaminik, antibiyotik, monensin ve lasalosid dozu, hastalık yüzdeleri ve ayırıcı tanı listesi vermez.",
+ "kb": [
+  "Taze meraya geçişten 5-10 gün sonra yetişkin ineklerde ani ağız açık nefes, homurtu, salya: ABPEE, hayvanı hiç yormayın, ani ölüm olabilir (Merck)",
+  "Ateş, öksürük ve akıntı varsa bakteriyel pnömoni, IBR/BRSV; ayrı protokol (BRD)",
+  "Aynı anda çok hayvanda solunum sıkıntısı ve meraya geçiş: sürü genelinde izleme, hafif olgular fark edilmeyebilir",
+  "Yem veya mera değişimi yok ve ani solunum sıkıntısı: zehirlenme, kalp yetmezliği, pnömoni, yüksek irtifa hastalığı ayırıcı",
+  "Hastayı sürmeyin, sürükleyin veya hızlı hareket ettirmeyin: ani ölüm riski (Merck)"
+ ],
+ "tani": [
+  "Öykü: sürünün son 1-2 hafta içinde kuru meradan taze sulu meraya geçmesi, çoğunlukla sonbahar, yetişkin et ineği; 3 haftadan uzun süredir aynı meradaysa nadir. Neden: Merck bu zamanlama ve sürü epidemiyolojisini verir",
+  "Muayene (hafif): durgun ama uyanık, taşipne ve hiperpne; oskültasyon genelde verimsiz. Neden: Merck bunları verir; çoğu günler içinde iyileşir",
+  "Muayene (ağır): ağız açık nefes, dil çıkık, salya, güçlü ekspiryum homurtusu, öksürük nadir, erken dönemde solunum sesleri hafif; hafif egzersiz dispneyi ağırlaştırır ve ölüm yapabilir. Neden: Merck bunu verir",
+  "Hayatta kalanlar 3. güne kadar belirgin düzelir ve yem yemeye başlar; sonra sert solunum sesleri ve bazı hayvanlarda dorsal (amfizem) çıtırtı, bazı hayvanlarda yer yer cilt altı amfizemi (omuzdan sırta uzanan). Neden: Merck bunu verir",
+  "Otopsi (akut): ağır, çökmeyen akciğer, yaygın ödem ve amfizem, interlobüler ve subplevral hava dolu bül, larinks, trakea ve büyük bronşlarda submukozal kanama; histolojide konjesyon, alveolar ödem, hyalin membran, tip II pnömosit hiperplazisi. Neden: Merck bunu verir",
+  "3. günde otopsi: akciğer ağır, sert, pembe-gri, ödem ve amfizem azalmış; yaygın proliferatif alveolit. Neden: Merck bunu verir",
+  "Tanı mera değişimi öyküsü, yetişkinde ani ağır solunum sıkıntısı ve otopsi bulgusuyla konur; özgül değildir. Neden: Merck bunu belirtir",
+  "Ayırıcı: BRD pnömoni, kalp yetmezliği, yüksek irtifa hastalığı, zehirlenme, diğer interstisyel pnömoniler. Neden: Merck resmi liste vermez; ayırıcı genel klinik bilgidir"
+ ],
+ "faz": [
+  {
+   "b": "1. İlk değerlendirme: sakin tutma (solunum)",
+   "m": [
+    "Sürüyü kasıtlı yormadan değerlendirin; ağır hastayı sürmeyin veya sürükleyin. Neden: Merck ağır hayvanın pulmoner rezervinin çok az olduğunu ve hızlı hareketin ani ölüme yol açabildiğini belirtir",
+    "Ağır dispneli hayvana müdahaleyi en aza indirin; muayeneyi yerinde, kısa yapın. Neden: Merck aynı uyarıyı verir",
+    "Mera değişimi tarihini ve sürüdeki diğer hayvanların durumunu öğrenin. Neden: Merck sürüde çoğunun hafif etkilendiğini belirtir"
+   ]
+  },
+  {
+   "b": "2. Tanı ve ayırıcı tanı",
+   "m": [
+    "Öykü, klinik bulgu ve gerekirse otopsi (ölenlerden) ile tanıyı destekleyin. Neden: Merck tanıyı bu üçüne dayandırır",
+    "Ateş, öksürük ve akıntı varsa BRD ve diğer pnömonileri ayırın. Neden: Merck öksürüğü nadir sayar; ayırıcı genel klinik bilgidir"
+   ]
+  },
+  {
+   "b": "3. Tedavi",
+   "m": [
+    "Etkili bir tedavi bilinmiyor; hayvanı sakin tutun, stres ve hareketi sınırlayın. Neden: Merck 'etkili tedavi yoktur' der",
+    "Hastayı meradan çıkarmak, zaten maruz kalmış hayvanlarda belirtileri önlemez. Neden: Merck bunu belirtir",
+    "Kortikosteroid, furosemid, antihistaminik ve antibiyotik Merck'te anılmaz; bunlar kanıta dayalı değildir, kullanım hekim kararıdır. Neden: Merck bu ilaçları bu sayfada vermez"
+   ]
+  },
+  {
+   "b": "4. Sürü yönetimi ve önleme",
+   "m": [
+    "Mera öncesi kuru ot verin, şüpheli meraya sınırlı süre çıkarın ve süreyi kademeli artırın. Neden: Merck bunları verir",
+    "Mera henüz sulu olmadan kullanın, sert dondan sonraya bırakın, şerit otlatma yapın. Neden: Merck bunları verir",
+    "İlk olarak daha az duyarlı hayvanları (15 aydan genç sığır veya koyun) otlatın. Neden: Merck bunu verir",
+    "Monensin veya lasalosid yemle verilebilir: monensin meraya girişten 1 gün önce başlanabilir, lasalosid 6 gün ön uygulama gerektirir; belirtiler başladıktan sonra yararsızdır. Doz Merck'te yok. Neden: Merck bu bilgiyi verir; mg/kg veya günlük doz vermez; Türkiye'de ruhsat durumu doğrulanmadı"
+   ]
+  },
+  {
+   "b": "5. İzlem ve prognoz",
+   "m": [
+    "Sürüde solunum hızı, ağız açık nefes ve ani ölümleri 2 hafta izleyin. Neden: Merck 5-10 günlük başlangıç ve 3. günde düzelmeyi bildirir; izlem süresi genel klinik bilgidir",
+    "Prognoz: hafif olgular günler içinde kendiliğinden iyileşir, 3. günde dramatik düzelme olur, tam klinik iyileşme yaklaşık 3 hafta sürebilir; ağır olgu ani ölüme gidebilir. Neden: Merck bunu verir; ölüm yüzdesi yoktur"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [],
+ "izlem": [
+  [
+   "Solunum hızı ve çabası",
+   "Günde 2-3 kez, hayvanı yormadan",
+   "Günler içinde düşmeli"
+  ],
+  [
+   "Ağız açık nefes, salya, homurtu",
+   "Günde 2 kez",
+   "Azalmalı"
+  ],
+  [
+   "İştah",
+   "Günlük",
+   "3. günde dönmeli"
+  ],
+  [
+   "Sürüde yeni vaka ve ölüm",
+   "Günlük, 2 hafta",
+   "Mera değişiminden 3 hafta sonra azalmalı"
+  ]
+ ],
+ "komp": [
+  "Ani ölüm",
+  "Cilt altı amfizem",
+  "Kalıcı akciğer hasarı ve verim kaybı",
+  "İkincil bakteriyel pnömoni"
+ ],
+ "prog": "Hafif olgular günler içinde iyileşir; hayatta kalanlar 3. günde dramatik düzelir, tam iyileşme yaklaşık 3 hafta; ağır olguda ani ölüm olabilir (Merck, ölüm yüzdesi verilmemiştir).",
+ "sahip": [
+  "Ağır nefes darlığı olan hayvanı sürmeyin, yormayın, hekime haber verin",
+  "Sürüyü yeni meraya aniden çıkarmayın, önce kuru ot verin",
+  "Meraya geçişi kademeli yapın, sulu meraya sınırlı süre çıkarın",
+  "Yem katkısı (monensin veya lasalosid) için hekime danışın, doz etiket ve hekim kararıdır"
+ ],
+ "onl": [
+  "Kuru ottan taze meraya geçişi kademeli yapın, süreyi artırın",
+  "Sert dondan sonra sulu meraya çıkın",
+  "Şerit otlatma",
+  "İlk olarak 15 aydan genç sığır veya koyun otlatın",
+  "Monensin (1 gün önce) veya lasalosid (6 gün önce) yemde"
+ ]
+});
 prot("indiges",{
  "ozet": "Rumen indigesyonu (basit sindirim bozukluğu): ani yem değişimi, aşırı silaj veya tahıl, bozuk veya donmuş yem, üre eklenmiş yem ya da düşük kaliteli kaba yem sonrası rumen ortamının (pH ve mikroplar) bozulması. Genellikle gruptaki birden çok hayvan etkilenir. İştahsızlık, rumen hareketinin azalması veya durması, süt düşüşü görülür, ateş, nabız ve solunum normaldir. Çoğu olgu yemi düzeltince 24-48 saatte kendiliğinden iyileşir. Tek hayvanlı veya ateşli olguda başka hastalık (LDA, travmatik retikuloperitonit, ketozis, vagal indigesyon) düşünülür.",
  "kb": [
@@ -23025,7 +23404,7 @@ var CKSTEPS=[
 ]},
 {t:"Rumen ve karın muayenesi",how:"Sol açlık çukurunda 1-2 dakika dinle ve kasılma say. Sol kaburga kavsi arkasını parmakla vur ve dinle (ping). Geviş getirme ve rumen dolgunluğuna bak.",items:[
  {k:"rum",kind:"num",l:"Rumen kasılması (1 dakikada)",unit:"/dk",min:0,max:10,step:1,ph:"2",norm:"Kaynaklar 1-2/dk (UW), Cornell 2-3/dk verir. 1 altı: Geviş getirmeme / işkembe durması işaretlenir.",rule:function(v){return v<1?{sel:["rumen"]}:null;}},
- {kind:"chips",l:"Karın bulguları",ids:[["rumen","Geviş getirmiyor, rumen hareketi yok"],["ping","Sol kaburga arkasında ping sesi"],["ping_sag","Sağ kaburgada ping ve sıçrama sesi"],["sol_sisme","Sol açlık çukuru şişkin (rumen şişmesi)"],["sisme","Karın şişkin"],["karinagri","Karın ağrısı"],["asit","Karında sıvı"]]}
+ {kind:"chips",l:"Karın bulguları",ids:[["rumen","Geviş getirmiyor, rumen hareketi yok"],["ping","Sol kaburga arkasında ping sesi"],["ping_sag","Sağ kaburgada ping ve sıçrama sesi"],["karin_papple","Arkadan bakınca elma-armut (papple) karın"],["sol_sisme","Sol açlık çukuru şişkin (rumen şişmesi)"],["sisme","Karın şişkin"],["karinagri","Karın ağrısı"],["asit","Karında sıvı"]]}
 ]},
 {t:"Dışkı",how:"Kıvamı, rengi, kan veya mukus, sindirilmemiş tane. Dışkı skoru eşiği bu oturumda kaynaktan okunmadı.",items:[
  {kind:"chips",l:"Dışkı bulguları",ids:[["ishal","İshal"],["kanliishal","Kanlı ishal"],["melena","Siyah, katran gibi"],["mukus","Mukuslu"],["kabizlik","Kuru, az, kabızlık"],["dis_tane","Sindirilmemiş tane, köpüklü"],["tenezm","Ikınma"],["anus_kirli","Kuyruk ve anüs çevresi kirli"]]}
