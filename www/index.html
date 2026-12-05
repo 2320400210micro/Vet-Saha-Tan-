@@ -589,6 +589,7 @@ G("Solunum",[["krepitasyon","Akciğerde çıtırtı (krepitasyon)"],["gogus_asim
  ["akc_ses_azal","Akciğer sesleri ön-altta azalmış veya duyulmuyor",["sigir"]],
  ["gogus_yara","Göğüs duvarında yara, kaburga kırığı veya travma",["sigir"]],
  ["fetid_burun","Kötü kokulu (fetid) burun akıntısı veya soluk",["sigir"]]]);
+G("Meme (sığır)",[["meme_cukur","Memede iki yanlı, ağrısız, parmakla basınca çukur kalan ödem",["sigir"]]]);
 G("Kalp ve dolaşım",[["aritmi","Düzensiz kalp ritmi (aritmi)"]]);
 G("İdrar yolu",[["oliguri","Az idrar yapma (oligüri)"],["idrar_koku","İdrar kokusunda anormallik"],["idrar_durus","İdrar yapma pozisyonunda değişiklik"],["bobrek_agri","Böbrek bölgesinde ağrı"],["perine_islak","Perineal bölgede ıslaklık, idrar yanığı"]]);
 G("Sinir sistemi",[["felc_on","Ön bacaklarda veya dört bacakta felç, güçsüzlük"],["pupil_refleks","Işığa pupil refleksi zayıf veya yok"],["spinal_refleks","Spinal refleks değişikliği (artmış veya azalmış)"],["kas_gevsek","Kas tonusu düşük, gevşek felç"]]);
@@ -828,6 +829,8 @@ var D=[
   test:"Muayene, oskültasyon ve perküsyon, ultrason, radyografi; yara varsa plevra ve karın bağlantısı",not:"Travma, yara, kaburga kırığı veya girişim sonrası. Sığırda tam mediasten çift taraflı pnömotoraksı genelde önler. Merck'te sığır sayfası yok; tedavi ilkeleri attan, sığır için doğrulanmamıştır."},
  {id:"aspirasyon",ad:"Aspirasyon pnömonisi ve kronik interstisyel pnömoni",sp:["sigir"],w:{fetid_burun:7,nefes:3,ates:3,oksuruk:3,oks_nemli:2,krepitasyon:2,yatalak:3,istahsiz:2,sutdus:3,karinsolunum:2,letarji:2,akc_ses_azal:3,kilokaybi:1},ctx:["dogum"],
   test:"Aspirasyon öyküsü, ultrason, transtrakeal yıkama ve kültür, hemogram",not:"Drenç, sonda, yatalaklık veya buzağı hastalığı sonrası. Merck aspirasyon sayfası sığırı kapsar. Kronik interstisyel pnömoni için Merck'te ayrı sayfa yok (yalnızca ABPEE), bu kayıtta ayırıcı not olarak ele alınır."},
+ {id:"meme_odem",ad:"Meme ödemi (sığır)",sp:["sigir"],w:{meme_cukur:8,meme:3,deri_alti_odem:1},ctx:["dogum","gebe"],
+  test:"Klinik (çukur, simetri, ağrısızlık), CMT ile mastiti dışlama, kalıcı ödemde serum Mg",not:"Doğuma yakın düve ve yüksek verimli ineklerde. Antepartum fazla tuz ağırlaştırır. Çoğunlukla doğumdan sonra bir hafta içinde geçer. Diüretik ve kortikosteroid Merck'te ad ve doz olmadan sayılır."},
  {id:"vagal_indiges",ad:"Vagus indigesyonu (kronik indigesyon, Hoflund sendromu)",sp:["sigir"],w:{karin_papple:8,sisme:3,sol_sisme:3,rumen:3,kabizlik:3,kilokaybi:3,istahsiz:3,sutdus:2},ctx:[],
   test:"Atropin testi (nabız 60 altındaysa), rumen sıvısı klorürü, kan K ve Cl, ultrason, radyografi, laparotomi veya rumenotomi",not:"Travmatik retikuloperitonit en sık nedendir. Proksimal ve distal stenoz biçimleri vardır. Neden bulunamazsa veya RDA/volvulus ameliyatından günler sonra gelişirse prognoz kötüdür."},
  {id:"karaciger_apse",ad:"Karaciğer apseleri (rumenit ve karaciğer apsesi)",sp:["sigir"],w:{agri:3,ates:3,istahsiz:3,sutdus:3,kilokaybi:2,karinagri:2,asit:1,ishal:1,aniolum:1,nefes:1},ctx:["rasyon","yem"],
@@ -1302,6 +1305,10 @@ T("aspirasyon","acil",[
  ["Spesifik tedavi","Penisilin veya oksitetrasiklin, anaerop etkili, 10-14 gün (sık 21-28) | Flunixin | Kültür ve duyarlılığa göre değiştirin"],
  ["Destek","Oral veya IV sıvı, beslenme | Havadar bölme | Yatalaklığın nedenini düzeltin"],
  ["Önleme","Drenç ve sonda eğitimi | Ön mide dolgunluğunda sonda yerine IV sıvı"]]);
+T("meme_odem","planli",[
+ ["İlk müdahale","CMT ile mastiti dışlayın | Ağrısız, simetrik, çukur bırakan ödemi doğrulayın"],
+ ["Spesifik tedavi","Sık masaj ve sıcak kompres | Ağırsa diüretik ve kortikosteroid (Merck'te ad ve doz yok, hekim kararı) | Sağımı engelliyorsa nazik, sık sağım"],
+ ["Önleme","Doğum öncesi tuz kısıtı | Egzersiz, uygun kondisyon, Mg kontrolü"]]);
 T("vagal_indiges","oncelikli",[
  ["İlk müdahale","Nabız 60 altındaysa atropin testi (40 mg SC, 15 dk sonra nabız) | Ameliyat öyküsünü sorun"],
  ["Spesifik tedavi","Nedene göre: TRP için mıknatıs/cerrahi, apse drenajı, tıkaç için rumenotomi, timpani için rumen fistülü | Neden bulunamazsa prognoz vahim"],
@@ -21397,6 +21404,113 @@ prot("aspirasyon",{
   "Buzağıda difteritik stomatit ve laringiti erken tedavi edin"
  ]
 });
+prot("meme_odem",{
+ "ozet": "Meme ödemi (sığır): doğuma yakın dönemde, özellikle düvelerde ve yüksek verimli ineklerde memede sıvı birikimi. Akut fizyolojik ödem doğumdan önce simetrik gelişir, genellikle ağrısızdır, parmakla bastırınca çukur kalır, deri gergindir; doğumdan sonra çoğunlukla bir hafta içinde geçer. Kalıcı ödem memenin altında yerleşir ve laktasyon boyunca sürebilir. Merck sayfası (Physiologic Disorders of the Udder in Cows) risk faktörlerini, klinik bulguyu ve tedavi ilkelerini verir; diüretik ve kortikosteroid ilaç adı, doz, yol ve bekleme süresi Merck'te yoktur. Ödem klinik mastit için risk faktörüdür.",
+ "kb": [
+  "Doğuma yakın düvede iki yanlı, ağrısız, çukur bırakan, gergin meme: fizyolojik meme ödemi (Merck)",
+  "Sütte pıhtı veya renk değişimi, memede ısı, ağrı ve ateş: mastit, ayrı protokol",
+  "Tek meme loblusunda ısı, ağrı ve sertlik, ateş: mastit veya apse",
+  "Ödem ve doğum sonrası yatalaklık, mineral eksikliği: hipokalsemi ve hipomagnezemi ayırıcı",
+  "Karın altı ve bacakta yaygın ödem, jugular dolgunluk: kalp yetmezliği veya hipoproteinemi, meme ödemi tek başına değildir"
+ ],
+ "tani": [
+  "Öykü: doğum zamanı (doğumdan önce ve sonra), düve veya ilk doğum, yüksek verim, ileri yaşta ilk doğum, obezite, egzersiz eksikliği, antepartum rasyonda fazla tuz. Neden: Merck bu risk faktörlerini verir",
+  "Muayene: iki yanlı, simetrik şişlik, ağrısız, parmak basıncıyla çukur, gergin deri; kalıcı biçimde ödem memenin alt kısmında toplanır. Neden: Merck akut ve kalıcı biçimin görünümünü böyle verir",
+  "Süt ve meme: süt görünümü normal, ısı ve ağrı yok. CMT ile mastiti dışlayın. Neden: Merck ödemin mastit için risk faktörü olduğunu belirtir; ayırıcı ve test Merck'te yoktur, CMT genel klinik bilgidir",
+  "Sistemik bulgu: ateş yok, iştah normal. Ateş, ağrı, kanlı veya sulu süt varsa mastit, toksik mastit ve diğer nedenleri düşünün. Neden: Merck ayırıcıyı vermez; genel klinik bilgi, Merck kaynağında yok",
+  "Kalıcı ödemde kronik hipomagnezemiyi düşünün, serum Mg ölçün. Neden: Merck kalıcı ödemin kronik hipomagnezemiyle ilişkili olduğunu belirtir",
+  "Ayırıcı: mastit, meme apsesi veya hematomu, kalp yetmezliği ve hipoproteinemi, hipokalsemi. Neden: genel klinik bilgi, Merck kaynağında yok"
+ ],
+ "faz": [
+  {
+   "b": "1. Değerlendirme ve ilk karar (üreme ve meme)",
+   "m": [
+    "Ödemin yalnız fizyolojik olup olmadığına bakın: simetrik, ağrısız, ateşsiz, süt normal. Neden: Merck akut fizyolojik ödemin böyle olduğunu verir",
+    "Tedaviyi meme destek yapılarını tehdit eden veya sağımı engelleyen ödem için düşünün; hafif ödem kendiliğinden geçer. Neden: Merck tedaviyi bu koşula bağlar",
+    "Meme başı ve deri durumunu (çatlak, nemli bölge, sürtünme yarası) kontrol edin. Neden: Merck ödemin meme başı sorunlarına ve mastite zemin hazırladığını belirtir"
+   ]
+  },
+  {
+   "b": "2. Tanı ve neden araştırması (üreme, metabolik)",
+   "m": [
+    "CMT veya süt kültürü ile mastiti dışlayın. Neden: Merck ödemi klinik mastit risk faktörü sayar; test genel klinik bilgidir",
+    "Kalıcı ödemde serum magnezyum ve rasyondaki tuz, mineral dengesini değerlendirin. Neden: Merck kalıcı ödemi kronik hipomagnezemiyle ve antepartum rasyonda fazla tuzun ağırlığı artırdığını belirtir",
+    "Doğum sonrası yatalaklık veya zayıflık varsa kalsiyum ve diğer metabolik nedenlere bakın (bkz. hipokalsemi protokolü). Neden: Merck ön sağımın yaşlı ineklerde hipokalsemi (doğum felci) riskini artırabileceğini belirtir"
+   ]
+  },
+  {
+   "b": "3. Medikal ve destekleyici tedavi (dolaşım, sıvı dengesi)",
+   "m": [
+    "Sık masaj ve sıcak kompres, dolaşımı artırmak ve ödemi azaltmak için. Neden: Merck bunu verir",
+    "Diüretik çok yararlıdır, kortikosteroid yardımcı olabilir; kombinasyon ürünleri vardır. İlaç adı, doz, yol, süre ve bekleme süresi Merck'te yoktur; ürün etiketine ve hekim kararına göre. Neden: Merck bunu belirtir, doz vermez; kütüphanede sığır dozu yoktur",
+    "Kortikosteroidi gebe hayvanda dikkatle kullanın (düşük riski) ve süt-et bekleme süresini etiketten doğrulayın. Neden: genel klinik bilgi, Merck kaynağında yok; Türkiye ruhsatı doğrulanmadı",
+    "Sağım: ödem sağımı engelliyorsa sık ve nazik sağım, meme başı ve bağlama hasarı olmadan. Neden: Merck sağım güçlüğü ve meme başı hasarını belirtir"
+   ]
+  },
+  {
+   "b": "4. Doğum öncesi yönetim (üreme)",
+   "m": [
+    "Doğumdan önce düvede ön sağım yararlı olabilir; yaşlı ineklerde doğum felcini kolaylaştırabilir. Neden: Merck bunu verir",
+    "Doğum öncesi rasyonda tuzu sınırlayın. Neden: Merck bunu tek spesifik önlem olarak verir",
+    "Doğum öncesi egzersiz sağlayın, aşırı kondisyondan kaçının. Neden: Merck egzersiz eksikliği ve obeziteyi risk faktörü sayar"
+   ]
+  },
+  {
+   "b": "5. İzlem, prognoz ve önleme",
+   "m": [
+    "Ödemin boyutu, çukur, deri bütünlüğü, süt görünümü ve CMT'yi doğumdan sonra günlük izleyin; mastit bulgusu belirirse erken müdahale. Neden: Merck ödemin mastit riskini artırdığını belirtir; izlem sıklığı genel klinik bilgidir",
+    "Prognoz: akut fizyolojik ödem çoğunlukla doğumdan sonra bir hafta içinde geçer; kalıcı ödem laktasyon boyunca sürebilir. Neden: Merck bunu verir",
+    "Önleme: antepartum tuz kısıtı, egzersiz, uygun kondisyon, magnezyum durumunu kontrol, genetik seçimde dikkat. Neden: Merck risk faktörlerini sayar; tuz kısıtı dışında formel önlem protokolü vermez"
+   ]
+  }
+ ],
+ "sivi": {
+  "mod": "yok"
+ },
+ "ilac": [],
+ "izlem": [
+  [
+   "Ödem boyutu ve çukur",
+   "Günlük",
+   "Doğumdan sonra azalmalı, bir hafta içinde"
+  ],
+  [
+   "Meme başı ve deri durumu",
+   "Günlük",
+   "Çatlak ve sürtünme yarası olmamalı"
+  ],
+  [
+   "Süt görünümü ve CMT",
+   "Günlük",
+   "Normal"
+  ],
+  [
+   "Ateş ve iştah",
+   "Günlük",
+   "Normal"
+  ]
+ ],
+ "komp": [
+  "Klinik mastit",
+  "Meme başı hasarı ve sağım güçlüğü",
+  "Meme destek bağlarının zayıflaması",
+  "Kalıcı ödem ve verim kaybı"
+ ],
+ "prog": "Akut fizyolojik ödem çoğunlukla doğumdan sonra bir hafta içinde geçer; kalıcı ödem laktasyon boyunca sürebilir; mastit için risk faktörüdür (Merck).",
+ "sahip": [
+  "Akut ödem çoğunlukla ağrısız ve doğumdan sonra geçer",
+  "Sık masaj ve sıcak kompres yardımcı olur",
+  "Sütte pıhtı, memede ısı ve ağrı veya ateş olursa mastit olabilir, hemen haber verin",
+  "Diüretik veya kortizon ilacını hekim önerisiyle ve bekleme süresine dikkat ederek verin",
+  "Gelecek doğumlar için doğum öncesi tuzu kısıtlayın"
+ ],
+ "onl": [
+  "Doğum öncesi rasyonda fazla tuz vermeyin",
+  "Gebe düveye egzersiz sağlayın, aşırı yağlanmayı önleyin",
+  "Magnezyum durumunu kontrol edin",
+  "Doğum sonrası meme hijyeni ve mastit izlemi"
+ ]
+});
 prot("indiges",{
  "ozet": "Rumen indigesyonu (basit sindirim bozukluğu): ani yem değişimi, aşırı silaj veya tahıl, bozuk veya donmuş yem, üre eklenmiş yem ya da düşük kaliteli kaba yem sonrası rumen ortamının (pH ve mikroplar) bozulması. Genellikle gruptaki birden çok hayvan etkilenir. İştahsızlık, rumen hareketinin azalması veya durması, süt düşüşü görülür, ateş, nabız ve solunum normaldir. Çoğu olgu yemi düzeltince 24-48 saatte kendiliğinden iyileşir. Tek hayvanlı veya ateşli olguda başka hastalık (LDA, travmatik retikuloperitonit, ketozis, vagal indigesyon) düşünülür.",
  "kb": [
@@ -23826,7 +23940,7 @@ var CKSTEPS=[
  {kind:"chips",l:"Solunum bulguları",ids:[["oksuruk","Öksürük"],["burun","Burun akıntısı"],["burun_irin","İrinli burun akıntısı"],["burunkan","Kanlı burun akıntısı"],["hirilti","Hırıltılı, ıslıklı solunum"],["krepitasyon","Akciğerde çıtırtı"],["karinsolunum","Karın kasıyla solunum"],["gogus_asimetri","Göğüs hareketinde asimetri"],["nefes","Nefes güçlüğü"],["akc_ses_azal","Akciğer sesi ön-altta azalmış"],["gogus_yara","Göğüs duvarında yara veya kaburga kırığı"],["fetid_burun","Kötü kokulu burun akıntısı veya soluk"]]}
 ]},
 {t:"Meme ve süt",how:"Dört çeyreği elle muayene et (ısı, sertlik, şişlik, asimetri), ilk sütleri kaba kapta çek, pıhtı ve renk değişikliğine bak.",items:[
- {kind:"chips",l:"Meme ve süt bulguları",ids:[["meme","Memede şişlik, sertlik"],["sut_degisim","Sütte pıhtı, renk veya kıvam değişimi"],["meme_basi","Meme başında lezyon"],["sutdus","Süt veriminde düşüş"],["sutyag","Süt yağında düşüş"]]}
+ {kind:"chips",l:"Meme ve süt bulguları",ids:[["meme","Memede şişlik, sertlik"],["sut_degisim","Sütte pıhtı, renk veya kıvam değişimi"],["meme_basi","Meme başında lezyon"],["meme_cukur","Meme ödemi (ağrısız, çukur bırakıyor)"],["sutdus","Süt veriminde düşüş"],["sutyag","Süt yağında düşüş"]]}
 ]},
 {t:"Üreme sistemi",how:"Vulva, vajinal akıntı, plasenta, rahim. Doğum sonrası ilk günlerde akıntının kokusu ve rengi önemlidir.",items:[
  {kind:"chips",l:"Üreme bulguları",ids:[["vajinal","İltihaplı, kokulu vajinal akıntı"],["plasenta","Plasenta atılamadı"],["prolaps","Rahim veya vajina dışarıda"],["abort","Düşük veya ölü doğum"],["dogum_zor","Zor doğum"],["vulva_sis","Vulva şişlik veya kızarıklık"],["kisirlik","Tekrarlayan gebe kalamama"],["ostrus","Östrus düzensizliği"]]}
