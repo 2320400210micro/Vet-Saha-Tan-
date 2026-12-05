@@ -700,8 +700,8 @@ var D=[
   test:"Kan veya idrar keton (BHB), süt keton testi, glukoz",not:"Doğumdan sonraki ilk haftalarda yüksek verimli ineklerde görülür."},
  {id:"fasciola",ad:"Karaciğer kelebeği (fasciolosis)",sp:RUM,w:{deri_alti_odem:3,odem_bacak:2,kilokaybi:3,ishal:2,sarilik:2,soluk:3,odem:4,sutdus:2,letarji:2},ctx:["suru","mera"],
   test:"Dışkıda sedimentasyon (yumurta), ELISA, AST ve GGT",not:"Sulak mera öyküsü önemlidir. Çene altı ödemi tipiktir."},
- {id:"ayak_curugu",ad:"Ayak çürüğü ve interdijital dermatit",sp:RUM,w:{parmak_arasi:5,eklem_kisit:1,tendon:1,tirnak_uzama:3,deri_irin:2,odem_bacak:1,topallik:5,ayak:5,ates:1},ctx:["suru"],
-  test:"Tırnak muayenesi, ayak temizliği, kötü koku ve nekroz kontrolü",not:"Çamurlu ve nemli zeminde sık. Şap ile karıştırılmamalı, ağız lezyonuna bakın."},
+ {id:"ayak_curugu",ad:"Ayak çürüğü, interdijital dermatit, ökçe erozyonu ve interdijital hiperplazi (Limax)",sp:RUM,w:{okce_oluk:7,interdij_kitle:7,parmak_arasi:5,eklem_kisit:1,tendon:1,tirnak_uzama:3,deri_irin:2,odem_bacak:1,topallik:5,ayak:5,ates:1},ctx:["suru"],
+  test:"Tırnak muayenesi, ayak temizliği, kötü koku ve nekroz kontrolü",not:"Çamurlu ve nemli zeminde sık. Şap ile karıştırılmamalı, ağız lezyonuna bakın. Sığırda ökçe erozyonu (ökçede V oluk, çoğunlukla topalladırmaz) ve interdijital hiperplazi (Limax, parmak arası fibröz kitle) bu kayıtta."},
  {id:"lsd",ad:"Nodüler deri hastalığı (LSD)",sp:["sigir"],w:{gozpus:1,deri_alti_odem:1,meme_basi:1,odem_bacak:3,ates:4,deri:5,lenf:4,sutdus:2,burun:2,goz:2,topallik:1},ihbar:1,bul:1,ctx:["suru"],
   test:"Deri nodülünden PCR ve virüs izolasyonu (resmi laboratuvara)",not:"Sinek ve kene mevsiminde. Hareketi durdurun ve yetkili birime bildirin."},
  {id:"ppr",ad:"Koyun ve keçi vebası (PPR)",sp:["koyun","keci"],w:{ates:4,agiz:4,burun:4,goz:3,ishal:4,oksuruk:3,nefes:3,letarji:2},ihbar:1,bul:1,ctx:["genc","suru"],
@@ -839,8 +839,6 @@ var D=[
   test:"Ayağı yıkayıp lezyonu görme, aktif ve kronik ayrımı",not:"Treponema içeren bakteri grubu. Aktif lezyon ağrılı, ülserli; kronik gri-siyah, ağrısız. Topikal tetrasiklin, ayak banyosu (bakır sülfat veya formalin). Merck'te derişim ve doz yok."},
  {id:"taban_ulseri",ad:"Taban ülseri ve beyaz çizgi hastalığı",sp:["sigir"],w:{taban_lezyon:8,topallik:3,ayak:3,tirnak_tac:1,harekete_isteksiz:1,sutdus:1},ctx:["dogum"],
   test:"Ayak kaldırıp temizleme, tırnak pensesi ile ağrı, derin sepsis için şişlik muayenesi",not:"Arka dış tırnakta fleksör tüberozite altında ülser; beyaz çizgide kanama, ayrılma, apse. Gevşek boynuz çıkarma, sağlam tırnağa blok, 3-6 haftada kontrol, erken NSAİİ. Asimetrik şişlik derin dijital sepsistir."},
- {id:"okce_limax",ad:"Ökçe erozyonu ve interdijital hiperplazi (Limax)",sp:["sigir"],w:{okce_oluk:8,interdij_kitle:8,topallik:2,ayak:2,parmak_arasi:2},ctx:[],
-  test:"Ayak kaldırıp temizleme, kitlede dijital dermatitis taraması",not:"Ökçe erozyonu çoğunlukla topalladırmaz, kesmeyle düzelir. Limax küçükse izlenir, büyük ve topalladıysa cerrahi. Dijital dermatitis eşlik edebilir."},
  {id:"vagal_indiges",ad:"Vagus indigesyonu (kronik indigesyon, Hoflund sendromu)",sp:["sigir"],w:{karin_papple:8,sisme:3,sol_sisme:3,rumen:3,kabizlik:3,kilokaybi:3,istahsiz:3,sutdus:2},ctx:[],
   test:"Atropin testi (nabız 60 altındaysa), rumen sıvısı klorürü, kan K ve Cl, ultrason, radyografi, laparotomi veya rumenotomi",not:"Travmatik retikuloperitonit en sık nedendir. Proksimal ve distal stenoz biçimleri vardır. Neden bulunamazsa veya RDA/volvulus ameliyatından günler sonra gelişirse prognoz kötüdür."},
  {id:"karaciger_apse",ad:"Karaciğer apseleri (rumenit ve karaciğer apsesi)",sp:["sigir"],w:{agri:3,ates:3,istahsiz:3,sutdus:3,kilokaybi:2,karinagri:2,asit:1,ishal:1,aniolum:1,nefes:1},ctx:["rasyon","yem"],
@@ -1328,9 +1326,6 @@ T("taban_ulseri","oncelikli",[
  ["Spesifik tedavi","Taban ülseri: sağlam tırnağa blok | Beyaz çizgi: kenarları inceltin, ökçeyi alçaltın, blok | 3-6 haftada kontrol"],
  ["Ağrı","Erken olguda NSAİİ (Merck'te ad ve doz yok)"],
  ["Önleme","Yatma 12-14 saat/gün | Geçiş dönemi yönetimi | Zemin ve kesme | Bakır, çinko, biyotin"]]);
-T("okce_limax","planli",[
- ["Spesifik tedavi","Ökçe erozyonu: kesmede gevşek boynuz ve anaerop ceplerini çıkarın | Limax küçükse izleyin, eşlik eden dijital dermatitisi tedavi edin | Büyük ve topalladıran: cerrahi çıkarma"],
- ["Önleme","Islak ve kirli zeminden kaçının | Ayak banyosu, hijyen, uygun kesme"]]);
 T("vagal_indiges","oncelikli",[
  ["İlk müdahale","Nabız 60 altındaysa atropin testi (40 mg SC, 15 dk sonra nabız) | Ameliyat öyküsünü sorun"],
  ["Spesifik tedavi","Nedene göre: TRP için mıknatıs/cerrahi, apse drenajı, tıkaç için rumenotomi, timpani için rumen fistülü | Neden bulunamazsa prognoz vahim"],
@@ -1543,7 +1538,7 @@ T("fasciola","planli",[
  ["Destek ve beslenme","Protein ve mineral desteği, anemide demir"],
  ["Önleme","Sulak meradan kaçının, salyangoz habitatını kontrol edin, stratejik antiparaziter programı"]]);
 T("ayak_curugu","oncelikli",[
- ["Spesifik tedavi","Tırnak temizliği ve kesilmesi, nekrotik dokuyu alma | Topikal antibakteriyel ve sistemik antibiyotik (ruhsatlı) | Analjezi"],
+ ["Spesifik tedavi","Tırnak temizliği ve kesilmesi, nekrotik dokuyu alma | Topikal antibakteriyel ve sistemik antibiyotik (ruhsatlı) | Analjezi | Sığırda ökçe erozyonu: kesmede gevşek boynuz ve anaerop ceplerini çıkarın | Limax: küçükse izleyin, eşlik eden dijital dermatitisi tedavi edin, büyük ve topalladıran ise cerrahi çıkarma"],
  ["Destek ve beslenme","Kuru, temiz zemin ve ayak banyosu"],
  ["Önleme","Düzenli tırnak bakımı, banyo (bakır sülfat veya formalin) rutini"]]);
 T("hemonchus","oncelikli",[
@@ -19052,13 +19047,15 @@ prot("lda",{
 
 /* ------------------------------------------------------------------ */
 prot("ayak_curugu",{
- "ozet": "Ayak çürüğü (interdijital nekrobasiloz, foot rot): tırnak arası derinin nekrotik, kokulu iltihabı, ayaktan bilek eklemine kadar simetrik şişlik ve ani topallık yapar. Çoğunlukla arka ayak ve tek ayaktır. Erken antibiyotik (penisilin, oksitetrasiklin, florfenikol) etkilidir, geciken tedavide yanıt zayıflar. Dijital dermatit (çilek lezyonu) ayrı bir hastalıktır, topikal tedavi edilir ve kalıcı çözümü yoktur. Kaynaklar antibiyotik dozu ve süresi vermiyor, doz için ürün etiketine ve eski kayda bakılır.",
+ "ozet": "Ayak çürüğü (interdijital nekrobasiloz, foot rot): tırnak arası derinin nekrotik, kokulu iltihabı, ayaktan bilek eklemine kadar simetrik şişlik ve ani topallık yapar. Çoğunlukla arka ayak ve tek ayaktır. Erken antibiyotik (penisilin, oksitetrasiklin, florfenikol) etkilidir, geciken tedavide yanıt zayıflar. Dijital dermatit (çilek lezyonu) ayrı bir hastalıktır, topikal tedavi edilir ve kalıcı çözümü yoktur. Kaynaklar antibiyotik dozu ve süresi vermiyor, doz için ürün etiketine ve eski kayda bakılır. SIĞIRDA EK: Ökçe erozyonu (heel horn erosion) interdijital dermatit kompleksinin parçasıdır (Dichelobacter nodosus, ıslak ve kirli koşul); ökçede V biçimli yüzeysel oluklar, topallık yalnız korniuma ulaşırsa olur, tedavi kesmede gevşek boynuzu çıkarmaktır. İnterdijital hiperplazi (Limax) parmak arasında fibröz doku büyümesidir; küçükse izlenir, büyük ve topalladıysa cerrahi. Kaynak: Merck 'Lameness Originating in the Hoof in Cattle' (ilaç dozu yok).",
  "kb": [
   "Ani ağır topallık, ateş, tırnak arasında şişlik ve kötü koku: foot rot, hemen sistemik antibiyotik",
   "Şişlik bacağı yukarı tırmanıyor, eklem veya tendon kılıfı şişliği: septik artrit ve tendovajinit, acil, sevk",
   "Kronik topallık, derin apse, tırnak çürümesi: sevk veya ayıklama",
   "Yatalak: travma, kırık ve hipokalsemi ile ayırın",
-  "Birden çok hayvan topallıyor: sürü ortam ve zemin sorunu"
+  "Birden çok hayvan topallıyor: sürü ortam ve zemin sorunu",
+  "Rutin kesmede ökçede V biçimli oluk, topallık yok: ökçe boynuz erozyonu (Merck)",
+  "Parmak arasında dışarı doğru büyüyen sert veya yumuşak kitle, topallık: interdijital hiperplazi"
  ],
  "tani": [
   "Hayvanı düz zeminde yürütün, topallığı skorlayın (1-5) ve topal ayağı belirleyin. Neden: Doğru ayağı bulur",
@@ -19066,7 +19063,10 @@ prot("ayak_curugu",{
   "Tırnak arası lezyonsuz ama kırmızı ve şişse ('kör' foot rot) nadirdir, yabancı cisim ve travma arayın. Neden: Çivi ve sivri cisim benzer görünüm yapar",
   "Kırmızı, çilek benzeri, ağrılı, genelde tırnak arkasında lezyon: dijital dermatit. Neden: Tedavisi ve sürü önlemi farklıdır",
   "Ayırıcı: taban ülseri, beyaz çizgi apsesi, laminitis, travma, yabancı cisim, tırnak kırığı. Neden: Antibiyotik gerektirmeyebilir",
-  "Sürü taraması: topallık oranı, zemin, çamur, ayak banyosu. Neden: Sürü kaynaklı sorunu gösterir"
+  "Sürü taraması: topallık oranı, zemin, çamur, ayak banyosu. Neden: Sürü kaynaklı sorunu gösterir",
+  "Ökçe erozyonu: iki ökçede V biçimli yüzeysel oluk, boynuz altında boşluk, boynuzun ağırlık taşımayan yüzeyinin aşınması; çoğunlukla rutin kesmede bulunur. Neden: Merck klinik bulguyu böyle verir",
+  "İnterdijital hiperplazi: parmak arasında büyüme, dorsal çıkıntı, kıvam değişken, tahriş ve ayak banyosuna göre; sürtünme yeri ve enfeksiyon. Neden: Merck bu klinik tabloyu verir",
+  "Her kitleyi dijital dermatitis yönünden değerlendirin. Neden: Merck bunu açıkça belirtir"
  ],
  "faz": [
   {
@@ -19112,6 +19112,16 @@ prot("ayak_curugu",{
     "Ayak banyosu: kaynak foot rot için etkisinin bilinmediğini söyler, temiz havuz ve sık çözelti yenileme gerekir, dijital dermatitte %3 formalin olgunlaşmamış lezyonları kontrol eder, kronik olanlarda zayıf. Bakır veya çinko sülfat derişimleri eski kayıttır (%5 ve %10), doğrulanmadı. Neden: Kanıt sınırlı, çözelti kirliyse işe yaramaz",
     "Bakteriyel aşı (Fusogard) şiddeti azaltabilir (ABD ürünü, ülkede bulunmayabilir). Dijital dermatit için aşı yoktur. Neden: Kaynakta belirtilmiştir",
     "Yeni hayvanı karantinaya alın ve ayaklarını muayene edin. Neden: Sürüye giriş yolu"
+   ]
+  },
+  {
+   "b": "6. Sığırda ökçe erozyonu ve interdijital hiperplazi (Limax)",
+   "m": [
+    "Kesme sırasında ağırlık taşımayan ökçe yüzeyindeki gevşek boynuzu ve oluklardaki anaerop cepleri çıkarın. Neden: Merck tedaviyi bu şekilde verir; ilaç vermez",
+    "Topallık yoksa başka tedavi gerekmez. Neden: Merck topallığın yalnızca korniuma ulaşırsa olduğunu belirtir",
+    "Küçük lezyon: tırnak duvarı sürtmüyorsa tedavisiz izleyin; eşlik eden dijital dermatitisi tedavi edin (bkz. dijital dermatitis). Neden: Merck bunu verir",
+    "Büyük, topalladıran ve muhafazakâr tedaviye yanıtsız lezyon: cerrahi çıkarma, interdijital yağ yastığını ayırarak ve interdijital bağlara zarar vermeden. Neden: Merck bunu verir; anestezi, analjezi ve antibiyotik ayrıntısı Merck'te yoktur",
+    "Cerrahi sonrası bölgeyi temiz ve kuru tutun, enfeksiyon izleyin. Neden: genel klinik bilgi, Merck kaynağında yok"
    ]
   }
  ],
@@ -19174,6 +19184,16 @@ prot("ayak_curugu",{
    "Sürüde yeni vaka",
    "Haftalık",
    "Yeni vaka varsa zemin ve hijyen"
+  ],
+  [
+   "Ökçe lezyonları (sığır)",
+   "Her kesmede",
+   "Gerilemeli"
+  ],
+  [
+   "İnterdijital kitle boyutu (sığır)",
+   "Aylık ve her kesmede",
+   "Büyümemeli, eşlik eden dijital dermatitis olmamalı"
   ]
  ],
  "komp": [
@@ -19181,15 +19201,18 @@ prot("ayak_curugu",{
   "Kronik apse ve tırnak kaybı: ayıklama kararı",
   "Süt verimi ve üreme düşüşü (ağrı, hareketsizlik)",
   "Laminitis ve beyaz çizgi hastalığı ile birlikte seyir",
-  "Dijital dermatit nüksü: kalıcı tedavi yok"
+  "Dijital dermatit nüksü: kalıcı tedavi yok",
+  "Korniuma ulaşan ökçe erozyonu ve topallık",
+  "Limax'ta ikincil dijital dermatitis, cerrahi sonrası tekrar"
  ],
- "prog": "Erken tedavide iyi, gecikmede yanıt kötüleşir. Eklem tutulumu ve kronik lezyonlarda kötü. Dijital dermatit çoğunlukla birkaç hafta sonra tekrarlar. Zemin ve hijyen düzelmezse sürüde nüks eder.",
+ "prog": "Erken tedavide iyi, gecikmede yanıt kötüleşir. Eklem tutulumu ve kronik lezyonlarda kötü. Dijital dermatit çoğunlukla birkaç hafta sonra tekrarlar. Zemin ve hijyen düzelmezse sürüde nüks eder. Ökçe erozyonu çoğunlukla topalladırmaz ve kesmeyle düzelir; Limax küçükse izlenir, büyükse cerrahi gerekir ve tekrar edebilir (Merck, sayısal prognoz yok).",
  "sahip": [
   "Hastayı kuru ve temiz yerde tutun, pansumanı hekimin dediği süre sonra çıkarın",
   "İlaçları tam süre verin",
   "Süt ve et bekleme süresini ürün etiketinden alıp kaydedin",
   "Topallık artarsa, ayak şişerse veya ateş çıkarsa haber verin",
-  "Ahırı ve geçitleri kuru ve temiz tutun, ayak banyosu çözeltisini sık yenileyin"
+  "Ahırı ve geçitleri kuru ve temiz tutun, ayak banyosu çözeltisini sık yenileyin",
+  "Ökçede V oluk genellikle topalladırmaz ama zeminin ıslak ve kirli olduğunu gösterir; parmak arasında büyüyen kitleyi hekime gösterin"
  ],
  "onl": [
   "Zemin ve yatakları kuru ve temiz tutun, çamurlu alanlardan uzak durun, drenajı düzeltin",
@@ -21743,101 +21766,6 @@ prot("taban_ulseri",{
   "Düzenli ve doğru ayak bakımı",
   "Kayganlık ve aşındırıcılığı olmayan zemin",
   "Bakır, çinko ve biyotin dengesini kontrol edin"
- ]
-});
-prot("okce_limax",{
- "ozet": "Ökçe erozyonu ve interdijital hiperplazi (Limax): Ökçe erozyonu (heel horn erosion), interdijital dermatit kompleksinin parçasıdır; Dichelobacter nodosus (ortak yaşayan, fırsatçı anaerop) ıslak, kirli koşullarda hasarlı deriye ve boynuza girer. Her iki ökçede ağırlık taşımayan yüzeyde V biçimli yüzeysel oluklar ve altında boşluklar görülür; topallık yalnızca erozyon korniuma ulaşırsa olur, rutin kesmede rastlanır. İnterdijital hiperplazi (Limax, interdijital fibrom): parmak arasında fibröz doku büyümesi; kronik tahriş, kötü hijyen, zemin ve ayak çürüğü ile dijital dermatitis ilişkili; çoğu zaman tedavi gerektirmez, büyük ve topalladıysa cerrahi. İnterdijital dermatit için ayrıca 'Ayak çürüğü ve interdijital dermatit' kaydına bakın.",
- "kb": [
-  "Rutin kesmede ökçede V biçimli oluk, topallık yok: ökçe boynuz erozyonu (Merck)",
-  "Parmak arası soluk, hasarlı deri: interdijital dermatit (ayak çürüğü kaydı)",
-  "Parmak arasında dışarı doğru büyüyen sert veya yumuşak kitle, topallık: interdijital hiperplazi",
-  "Kitle üzerinde kırmızı, ağrılı, kıllı ülser: kitle üzerinde dijital dermatitis (Merck)",
-  "Ani topallık ve simetrik şişlik: ayak çürüğü, ayrı kayıt"
- ],
- "tani": [
-  "Öykü: uzun süre ıslak ve kirli zemin, ayak banyosu yok, ayak bakımı geçmişi. Neden: Merck ökçe erozyonunun nedenini ıslak, kirli koşul olarak verir; interdijital hiperplazide kronik tahriş ve kötü hijyeni belirtir",
-  "Ökçe erozyonu: iki ökçede V biçimli yüzeysel oluk, boynuz altında boşluk, boynuzun ağırlık taşımayan yüzeyinin aşınması; çoğunlukla rutin kesmede bulunur. Neden: Merck klinik bulguyu böyle verir",
-  "Topallık varsa erozyonun korniuma ulaşıp ulaşmadığını inceleyin. Neden: Merck topallığın yalnızca korniuma ulaşırsa olduğunu belirtir",
-  "İnterdijital hiperplazi: parmak arasında büyüme, dorsal çıkıntı, kıvam değişken, tahriş ve ayak banyosuna göre; sürtünme yeri ve enfeksiyon. Neden: Merck bu klinik tabloyu verir",
-  "Her kitleyi dijital dermatitis yönünden değerlendirin. Neden: Merck bunu açıkça belirtir",
-  "Ayırıcı: dijital dermatitis, ayak çürüğü, interdijital dermatit, yabancı cisim, tümör. Neden: Merck ilk üçünü ayrı tarif eder; tümör genel klinik bilgidir"
- ],
- "faz": [
-  {
-   "b": "1. Muayene ve ayrım (kas-iskelet, deri)",
-   "m": [
-    "Ayağı yıkayıp ökçe, taban ve parmak arasını değerlendirin; topallık derecesini not edin. Neden: Merck tanıyı görünür lezyona dayandırır",
-    "Ökçe erozyonunu interdijital dermatit kompleksinden, hiperplaziyi dijital dermatitisten ayırın. Neden: Merck ikisini ayrı lezyon olarak verir"
-   ]
-  },
-  {
-   "b": "2. Ökçe erozyonu tedavisi (kas-iskelet)",
-   "m": [
-    "Kesme sırasında ağırlık taşımayan ökçe yüzeyindeki gevşek boynuzu ve oluklardaki anaerop cepleri çıkarın. Neden: Merck tedaviyi bu şekilde verir; ilaç vermez",
-    "Topallık yoksa başka tedavi gerekmez. Neden: Merck topallığın yalnızca korniuma ulaşırsa olduğunu belirtir"
-   ]
-  },
-  {
-   "b": "3. İnterdijital hiperplazi tedavisi (kas-iskelet, cerrahi)",
-   "m": [
-    "Küçük lezyon: tırnak duvarı sürtmüyorsa tedavisiz izleyin; eşlik eden dijital dermatitisi tedavi edin (bkz. dijital dermatitis). Neden: Merck bunu verir",
-    "Büyük, topalladıran ve muhafazakâr tedaviye yanıtsız lezyon: cerrahi çıkarma, interdijital yağ yastığını ayırarak ve interdijital bağlara zarar vermeden. Neden: Merck bunu verir; anestezi, analjezi ve antibiyotik ayrıntısı Merck'te yoktur",
-    "Cerrahi sonrası bölgeyi temiz ve kuru tutun, enfeksiyon izleyin. Neden: genel klinik bilgi, Merck kaynağında yok"
-   ]
-  },
-  {
-   "b": "4. İzlem, prognoz ve önleme",
-   "m": [
-    "Topallık, kitle boyutu ve ökçe lezyonlarını kesmelerde izleyin. Neden: Merck hijyen ve uygun kesmeyi önlemeye bağlar; izlem sıklığı genel klinik bilgidir",
-    "Prognoz: erozyon çoğu zaman topalladırmaz, kesmeyle düzelir; hiperplazi tekrar edebilir. Neden: Merck formal prognoz vermez; tekrar eğilimi genel klinik bilgidir",
-    "Önleme: uzun süre ıslak ve kirli zemin kalmasını önlemek, barınmadaki sütçü ineklerde düzenli uygun ayak banyosu, hijyen, uygun kesme, sağlam zemin. Neden: Merck bunları verir"
-   ]
-  }
- ],
- "sivi": {
-  "mod": "yok"
- },
- "ilac": [],
- "izlem": [
-  [
-   "Topallık",
-   "Haftalık",
-   "Olmamalı"
-  ],
-  [
-   "Ökçe lezyonları",
-   "Her kesmede",
-   "Gerilemeli"
-  ],
-  [
-   "İnterdijital kitle boyutu",
-   "Aylık ve her kesmede",
-   "Büyümemeli"
-  ],
-  [
-   "Eşlik eden dijital dermatitis",
-   "Her kesmede",
-   "Yok veya inaktif"
-  ]
- ],
- "komp": [
-  "Korniuma ulaşan erozyon ve topallık",
-  "İnterdijital hiperplazide ikincil dijital dermatitis",
-  "Ayak çürüğüne ilerleme",
-  "Cerrahi sonrası enfeksiyon veya tekrar"
- ],
- "prog": "Ökçe erozyonu çoğunlukla topalladırmaz ve kesmeyle düzelir; hiperplazi küçükse izlenir, büyükse cerrahi gerekir ve tekrar edebilir. Merck sayısal prognoz vermez.",
- "sahip": [
-  "Ökçe erozyonu genellikle topalladırmaz ama zeminin ıslak ve kirli olduğunu gösterir",
-  "Düzenli ayak kesimi ve temizlik yapın",
-  "Parmak arasında büyüyen kitle fark ederseniz hekime gösterin",
-  "Ayak banyosu uygulamasını hekim önerisiyle yapın"
- ],
- "onl": [
-  "Islak ve kirli zeminden kaçının",
-  "Düzenli ayak kontrolü ve doğru kesme",
-  "Barınmadaki ineklerde uygun ayak banyosu",
-  "Stabil, kaymayan zemin"
  ]
 });
 prot("indiges",{
